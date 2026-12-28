@@ -69,7 +69,7 @@ export default function LocationInput({ value, onChange, onSelect, placeholder, 
                 type="button"
                 onMouseDown={e => e.preventDefault()}
                 onClick={() => pick(s)}
-                className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 border-b border-stone-100 last:border-0 transition-colors ${i === active ? 'bg-orange-50' : 'hover:bg-orange-50'}`}
+                className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 border-b border-stone-100 last:border-0 transition-colors ${i === active ? 'bg-stone-100' : 'hover:bg-stone-50'}`}
               >
                 <MapPin size={13} className={`mt-1 shrink-0 ${s.source === 'local' ? 'text-primary-500' : 'text-stone-300'}`} aria-hidden="true" />
                 <span className="min-w-0">

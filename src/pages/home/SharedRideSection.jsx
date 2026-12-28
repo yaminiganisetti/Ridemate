@@ -20,7 +20,7 @@ export default function SharedRideSection() {
   }, [])
 
   return (
-    <section className="section bg-white dark:bg-stone-900 overflow-hidden">
+    <section className="section bg-stone-50 dark:bg-stone-900 overflow-hidden">
       <div className="container-wide">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
 

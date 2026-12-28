@@ -43,9 +43,9 @@ export default function Navbar() {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 ${
-      scrolled ? 'bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm' : 'bg-white/80 backdrop-blur-sm'
+      scrolled ? 'bg-white/95 backdrop-blur-md border-b border-stone-200/80 shadow-xs' : 'bg-white/90 backdrop-blur-md border-b border-stone-100'
     } dark:bg-stone-900/95 dark:border-stone-800`}>
-      <div className="container-wide h-14 flex items-center gap-6">
+      <div className="container-wide h-16 flex items-center gap-6">
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2 shrink-0">
           <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
@@ -106,13 +106,15 @@ export default function Navbar() {
                     {/* Links */}
                     <div className="py-1">
                       {[
-                        { icon: LayoutDashboard, label: 'Dashboard',    to: dashLink    },
-                        { icon: History,         label: 'Ride History', to: dashLink    },
-                        { icon: CreditCard,      label: 'Payments',     to: dashLink    },
+                        { icon: LayoutDashboard, label: 'Dashboard',    to: dashLink },
+                        ...(profile?.role === 'user' || !profile?.role ? [
+                          { icon: History,    label: 'Ride History', to: '/dashboard?tab=history' },
+                          { icon: CreditCard, label: 'Payments',     to: '/dashboard?tab=payments' },
+                        ] : []),
                         { icon: Settings,        label: 'Settings',     to: '/settings' },
                       ].map(({ icon: Icon, label, to }) => (
                         <Link key={label} to={to}
-                          className="flex items-center gap-3 px-4 py-2.5 text-sm text-stone-700 hover:bg-orange-50 transition-colors dark:text-stone-300 dark:hover:bg-stone-800">
+                          className="flex items-center gap-3 px-4 py-2 text-sm text-stone-700 hover:bg-stone-50 transition-colors dark:text-stone-300 dark:hover:bg-stone-800">
                           <Icon size={14} className="text-stone-400 shrink-0" /> {label}
                         </Link>
                       ))}

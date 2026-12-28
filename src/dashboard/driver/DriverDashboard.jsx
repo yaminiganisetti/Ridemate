@@ -113,7 +113,7 @@ export default function DriverDashboard() {
   return (
     <div className="max-w-4xl mx-auto space-y-5">
       {/* Header card */}
-      <div className="bg-white rounded-3xl shadow-card p-5 flex items-center justify-between gap-4">
+      <div className="card p-5 flex items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 bg-primary-100 rounded-2xl flex items-center justify-center text-3xl">
             <VehicleIcon type={driver?.vehicleType} size={18} className="text-primary-600" />
@@ -164,7 +164,7 @@ export default function DriverDashboard() {
       </div>
 
       {/* Tabs */}
-      <div className="bg-white rounded-3xl shadow-card overflow-hidden">
+      <div className="card overflow-hidden">
         <div className="flex border-b border-stone-100 overflow-x-auto">
           {TABS.map(t => (
             <button key={t.id} onClick={() => setTab(t.id)}
@@ -305,13 +305,13 @@ export default function DriverDashboard() {
 function RideRequestCard({ ride, onAccept, onReject, accepting, rejecting }) {
   const km = Number(ride.distanceKm)
   return (
-    <article className="border border-primary-200 bg-white rounded-2xl overflow-hidden shadow-sm" aria-label="New ride request">
-      <div className="flex items-center justify-between gap-3 px-5 py-3 bg-orange-50 border-b border-primary-100">
-        <span className="text-sm font-semibold text-primary-800">New ride request</span>
+    <article className="border border-stone-200/80 bg-white rounded-2xl overflow-hidden shadow-xs" aria-label="New ride request">
+      <div className="flex items-center justify-between gap-3 px-5 py-3 bg-stone-50 border-b border-stone-200/80">
+        <span className="text-sm font-semibold text-stone-900">New ride request</span>
         <span className="flex items-center gap-2">
           <VehicleIcon type={ride.vehicleType || ride.vehicle} size={16} className="text-primary-600" />
           <span className="text-xs font-semibold text-stone-700 capitalize">{ride.vehicleType || ride.vehicle}</span>
-          {ride.isShared && <span className="text-xs bg-orange-100 text-orange-700 px-2 py-0.5 rounded-md font-semibold">Shared</span>}
+          {ride.isShared && <span className="badge badge-brand">Shared</span>}
         </span>
       </div>
 
@@ -335,7 +335,7 @@ function RideRequestCard({ ride, onAccept, onReject, accepting, rejecting }) {
             <dt className="text-[11px] uppercase tracking-wide text-stone-500">Distance</dt>
             <dd className="text-lg font-bold text-stone-900">{Number.isFinite(km) && km > 0 ? `${km} km` : 'N/A'}</dd>
           </div>
-          <div className="rounded-xl bg-orange-50 border border-primary-100 px-4 py-3">
+          <div className="rounded-xl bg-primary-50/60 border border-primary-200/60 px-4 py-3">
             <dt className="text-[11px] uppercase tracking-wide text-primary-700">Fare</dt>
             <dd className="text-lg font-bold text-primary-700">₹{ride.fare}</dd>
           </div>

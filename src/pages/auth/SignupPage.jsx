@@ -42,7 +42,7 @@ export default function SignupPage() {
           <p className="text-stone-500 text-sm">Create an account to book rides or apply to drive.</p>
         </div>
 
-        <div className="bg-white rounded-3xl shadow-card p-8">
+        <div className="card p-7 sm:p-8">
           {error && (
             <div className="bg-red-50 text-red-600 text-sm rounded-2xl px-4 py-3 mb-5 flex items-center gap-2">
               <AlertCircle size={15} /> {error}
@@ -93,7 +93,7 @@ export default function SignupPage() {
                   onChange={e => set('password', e.target.value)}
                   className="input pl-10 pr-10" placeholder="Min. 6 characters" />
                 <button type="button" onClick={() => setShowPass(!showPass)} aria-label={showPass ? 'Hide password' : 'Show password'} aria-pressed={showPass}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-orange-50">
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100">
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>

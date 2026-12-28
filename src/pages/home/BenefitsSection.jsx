@@ -36,7 +36,7 @@ function Column({ title, items, to, cta, delay }) {
 
 export default function BenefitsSection() {
   return (
-    <section className="section bg-orange-50 dark:bg-stone-950">
+    <section className="section bg-white dark:bg-stone-950">
       <div className="container-wide">
         <Reveal className="max-w-2xl mb-10">
           <p className="text-sm font-semibold text-primary-700 mb-2">Benefits</p>

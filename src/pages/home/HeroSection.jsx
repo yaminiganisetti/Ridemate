@@ -39,9 +39,9 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="relative pt-14 bg-white dark:bg-stone-950 overflow-hidden">
-      <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[52%] bg-orange-50 dark:bg-stone-900" />
-      <div className="container-wide relative py-10 md:py-14 lg:py-16">
+    <section className="relative pt-16 bg-white dark:bg-stone-950 overflow-hidden">
+      <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[50%] bg-stone-50/80 dark:bg-stone-900/60 border-l border-stone-100 dark:border-stone-800" />
+      <div className="container-wide relative py-12 md:py-16 lg:py-20">
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-14 items-center">
 
           {/* Left: message and booking form */}
@@ -85,10 +85,10 @@ export default function HeroSection() {
 
           {/* Right: live map, estimate and vehicle choice */}
           <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
-            <div className="rounded-2xl border border-orange-100 dark:border-stone-700 bg-white dark:bg-stone-900 shadow-lg overflow-hidden">
+            <div className="rounded-2xl border border-stone-200/80 dark:border-stone-700 bg-white dark:bg-stone-900 shadow-md overflow-hidden">
               <div className="relative h-64 sm:h-80 lg:h-[380px]">
                 <MapView pickup={from} destination={to} interactive />
-                <div className="absolute top-3 right-3 z-10 max-w-[72%] sm:max-w-[250px] bg-white/95 rounded-xl border border-stone-200 shadow-md px-3.5 py-2.5">
+                <div className="absolute top-3 right-3 z-10 max-w-[72%] sm:max-w-[250px] bg-white/95 backdrop-blur-sm rounded-xl border border-stone-200/80 shadow-sm px-3.5 py-2.5">
                   {route ? (
                     <>
                       <p className="text-[11px] text-stone-500">Straight-line distance</p>
@@ -103,14 +103,14 @@ export default function HeroSection() {
                 </div>
               </div>
 
-              <div className="p-4 border-t border-orange-100 dark:border-stone-700">
-                <div className="grid grid-cols-3 gap-2" role="group" aria-label="Choose a vehicle">
+              <div className="p-4 border-t border-stone-200/80 dark:border-stone-700">
+                <div className="grid grid-cols-3 gap-2.5" role="group" aria-label="Choose a vehicle">
                   {VEHICLE_TYPES.map(type => {
                     const c = FARE_CONFIG[type]
                     const selected = vehicle === type
                     return (
                       <button key={type} type="button" onClick={() => setVehicle(type)} aria-pressed={selected}
-                        className={`relative text-left rounded-xl border-2 p-2 transition-all duration-200 ${selected ? 'border-primary-500 bg-orange-50 shadow-sm' : 'border-stone-200 bg-white hover:border-primary-300'}`}>
+                        className={`relative text-left rounded-xl border p-2.5 transition-all duration-150 ${selected ? 'border-primary-600 ring-1 ring-primary-600 bg-primary-50/40' : 'border-stone-200 bg-white hover:border-stone-300 hover:bg-stone-50'}`}>
                         <VehicleImage type={type} label={c.label} className="h-14 sm:h-16 rounded-lg mb-2" iconSize={26} />
                         <span className="flex items-center justify-between gap-1">
                           <span className="text-sm font-semibold text-stone-900">{c.label}</span>

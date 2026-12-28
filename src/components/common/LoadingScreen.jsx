@@ -1,7 +1,7 @@
 import { Car } from 'lucide-react'
 export default function LoadingScreen({ message = 'Loading…' }) {
   return (
-    <div className="min-h-screen bg-orange-50 dark:bg-stone-950 flex flex-col items-center justify-center gap-4">
+    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 flex flex-col items-center justify-center gap-4">
       <div className="w-12 h-12 bg-primary-600 rounded-xl flex items-center justify-center">
         <Car size={20} className="text-white" />
       </div>

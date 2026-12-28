@@ -114,7 +114,7 @@ export default function AdminDashboard() {
         </div>
       )}
       {/* Tabs */}
-      <div className="bg-white rounded-3xl shadow-card overflow-hidden">
+      <div className="card overflow-hidden">
         <div className="flex border-b border-stone-100 overflow-x-auto">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button key={id} onClick={() => setTab(id)}
@@ -175,7 +175,7 @@ export default function AdminDashboard() {
               </div>
 
               {/* Shared ride stats */}
-              <div className="bg-orange-50 border border-orange-100 rounded-2xl p-5">
+              <div className="bg-stone-50 border border-stone-200/80 rounded-2xl p-5">
                 <h3 className="font-display font-semibold text-stone-800 mb-4 text-sm flex items-center gap-2">
                   <Users size={15} className="text-primary-600" /> Shared Ride Analytics
                 </h3>
@@ -243,7 +243,7 @@ export default function AdminDashboard() {
                     </thead>
                     <tbody className="divide-y divide-ink-50">
                       {allDrivers.map(d => (
-                        <tr key={d.id} className="hover:bg-orange-50/50">
+                        <tr key={d.id} className="hover:bg-stone-50/70">
                           <td className="py-3 pr-4">
                             <div>
                               <p className="font-medium text-stone-800">{d.name}</p>
@@ -285,7 +285,7 @@ export default function AdminDashboard() {
                   <span className="bg-stone-100 text-stone-600 px-2 py-1 rounded-lg">
                     {completedRides.length} completed
                   </span>
-                  <span className="bg-orange-100 text-orange-700 px-2 py-1 rounded-lg">
+                  <span className="badge badge-brand">
                     {sharedRides.length} shared
                   </span>
                 </div>
@@ -306,7 +306,7 @@ export default function AdminDashboard() {
                     </thead>
                     <tbody className="divide-y divide-ink-50">
                       {allRides.map(ride => (
-                        <tr key={ride.id} className="hover:bg-orange-50/50">
+                        <tr key={ride.id} className="hover:bg-stone-50/70">
                           <td className="py-3 pr-4">
                             <p className="font-medium text-stone-800 truncate max-w-[200px]">
                               {ride.pickup} → {ride.destination}
@@ -366,7 +366,7 @@ export default function AdminDashboard() {
                     </thead>
                     <tbody className="divide-y divide-ink-50">
                       {allTransactions.map(tx => (
-                        <tr key={tx.id} className="hover:bg-orange-50/50">
+                        <tr key={tx.id} className="hover:bg-stone-50/70">
                           <td className="py-3 pr-4 font-mono text-xs text-stone-500">#{tx.id.slice(-8).toUpperCase()}</td>
                           <td className="py-3 pr-4 font-bold text-stone-900">₹{tx.amount}</td>
                           <td className="py-3 pr-4">

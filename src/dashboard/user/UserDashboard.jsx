@@ -38,7 +38,7 @@ function StatusBadge({ status }) {
 
 function RideRow({ ride }) {
   return (
-    <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stone-100 dark:border-stone-800 last:border-0 hover:bg-orange-50 dark:hover:bg-stone-800/40 transition-colors">
+    <div className="flex items-center gap-3 px-4 py-3.5 border-b border-stone-100 dark:border-stone-800 last:border-0 hover:bg-stone-50 dark:hover:bg-stone-800/40 transition-colors">
       <div className="w-9 h-9 bg-stone-100 dark:bg-stone-800 rounded-lg flex items-center justify-center text-lg shrink-0">
         <VehicleIcon type={ride.vehicle} size={18} className="text-primary-600" />
       </div>
@@ -63,8 +63,8 @@ function ActiveRide({ ride, onOpen }) {
   const type = ride.vehicleType || ride.vehicle
   const d = ride.driverInfo
   return (
-    <section aria-label="Active ride" className="rounded-2xl border border-primary-200 bg-white dark:bg-stone-900 overflow-hidden shadow-sm">
-      <div className="flex items-center justify-between gap-3 px-5 py-3 bg-orange-50 border-b border-primary-100">
+    <section aria-label="Active ride" className="rounded-2xl border border-stone-200/80 bg-white dark:bg-stone-900 dark:border-stone-800 overflow-hidden shadow-xs">
+      <div className="flex items-center justify-between gap-3 px-5 py-3 bg-stone-50 dark:bg-stone-800/60 border-b border-stone-200/80 dark:border-stone-800">
         <span className="flex items-center gap-2 text-sm font-semibold text-primary-800">
           <span className="w-2 h-2 rounded-full bg-primary-500 animate-pulse" aria-hidden="true" /> {ACTIVE_LABEL[ride.status]}
         </span>
@@ -184,7 +184,7 @@ export default function UserDashboard() {
       ) : activeRide ? (
         <ActiveRide ride={activeRide} onOpen={() => navigate(`/book?vehicle=${activeRide.vehicleType || activeRide.vehicle}&ride=${activeRide.id}`)} />
       ) : (
-        <section aria-label="Active ride" className="rounded-2xl border border-dashed border-primary-200 bg-orange-50/60 px-5 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <section aria-label="Active ride" className="rounded-2xl border border-dashed border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-5 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="font-semibold text-stone-900">No active ride</p>
             <p className="text-sm text-stone-600 mt-0.5">Your next journey will appear here.</p>

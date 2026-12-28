@@ -26,7 +26,7 @@ export default function FeedbackModal({ rideId, driverId, driverName, onClose })
 
   return (
     <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-      <div className="bg-white rounded-3xl w-full max-w-sm shadow-2xl">
+      <div className="bg-white rounded-2xl w-full max-w-sm shadow-xl border border-stone-200/80">
         <div className="flex items-center justify-between p-5 border-b border-stone-100">
           <h2 className="font-display font-bold text-lg text-stone-900">Rate Your Ride</h2>
           <button onClick={onClose}><X size={18} className="text-stone-400" /></button>

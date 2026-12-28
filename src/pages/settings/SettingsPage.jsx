@@ -45,7 +45,7 @@ export default function SettingsPage() {
           {TABS.map(t => (
             <button key={t.id} type="button" onClick={() => setTab(t.id)} aria-current={tab === t.id ? 'page' : undefined}
               className={`px-4 py-2.5 rounded-xl text-sm font-medium whitespace-nowrap text-left transition-colors ${
-                tab === t.id ? 'bg-orange-100 text-primary-800' : 'text-stone-600 hover:bg-orange-50 hover:text-stone-900'
+                tab === t.id ? 'bg-primary-50 text-primary-700 dark:bg-primary-900/30 dark:text-primary-400' : 'text-stone-600 hover:bg-stone-100 hover:text-stone-900 dark:text-stone-400 dark:hover:bg-stone-800'
               }`}>{t.label}</button>
           ))}
         </nav>
@@ -106,7 +106,7 @@ export default function SettingsPage() {
           {/* SECURITY */}
           {tab === 'security' && (
             <div className="space-y-3">
-              <div className="flex items-center justify-between p-4 border border-stone-200 dark:border-stone-700 rounded-xl hover:bg-orange-50 dark:hover:bg-stone-800 transition-colors">
+              <div className="flex items-center justify-between p-4 border border-stone-200 dark:border-stone-700 rounded-xl hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors">
                 <div className="flex items-center gap-3">
                   <div className="w-9 h-9 bg-primary-50 dark:bg-primary-900/30 rounded-lg flex items-center justify-center">
                     <Key size={15} className="text-primary-600 dark:text-primary-400" />
@@ -160,7 +160,7 @@ export default function SettingsPage() {
                 { key: 'chatMessages',  label: 'Chat messages',   desc: 'In-ride messages from your driver'   },
                 { key: 'promotions',    label: 'Promotions',      desc: 'Offers, discounts and new features'  },
               ].map(({ key, label, desc }) => (
-                <div key={key} className="flex items-center justify-between p-4 border border-stone-200 dark:border-stone-700 rounded-xl hover:bg-orange-50 dark:hover:bg-stone-800/50 transition-colors">
+                <div key={key} className="flex items-center justify-between p-4 border border-stone-200 dark:border-stone-700 rounded-xl hover:bg-stone-50 dark:hover:bg-stone-800/50 transition-colors">
                   <div>
                     <p className="text-sm font-medium text-stone-800 dark:text-stone-200">{label}</p>
                     <p className="text-xs text-stone-400 mt-0.5">{desc}</p>

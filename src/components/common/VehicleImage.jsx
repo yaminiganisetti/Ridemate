@@ -10,7 +10,7 @@ export default function VehicleImage({ type, label, className = '', iconSize = 4
   const hasPhoto = attempt < EXTENSIONS.length
 
   return (
-    <div className={`relative overflow-hidden bg-orange-50 flex items-center justify-center ${className}`}>
+    <div className={`relative overflow-hidden bg-stone-100 dark:bg-stone-800 flex items-center justify-center ${className}`}>
       {hasPhoto ? (
         <img
           src={`/images/vehicles/${type}.${EXTENSIONS[attempt]}`}

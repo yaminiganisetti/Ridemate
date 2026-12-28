@@ -33,7 +33,7 @@ export default function ChatModal({ rideId, driver, onClose }) {
 
   return (
     <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-      <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl flex flex-col" style={{ maxHeight: '80vh' }}>
+      <div className="bg-white rounded-2xl w-full max-w-md shadow-xl border border-stone-200/80 flex flex-col" style={{ maxHeight: '80vh' }}>
         <div className="flex items-center gap-3 p-5 border-b border-stone-100">
           <div className="w-9 h-9 bg-primary-100 rounded-xl flex items-center justify-center text-sm font-semibold text-primary-700">{driver?.name?.[0]?.toUpperCase() || 'D'}</div>
           <div>

@@ -52,7 +52,7 @@ export default function PaymentModal({ fare, rideId, onSuccess, onClose }) {
 
   return (
     <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-      <div className="bg-white rounded-3xl w-full max-w-md shadow-2xl">
+      <div className="bg-white rounded-2xl w-full max-w-md shadow-xl border border-stone-200/80">
         <div className="flex items-center justify-between p-6 border-b border-stone-100">
           <h2 className="font-display font-bold text-lg text-stone-900">Complete Payment</h2>
           {step === 'select' && <button onClick={onClose}><X size={20} className="text-stone-400 hover:text-stone-700" /></button>}

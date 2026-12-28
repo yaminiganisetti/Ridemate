@@ -94,7 +94,7 @@ export default function DriverRegisterPage() {
         </div>
 
         <form onSubmit={handleSubmit}>
-          <div className="bg-white rounded-3xl shadow-card p-8">
+          <div className="card p-7 sm:p-8">
             {error && (
               <div className="bg-red-50 text-red-600 text-sm rounded-2xl px-4 py-3 mb-6 flex items-center gap-2">
                 <AlertCircle size={15} /> {error}

@@ -33,7 +33,7 @@ export default function ForgotPasswordPage() {
           <h1 className="font-display font-bold text-2xl text-stone-900 mb-1">Reset password</h1>
           <p className="text-stone-400 text-sm">We'll send you a reset link</p>
         </div>
-        <div className="bg-white rounded-3xl shadow-card p-8">
+        <div className="card p-7 sm:p-8">
           {sent ? (
             <div className="text-center">
               <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">

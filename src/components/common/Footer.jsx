@@ -12,7 +12,7 @@ const SOCIAL = [
 
 export default function Footer() {
   return (
-    <footer className="bg-stone-900 text-white border-t-4 border-primary-600">
+    <footer className="bg-stone-950 text-white border-t border-stone-800">
       <div className="container-wide pt-12 pb-8">
         <div className="grid sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_1fr_1fr_1fr] gap-10">
           <div>

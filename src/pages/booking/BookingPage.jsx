@@ -246,7 +246,7 @@ export default function BookingPage() {
                       <input value={pickup} onChange={e => { setPickup(e.target.value); setPickupCoords(null); setPickupMeta(null); handleSearch(e.target.value,'pickup') }}
                         className="input input-with-icon pr-10" placeholder="Pickup location" />
                       <button type="button" onClick={autoDetect} disabled={locating} aria-label="Use my current location" title="Use my current location"
-                        className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-stone-500 hover:text-primary-600 hover:bg-orange-50 transition-colors">
+                        className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-stone-500 hover:text-primary-600 hover:bg-stone-100 transition-colors">
                         <Navigation size={15} className={locating ? 'animate-spin' : ''} />
                       </button>
                     </div>
@@ -266,7 +266,7 @@ export default function BookingPage() {
                         )}
                         {suggestions.slice(0,6).map((s, i) => (
                           <button key={i} onClick={() => selectSuggestion(s)}
-                            className="w-full text-left px-4 py-3 text-sm hover:bg-orange-50 dark:hover:bg-stone-800 border-b border-stone-100 dark:border-stone-800 last:border-0 transition-colors flex items-start gap-2.5">
+                            className="w-full text-left px-4 py-3 text-sm hover:bg-stone-50 dark:hover:bg-stone-800 border-b border-stone-100 dark:border-stone-800 last:border-0 transition-colors flex items-start gap-2.5">
                             <MapPin size={13} className={`mt-0.5 shrink-0 ${s.source === 'local' ? 'text-primary-500' : 'text-stone-300'}`} />
                             <div className="min-w-0">
                               <p className="font-medium text-stone-800 dark:text-stone-200 truncate">{s.name}</p>
@@ -291,7 +291,7 @@ export default function BookingPage() {
                         const sel = vehicle === type
                         return (
                           <button key={type} type="button" onClick={() => handleVehicleChange(type)} aria-pressed={sel}
-                            className={`relative text-left rounded-xl border-2 p-2 transition-all duration-200 ${sel ? 'border-primary-500 bg-orange-50 dark:bg-stone-800 shadow-sm' : 'border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 hover:border-primary-300'}`}>
+                            className={`relative text-left rounded-xl border p-2.5 transition-all duration-150 ${sel ? 'border-primary-600 ring-1 ring-primary-600 bg-primary-50/40 dark:bg-stone-800' : 'border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 hover:border-stone-300 hover:bg-stone-50'}`}>
                             <VehicleImage type={type} label={c.label} className="h-12 rounded-lg mb-1.5" iconSize={22} />
                             <span className="flex items-center justify-between gap-1">
                               <span className="text-sm font-semibold text-stone-900 dark:text-white">{c.label}</span>
