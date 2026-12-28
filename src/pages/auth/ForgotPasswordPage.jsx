@@ -21,17 +21,17 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 flex items-center justify-center py-12 px-4">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2 mb-6">
             <div className="w-10 h-10 bg-primary-500 rounded-2xl flex items-center justify-center">
               <Car size={20} className="text-white" />
             </div>
-            <span className="font-display font-bold text-xl text-stone-900">Ride<span className="text-primary-500">Mate</span></span>
+            <span className="font-display font-bold text-xl text-slate-900">Ride<span className="text-primary-500">Mate</span></span>
           </Link>
-          <h1 className="font-display font-bold text-2xl text-stone-900 mb-1">Reset password</h1>
-          <p className="text-stone-400 text-sm">We'll send you a reset link</p>
+          <h1 className="font-display font-bold text-2xl text-slate-900 mb-1">Reset password</h1>
+          <p className="text-slate-400 text-sm">We'll send you a reset link</p>
         </div>
         <div className="card p-7 sm:p-8">
           {sent ? (
@@ -39,17 +39,17 @@ export default function ForgotPasswordPage() {
               <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle size={28} className="text-emerald-500" />
               </div>
-              <h3 className="font-display font-bold text-lg text-stone-900 mb-2">Email sent!</h3>
-              <p className="text-stone-400 text-sm mb-6">Check your inbox for the reset link.</p>
+              <h3 className="font-display font-bold text-lg text-slate-900 mb-2">Email sent!</h3>
+              <p className="text-slate-400 text-sm mb-6">Check your inbox for the reset link.</p>
               <Link to="/login" className="btn btn-primary inline-block">Back to Login</Link>
             </div>
           ) : (
             <form onSubmit={handleSubmit} className="space-y-4">
               {error && <div className="bg-red-50 text-red-600 text-sm rounded-2xl px-4 py-3 flex items-center gap-2"><AlertCircle size={15}/>{error}</div>}
               <div>
-                <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Email address</label>
+                <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Email address</label>
                 <div className="relative">
-                  <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                  <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                   <input type="email" required value={email} onChange={e => setEmail(e.target.value)}
                     className="input pl-10" placeholder="you@example.com" />
                 </div>
@@ -58,7 +58,7 @@ export default function ForgotPasswordPage() {
                 {loading ? 'Sending...' : 'Send Reset Link'}
               </button>
               <div className="text-center">
-                <Link to="/login" className="text-sm text-stone-400 hover:text-stone-600">← Back to login</Link>
+                <Link to="/login" className="text-sm text-slate-400 hover:text-slate-600">← Back to login</Link>
               </div>
             </form>
           )}

@@ -107,7 +107,7 @@ function LeafletFallbackMap({
       points.push([destination.lat, destination.lng])
     }
     if (points.length === 2) {
-      L.polyline(points, { color: '#F97316', weight: 4, opacity: 0.95, lineCap: 'round', className: 'rm-route' }).addTo(group)
+      L.polyline(points, { color: '#2563EB', weight: 4, opacity: 0.95, lineCap: 'round', className: 'rm-route' }).addTo(group)
       map.fitBounds(points, { paddingTopLeft: [56, padTop], paddingBottomRight: [56, padBottom], maxZoom: 15 })
     } else if (points.length === 1) {
       map.setView(points[0], 14)
@@ -178,7 +178,7 @@ function GoogleRideMap({
           suppressMarkers: true,
           preserveViewport: true,
           polylineOptions: {
-            strokeColor: '#F97316',
+            strokeColor: '#2563EB',
             strokeOpacity: 0.95,
             strokeWeight: 4,
           },
@@ -237,9 +237,9 @@ function GoogleRideMap({
         icon: {
           path: gmaps.SymbolPath.CIRCLE,
           scale: 9,
-          fillColor: kind === 'pickup' ? '#FFFFFF' : '#EA580C',
+          fillColor: kind === 'pickup' ? '#FFFFFF' : '#0F172A',
           fillOpacity: 1,
-          strokeColor: kind === 'pickup' ? '#F97316' : '#FFFFFF',
+          strokeColor: kind === 'pickup' ? '#2563EB' : '#FFFFFF',
           strokeWeight: kind === 'pickup' ? 4 : 3,
         },
       })
@@ -299,7 +299,7 @@ function GoogleRideMap({
             polylineRef.current = new gmaps.Polyline({
               path: [pickup, destination],
               geodesic: true,
-              strokeColor: '#F97316',
+              strokeColor: '#2563EB',
               strokeOpacity: 0.95,
               strokeWeight: 4,
               map: mapRef.current,

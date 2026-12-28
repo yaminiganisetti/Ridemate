@@ -7,7 +7,7 @@ export default function DashboardLayout({ type }) {
   const { profile } = useAuth()
   const role = type || profile?.role || 'user'
   return (
-    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 flex">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex">
       <DashboardSidebar role={role} />
       <div className="flex-1 flex flex-col min-w-0">
         {/* Desktop topbar only: mobile topbar is inside DashboardSidebar */}

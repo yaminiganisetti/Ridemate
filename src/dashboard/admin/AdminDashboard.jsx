@@ -80,8 +80,8 @@ export default function AdminDashboard() {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-display font-bold text-2xl text-stone-900">Admin Dashboard</h1>
-          <p className="text-stone-400 text-sm">Manage drivers, rides, and platform analytics</p>
+          <h1 className="font-display font-bold text-2xl text-slate-900">Admin Dashboard</h1>
+          <p className="text-slate-400 text-sm">Manage drivers, rides, and platform analytics</p>
         </div>
         <button onClick={refresh} disabled={refreshing}
           className="flex items-center gap-2 btn-secondary text-sm py-2">
@@ -93,16 +93,16 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
           { label: 'Active Drivers', value: approvedDrivers.length, icon: Users, color: 'bg-primary-100 text-primary-600', change: `${onlineDrivers.length} online now` },
-          { label: 'Total Rides', value: allRides.length, icon: Car, color: 'bg-stone-100 text-stone-600', change: `${completedRides.length} completed` },
+          { label: 'Total Rides', value: allRides.length, icon: Car, color: 'bg-slate-100 text-slate-600', change: `${completedRides.length} completed` },
           { label: 'Payments recorded', value: `₹${totalRevenue.toLocaleString()}`, icon: DollarSign, color: 'bg-emerald-100 text-emerald-600', change: 'All time' },
-          { label: 'Pending Approvals', value: pendingDrivers.length, icon: AlertTriangle, color: pendingDrivers.length > 0 ? 'bg-amber-100 text-amber-600' : 'bg-stone-100 text-stone-500', change: 'Needs review' },
+          { label: 'Pending Approvals', value: pendingDrivers.length, icon: AlertTriangle, color: pendingDrivers.length > 0 ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-500', change: 'Needs review' },
         ].map(({ label, value, icon: Icon, color, change }) => (
-          <div key={label} className="card p-5 dark:bg-stone-900 dark:border-stone-800">
+          <div key={label} className="card p-5 dark:bg-slate-900 dark:border-slate-800">
             <div className={`w-10 h-10 ${color} rounded-xl flex items-center justify-center mb-3`}>
               <Icon size={18} />
             </div>
-            <p className="font-display font-bold text-2xl text-stone-900">{value}</p>
-            <p className="text-xs text-stone-400 mt-0.5">{label}</p>
+            <p className="font-display font-bold text-2xl text-slate-900">{value}</p>
+            <p className="text-xs text-slate-400 mt-0.5">{label}</p>
             <p className="text-xs text-emerald-600 font-medium mt-1">{change}</p>
           </div>
         ))}
@@ -115,11 +115,11 @@ export default function AdminDashboard() {
       )}
       {/* Tabs */}
       <div className="card overflow-hidden">
-        <div className="flex border-b border-stone-100 overflow-x-auto">
+        <div className="flex border-b border-slate-100 overflow-x-auto">
           {TABS.map(({ id, label, icon: Icon }) => (
             <button key={id} onClick={() => setTab(id)}
               className={`flex items-center gap-2 flex-1 min-w-max py-3.5 px-4 text-sm font-semibold whitespace-nowrap transition-colors ${
-                tab === id ? 'text-primary-600 border-b-2 border-primary-500 bg-primary-50/30' : 'text-stone-500 hover:text-stone-800'
+                tab === id ? 'text-primary-600 border-b-2 border-primary-500 bg-primary-50/30' : 'text-slate-500 hover:text-slate-800'
               }`}>
               <Icon size={14} /> {label}
               {id === 'drivers' && pendingDrivers.length > 0 && (
@@ -138,17 +138,17 @@ export default function AdminDashboard() {
               <div className="grid md:grid-cols-2 gap-5">
                 {/* Recent Rides */}
                 <div>
-                  <h3 className="font-display font-semibold text-stone-800 mb-3 text-sm">Recent Rides</h3>
+                  <h3 className="font-display font-semibold text-slate-800 mb-3 text-sm">Recent Rides</h3>
                   {loading ? (
                     <div className="space-y-2">{[1,2,3].map(i=><div key={i} className="h-12 skeleton rounded-xl"/>)}</div>
                   ) : allRides.slice(0, 5).map(ride => (
-                    <div key={ride.id} className="flex items-center gap-3 p-3 bg-stone-50 rounded-xl mb-2">
+                    <div key={ride.id} className="flex items-center gap-3 p-3 bg-slate-50 rounded-xl mb-2">
                       <span className="text-lg"><VehicleIcon type={ride.vehicle} size={18} className="text-primary-600" /></span>
                       <div className="flex-1 min-w-0">
-                        <p className="text-xs font-semibold text-stone-800 truncate">{ride.pickup} → {ride.destination}</p>
-                        <p className="text-xs text-stone-400">{formatDate(ride.createdAt)}</p>
+                        <p className="text-xs font-semibold text-slate-800 truncate">{ride.pickup} → {ride.destination}</p>
+                        <p className="text-xs text-slate-400">{formatDate(ride.createdAt)}</p>
                       </div>
-                      <span className={`text-xs px-2 py-0.5 rounded-md font-medium ${STATUS_COLORS[ride.status] || 'bg-stone-100 text-stone-500'}`}>
+                      <span className={`text-xs px-2 py-0.5 rounded-md font-medium ${STATUS_COLORS[ride.status] || 'bg-slate-100 text-slate-500'}`}>
                         {STATUS_LABELS[ride.status] || ride.status}
                       </span>
                     </div>
@@ -157,7 +157,7 @@ export default function AdminDashboard() {
 
                 {/* Driver Status */}
                 <div>
-                  <h3 className="font-display font-semibold text-stone-800 mb-3 text-sm">Driver Status</h3>
+                  <h3 className="font-display font-semibold text-slate-800 mb-3 text-sm">Driver Status</h3>
                   <div className="space-y-2">
                     {[
                       { label: 'Approved', count: approvedDrivers.length, color: 'bg-emerald-100 text-emerald-700' },
@@ -165,8 +165,8 @@ export default function AdminDashboard() {
                       { label: 'Rejected', count: allDrivers.filter(d => d.status === 'rejected').length, color: 'bg-red-100 text-red-600' },
                       { label: 'Currently Online', count: approvedDrivers.filter(d => d.isOnline).length, color: 'bg-primary-100 text-primary-700' },
                     ].map(({ label, count, color }) => (
-                      <div key={label} className="flex items-center justify-between p-3 bg-stone-50 rounded-xl">
-                        <span className="text-sm text-stone-700">{label}</span>
+                      <div key={label} className="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                        <span className="text-sm text-slate-700">{label}</span>
                         <span className={`text-xs font-bold px-2.5 py-1 rounded-md ${color}`}>{count}</span>
                       </div>
                     ))}
@@ -175,8 +175,8 @@ export default function AdminDashboard() {
               </div>
 
               {/* Shared ride stats */}
-              <div className="bg-stone-50 border border-stone-200/80 rounded-2xl p-5">
-                <h3 className="font-display font-semibold text-stone-800 mb-4 text-sm flex items-center gap-2">
+              <div className="bg-slate-50 border border-slate-200/80 rounded-2xl p-5">
+                <h3 className="font-display font-semibold text-slate-800 mb-4 text-sm flex items-center gap-2">
                   <Users size={15} className="text-primary-600" /> Shared Ride Analytics
                 </h3>
                 <div className="grid grid-cols-3 gap-4">
@@ -186,8 +186,8 @@ export default function AdminDashboard() {
                     { label: 'Active', value: sharedRides.filter(r => ['searching','accepted','ongoing'].includes(r.status)).length },
                   ].map(({ label, value }) => (
                     <div key={label} className="text-center">
-                      <p className="font-display font-bold text-2xl text-stone-900">{value}</p>
-                      <p className="text-xs text-stone-400 mt-0.5">{label}</p>
+                      <p className="font-display font-bold text-2xl text-slate-900">{value}</p>
+                      <p className="text-xs text-slate-400 mt-0.5">{label}</p>
                     </div>
                   ))}
                 </div>
@@ -200,7 +200,7 @@ export default function AdminDashboard() {
             <div className="space-y-4">
               {/* Pending */}
               <div>
-                <h3 className="font-display font-semibold text-stone-900 mb-3 flex items-center gap-2">
+                <h3 className="font-display font-semibold text-slate-900 mb-3 flex items-center gap-2">
                   Pending Applications
                   {pendingDrivers.length > 0 && (
                     <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-md font-semibold">
@@ -211,9 +211,9 @@ export default function AdminDashboard() {
                 {loading ? (
                   <div className="space-y-3">{[1,2].map(i=><div key={i} className="h-28 skeleton rounded-xl"/>)}</div>
                 ) : pendingDrivers.length === 0 ? (
-                  <div className="text-center py-8 bg-stone-50 rounded-2xl">
-                    <Shield size={28} className="mx-auto mb-2 text-stone-300" />
-                    <p className="text-stone-500 text-sm font-medium">No pending applications</p>
+                  <div className="text-center py-8 bg-slate-50 rounded-2xl">
+                    <Shield size={28} className="mx-auto mb-2 text-slate-300" />
+                    <p className="text-slate-500 text-sm font-medium">No pending applications</p>
                   </div>
                 ) : (
                   pendingDrivers.map(driver => (
@@ -229,11 +229,11 @@ export default function AdminDashboard() {
 
               {/* All drivers */}
               <div>
-                <h3 className="font-display font-semibold text-stone-900 mb-3 mt-6">All Drivers ({allDrivers.length})</h3>
+                <h3 className="font-display font-semibold text-slate-900 mb-3 mt-6">All Drivers ({allDrivers.length})</h3>
                 <div className="overflow-x-auto">
                   <table className="table">
                     <thead>
-                      <tr className="text-xs text-stone-400 border-b border-stone-100">
+                      <tr className="text-xs text-slate-400 border-b border-slate-100">
                         <th className="text-left py-2 pr-4">Driver</th>
                         <th className="text-left py-2 pr-4">Vehicle</th>
                         <th className="text-left py-2 pr-4">Status</th>
@@ -243,16 +243,16 @@ export default function AdminDashboard() {
                     </thead>
                     <tbody className="divide-y divide-ink-50">
                       {allDrivers.map(d => (
-                        <tr key={d.id} className="hover:bg-stone-50/70">
+                        <tr key={d.id} className="hover:bg-slate-50/70">
                           <td className="py-3 pr-4">
                             <div>
-                              <p className="font-medium text-stone-800">{d.name}</p>
-                              <p className="text-xs text-stone-400">{d.email}</p>
+                              <p className="font-medium text-slate-800">{d.name}</p>
+                              <p className="text-xs text-slate-400">{d.email}</p>
                             </div>
                           </td>
                           <td className="py-3 pr-4">
                             <span className="mr-1"><VehicleIcon type={d.vehicleType} size={18} className="text-primary-600" /></span>
-                            <span className="text-stone-600">{d.vehicleModel}</span>
+                            <span className="text-slate-600">{d.vehicleModel}</span>
                           </td>
                           <td className="py-3 pr-4">
                             <span className={`text-xs px-2 py-1 rounded-md font-semibold ${
@@ -266,7 +266,7 @@ export default function AdminDashboard() {
                           <td className="py-3 pr-4">
                             <Star size={12} className="inline -mt-0.5 fill-primary-500 text-primary-500" aria-hidden="true" /> {d.rating?.toFixed(1) || 'N/A'}
                           </td>
-                          <td className="py-3 text-stone-400 text-xs">{formatDate(d.createdAt)}</td>
+                          <td className="py-3 text-slate-400 text-xs">{formatDate(d.createdAt)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -280,9 +280,9 @@ export default function AdminDashboard() {
           {tab === 'rides' && (
             <div>
               <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display font-semibold text-stone-900">All Rides ({allRides.length})</h3>
+                <h3 className="font-display font-semibold text-slate-900">All Rides ({allRides.length})</h3>
                 <div className="flex gap-2 text-xs">
-                  <span className="bg-stone-100 text-stone-600 px-2 py-1 rounded-lg">
+                  <span className="bg-slate-100 text-slate-600 px-2 py-1 rounded-lg">
                     {completedRides.length} completed
                   </span>
                   <span className="badge badge-brand">
@@ -296,7 +296,7 @@ export default function AdminDashboard() {
                 <div className="overflow-x-auto">
                   <table className="table">
                     <thead>
-                      <tr className="text-xs text-stone-400 border-b border-stone-100">
+                      <tr className="text-xs text-slate-400 border-b border-slate-100">
                         <th className="text-left py-2 pr-4">Route</th>
                         <th className="text-left py-2 pr-4">Vehicle</th>
                         <th className="text-left py-2 pr-4">Fare</th>
@@ -306,24 +306,24 @@ export default function AdminDashboard() {
                     </thead>
                     <tbody className="divide-y divide-ink-50">
                       {allRides.map(ride => (
-                        <tr key={ride.id} className="hover:bg-stone-50/70">
+                        <tr key={ride.id} className="hover:bg-slate-50/70">
                           <td className="py-3 pr-4">
-                            <p className="font-medium text-stone-800 truncate max-w-[200px]">
+                            <p className="font-medium text-slate-800 truncate max-w-[200px]">
                               {ride.pickup} → {ride.destination}
                             </p>
                             {ride.isShared && <span className="text-xs text-primary-600 font-medium">Shared</span>}
                           </td>
                           <td className="py-3 pr-4">
                             <span><VehicleIcon type={ride.vehicle} size={18} className="text-primary-600" /></span>
-                            <span className="ml-1 text-stone-600 capitalize">{ride.vehicle}</span>
+                            <span className="ml-1 text-slate-600 capitalize">{ride.vehicle}</span>
                           </td>
-                          <td className="py-3 pr-4 font-semibold text-stone-900">₹{ride.fare || 'N/A'}</td>
+                          <td className="py-3 pr-4 font-semibold text-slate-900">₹{ride.fare || 'N/A'}</td>
                           <td className="py-3 pr-4">
-                            <span className={`text-xs px-2 py-0.5 rounded-md font-medium ${STATUS_COLORS[ride.status] || 'bg-stone-100 text-stone-500'}`}>
+                            <span className={`text-xs px-2 py-0.5 rounded-md font-medium ${STATUS_COLORS[ride.status] || 'bg-slate-100 text-slate-500'}`}>
                               {STATUS_LABELS[ride.status] || ride.status}
                             </span>
                           </td>
-                          <td className="py-3 text-stone-400 text-xs">{formatDate(ride.createdAt)}</td>
+                          <td className="py-3 text-slate-400 text-xs">{formatDate(ride.createdAt)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -336,10 +336,10 @@ export default function AdminDashboard() {
           {/* Transactions */}
           {tab === 'transactions' && (
             <div>
-              <div className="bg-stone-900 rounded-2xl p-5 text-white mb-5">
-                <p className="text-stone-300 text-sm mb-1">Total payments recorded</p>
+              <div className="bg-slate-900 rounded-2xl p-5 text-white mb-5">
+                <p className="text-slate-300 text-sm mb-1">Total payments recorded</p>
                 <p className="font-display font-bold text-4xl">₹{totalRevenue.toLocaleString()}</p>
-                <p className="text-stone-400 text-sm mt-1">
+                <p className="text-slate-400 text-sm mt-1">
                   {allTransactions.filter(t => t.status === 'success').length} successful transactions
                 </p>
               </div>
@@ -347,7 +347,7 @@ export default function AdminDashboard() {
               {loading ? (
                 <div className="space-y-2">{[1,2,3].map(i=><div key={i} className="h-12 skeleton rounded-xl"/>)}</div>
               ) : allTransactions.length === 0 ? (
-                <div className="text-center py-10 text-stone-400">
+                <div className="text-center py-10 text-slate-400">
                   <DollarSign size={32} className="mx-auto mb-2 opacity-30" />
                   <p className="text-sm font-medium">No transactions yet</p>
                   <p className="text-xs mt-1">Completed payments will appear here</p>
@@ -356,7 +356,7 @@ export default function AdminDashboard() {
                 <div className="overflow-x-auto">
                   <table className="table">
                     <thead>
-                      <tr className="text-xs text-stone-400 border-b border-stone-100">
+                      <tr className="text-xs text-slate-400 border-b border-slate-100">
                         <th className="text-left py-2 pr-4">Transaction ID</th>
                         <th className="text-left py-2 pr-4">Amount</th>
                         <th className="text-left py-2 pr-4">Method</th>
@@ -366,11 +366,11 @@ export default function AdminDashboard() {
                     </thead>
                     <tbody className="divide-y divide-ink-50">
                       {allTransactions.map(tx => (
-                        <tr key={tx.id} className="hover:bg-stone-50/70">
-                          <td className="py-3 pr-4 font-mono text-xs text-stone-500">#{tx.id.slice(-8).toUpperCase()}</td>
-                          <td className="py-3 pr-4 font-bold text-stone-900">₹{tx.amount}</td>
+                        <tr key={tx.id} className="hover:bg-slate-50/70">
+                          <td className="py-3 pr-4 font-mono text-xs text-slate-500">#{tx.id.slice(-8).toUpperCase()}</td>
+                          <td className="py-3 pr-4 font-bold text-slate-900">₹{tx.amount}</td>
                           <td className="py-3 pr-4">
-                            <span className="capitalize text-stone-600">{tx.method || 'N/A'}</span>
+                            <span className="capitalize text-slate-600">{tx.method || 'N/A'}</span>
                           </td>
                           <td className="py-3 pr-4">
                             <span className={`text-xs px-2 py-0.5 rounded-md font-medium ${
@@ -379,7 +379,7 @@ export default function AdminDashboard() {
                               'bg-amber-100 text-amber-700'
                             }`}>{tx.status}</span>
                           </td>
-                          <td className="py-3 text-stone-400 text-xs">{formatDate(tx.createdAt)}</td>
+                          <td className="py-3 text-slate-400 text-xs">{formatDate(tx.createdAt)}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -392,7 +392,7 @@ export default function AdminDashboard() {
           {/* Analytics */}
           {tab === 'analytics' && (
             <div className="space-y-5">
-              <h3 className="font-display font-semibold text-stone-900">Platform Analytics</h3>
+              <h3 className="font-display font-semibold text-slate-900">Platform Analytics</h3>
 
               {/* Vehicle breakdown */}
               <div className="grid md:grid-cols-3 gap-4">
@@ -400,14 +400,14 @@ export default function AdminDashboard() {
                   const count = allRides.filter(r => r.vehicle === vtype).length
                   const pct = allRides.length > 0 ? Math.round((count / allRides.length) * 100) : 0
                   return (
-                    <div key={vtype} className="bg-stone-50 rounded-2xl p-5">
+                    <div key={vtype} className="bg-slate-50 rounded-2xl p-5">
                       <div className="flex items-center gap-2 mb-3">
                         <VehicleIcon type={vtype} size={22} className="text-primary-600" />
-                        <span className="font-semibold text-stone-800 capitalize">{vtype}</span>
+                        <span className="font-semibold text-slate-800 capitalize">{vtype}</span>
                       </div>
-                      <p className="font-display font-bold text-3xl text-stone-900">{count}</p>
-                      <p className="text-xs text-stone-400 mt-1">{pct}% of all rides</p>
-                      <div className="mt-3 bg-stone-200 rounded-full h-1.5">
+                      <p className="font-display font-bold text-3xl text-slate-900">{count}</p>
+                      <p className="text-xs text-slate-400 mt-1">{pct}% of all rides</p>
+                      <div className="mt-3 bg-slate-200 rounded-full h-1.5">
                         <div className="bg-primary-500 h-1.5 rounded-full" style={{ width: `${pct}%` }} />
                       </div>
                     </div>
@@ -416,19 +416,19 @@ export default function AdminDashboard() {
               </div>
 
               {/* Payment methods */}
-              <div className="bg-stone-50 rounded-2xl p-5">
-                <h4 className="font-semibold text-stone-800 mb-4 text-sm">Payment Methods Used</h4>
+              <div className="bg-slate-50 rounded-2xl p-5">
+                <h4 className="font-semibold text-slate-800 mb-4 text-sm">Payment Methods Used</h4>
                 <div className="space-y-2">
                   {['phonepe', 'gpay', 'paytm', 'razorpay', 'cash'].map(method => {
                     const count = allTransactions.filter(t => t.method === method && t.status === 'success').length
                     const pct = allTransactions.length > 0 ? Math.round((count / allTransactions.length) * 100) : 0
                     return (
                       <div key={method} className="flex items-center gap-3">
-                        <span className="text-sm text-stone-700 capitalize w-20">{method}</span>
-                        <div className="flex-1 bg-stone-200 rounded-full h-2">
+                        <span className="text-sm text-slate-700 capitalize w-20">{method}</span>
+                        <div className="flex-1 bg-slate-200 rounded-full h-2">
                           <div className="bg-primary-400 h-2 rounded-full" style={{ width: `${pct}%` }} />
                         </div>
-                        <span className="text-xs text-stone-500 w-8 text-right">{count}</span>
+                        <span className="text-xs text-slate-500 w-8 text-right">{count}</span>
                       </div>
                     )
                   })}
@@ -436,12 +436,12 @@ export default function AdminDashboard() {
               </div>
 
               {/* Rating Distribution */}
-              <div className="bg-stone-50 rounded-2xl p-5">
-                <h4 className="font-semibold text-stone-800 mb-4 text-sm flex items-center gap-2">
+              <div className="bg-slate-50 rounded-2xl p-5">
+                <h4 className="font-semibold text-slate-800 mb-4 text-sm flex items-center gap-2">
                   <Star size={14} className="text-primary-400" /> Driver Rating Distribution
                 </h4>
                 {allDrivers.filter(d => d.rating > 0).length === 0 ? (
-                  <p className="text-sm text-stone-400">No ratings yet</p>
+                  <p className="text-sm text-slate-400">No ratings yet</p>
                 ) : (
                   <div className="space-y-2">
                     {[5,4,3,2,1].map(star => {
@@ -449,11 +449,11 @@ export default function AdminDashboard() {
                       const pct = allDrivers.length > 0 ? Math.round((count / allDrivers.length) * 100) : 0
                       return (
                         <div key={star} className="flex items-center gap-3">
-                          <span className="text-xs text-stone-600 w-8 flex items-center gap-0.5">{star}<Star size={10} className="fill-amber-400 text-amber-400" aria-hidden="true" /></span>
-                          <div className="flex-1 bg-stone-200 rounded-full h-2">
+                          <span className="text-xs text-slate-600 w-8 flex items-center gap-0.5">{star}<Star size={10} className="fill-amber-400 text-amber-400" aria-hidden="true" /></span>
+                          <div className="flex-1 bg-slate-200 rounded-full h-2">
                             <div className="bg-primary-400 h-2 rounded-full" style={{ width: `${pct}%` }} />
                           </div>
-                          <span className="text-xs text-stone-500 w-6 text-right">{count}</span>
+                          <span className="text-xs text-slate-500 w-6 text-right">{count}</span>
                         </div>
                       )
                     })}
@@ -479,14 +479,14 @@ function DriverApprovalCard({ driver, onApprove, onReject, approving, rejecting 
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <div>
-              <p className="font-semibold text-stone-900">{driver.name}</p>
-              <p className="text-xs text-stone-400">{driver.email} · {driver.phone}</p>
-              <p className="text-xs text-stone-500 mt-1">
+              <p className="font-semibold text-slate-900">{driver.name}</p>
+              <p className="text-xs text-slate-400">{driver.email} · {driver.phone}</p>
+              <p className="text-xs text-slate-500 mt-1">
                 <span className="capitalize">{driver.vehicleType}</span> · {driver.vehicleModel} · {driver.vehicleNumber}
               </p>
-              <p className="text-xs text-stone-400 mt-0.5">License: {driver.licenseNumber}</p>
+              <p className="text-xs text-slate-400 mt-0.5">License: {driver.licenseNumber}</p>
             </div>
-            <span className="text-xs text-stone-400 shrink-0">{formatDate(driver.createdAt)}</span>
+            <span className="text-xs text-slate-400 shrink-0">{formatDate(driver.createdAt)}</span>
           </div>
 
           {driver.licenseUrl && (
@@ -496,7 +496,7 @@ function DriverApprovalCard({ driver, onApprove, onReject, approving, rejecting 
                 <Eye size={12} /> {showLicense ? 'Hide' : 'View'} License
               </button>
               {showLicense && (
-                <img src={driver.licenseUrl} alt="License" className="mt-2 max-h-32 rounded-xl object-cover border border-stone-200" />
+                <img src={driver.licenseUrl} alt="License" className="mt-2 max-h-32 rounded-xl object-cover border border-slate-200" />
               )}
             </div>
           )}

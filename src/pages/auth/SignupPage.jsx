@@ -27,19 +27,19 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 flex items-center justify-center py-12 px-4">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 bg-primary-500 rounded-2xl flex items-center justify-center">
-              <Car size={20} className="text-white" />
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center">
+              <Car size={18} className="text-white" />
             </div>
-            <span className="font-display font-bold text-xl text-stone-900">
-              Ride<span className="text-primary-500">Mate</span>
+            <span className="font-semibold text-xl text-slate-900 tracking-tight">
+              RideMate
             </span>
           </Link>
-          <h1 className="font-display font-bold text-2xl text-stone-900 mb-1">Create account</h1>
-          <p className="text-stone-500 text-sm">Create an account to book rides or apply to drive.</p>
+          <h1 className="font-bold text-2xl text-slate-900 mb-1">Create account</h1>
+          <p className="text-slate-500 text-sm">Sign up to book rides or apply to drive</p>
         </div>
 
         <div className="card p-7 sm:p-8">
@@ -50,11 +50,11 @@ export default function SignupPage() {
           )}
 
           {/* Role selector */}
-          <div className="grid grid-cols-2 gap-2 mb-5 p-1 bg-stone-50 rounded-2xl">
+          <div className="grid grid-cols-2 gap-2 mb-5 p-1 bg-slate-50 rounded-2xl">
             {[{ value: 'user', label: 'Rider' }, { value: 'driver', label: 'Driver' }].map(({ value, label }) => (
               <button key={value} type="button"
                 onClick={() => set('role', value)}
-                className={`py-2.5 rounded-xl text-sm font-semibold transition-all ${form.role === value ? 'bg-white shadow-sm text-primary-600' : 'text-stone-500'}`}>
+                className={`py-2.5 rounded-xl text-sm font-semibold transition-all ${form.role === value ? 'bg-white shadow-sm text-primary-600' : 'text-slate-500'}`}>
                 {label}
               </button>
             ))}
@@ -62,46 +62,46 @@ export default function SignupPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Full Name</label>
+              <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Full Name</label>
               <div className="relative">
-                <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type="text" required value={form.name} onChange={e => set('name', e.target.value)}
                   className="input pl-10" placeholder="Priya Sharma" />
               </div>
             </div>
             <div>
-              <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Email</label>
+              <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Email</label>
               <div className="relative">
-                <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type="email" required value={form.email} onChange={e => set('email', e.target.value)}
                   className="input pl-10" placeholder="you@example.com" />
               </div>
             </div>
             <div>
-              <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Phone</label>
+              <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Phone</label>
               <div className="relative">
-                <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type="tel" value={form.phone} onChange={e => set('phone', e.target.value)}
                   className="input pl-10" placeholder="10-digit mobile number" />
               </div>
             </div>
             <div>
-              <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Password</label>
+              <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Password</label>
               <div className="relative">
-                <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type={showPass ? 'text' : 'password'} required value={form.password}
                   onChange={e => set('password', e.target.value)}
                   className="input pl-10 pr-10" placeholder="Min. 6 characters" />
                 <button type="button" onClick={() => setShowPass(!showPass)} aria-label={showPass ? 'Hide password' : 'Show password'} aria-pressed={showPass}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100">
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100">
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
             </div>
             <div>
-              <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Confirm Password</label>
+              <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Confirm Password</label>
               <div className="relative">
-                <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input type={showPass ? 'text' : 'password'} required value={form.confirm}
                   onChange={e => set('confirm', e.target.value)}
                   className="input pl-10" placeholder="Re-enter password" />
@@ -113,8 +113,8 @@ export default function SignupPage() {
           </form>
 
           <div className="relative my-4">
-            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-stone-200" /></div>
-            <div className="relative flex justify-center"><span className="px-3 bg-white text-stone-400 text-xs">or</span></div>
+            <div className="absolute inset-0 flex items-center"><div className="w-full border-t border-slate-200" /></div>
+            <div className="relative flex justify-center"><span className="px-3 bg-white text-slate-400 text-xs">or</span></div>
           </div>
 
           <button onClick={async () => { setLoading(true); try { await signInWithGoogle(); navigate('/dashboard') } catch(e){setError(e.message)} finally{setLoading(false)} }}
@@ -128,7 +128,7 @@ export default function SignupPage() {
             Continue with Google
           </button>
 
-          <p className="text-xs text-stone-500 text-center mt-5 leading-relaxed">
+          <p className="text-xs text-slate-500 text-center mt-5 leading-relaxed">
             By creating an account you agree to our{' '}
             <Link to="/terms" className="text-primary-700 underline underline-offset-2 hover:text-primary-800">Terms and Conditions</Link>{' '}
             and{' '}
@@ -136,7 +136,7 @@ export default function SignupPage() {
           </p>
         </div>
 
-        <p className="text-center text-sm text-stone-400 mt-5">
+        <p className="text-center text-sm text-slate-400 mt-5">
           Already have an account?{' '}
           <Link to="/login" className="text-primary-500 font-semibold hover:text-primary-600">Sign in</Link>
         </p>

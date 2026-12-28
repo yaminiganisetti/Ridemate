@@ -5,7 +5,7 @@ import { SITE } from '../../config/site'
 export function Section({ title, children }) {
   return (
     <section>
-      <h2 className="text-lg font-semibold text-stone-900 dark:text-white mb-3">{title}</h2>
+      <h2 className="text-lg font-semibold text-slate-900 dark:text-white mb-3">{title}</h2>
       <div className="space-y-3">{children}</div>
     </section>
   )
@@ -37,14 +37,14 @@ export default function LegalLayout({ title, updated, children }) {
   useEffect(() => { window.scrollTo(0, 0) }, [pathname])
 
   return (
-    <div className="pt-14 bg-white dark:bg-stone-950 min-h-screen">
+    <div className="pt-14 bg-white dark:bg-slate-950 min-h-screen">
       <article className="max-w-3xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-        <h1 className="text-3xl font-bold tracking-tight text-stone-900 dark:text-white">{title}</h1>
-        <p className="text-sm text-stone-500 mt-2 mb-10">Last updated: {updated}</p>
-        <div className="space-y-8 text-[15px] leading-relaxed text-stone-700 dark:text-stone-300">
+        <h1 className="text-3xl font-bold tracking-tight text-slate-900 dark:text-white">{title}</h1>
+        <p className="text-sm text-slate-500 mt-2 mb-10">Last updated: {updated}</p>
+        <div className="space-y-8 text-[15px] leading-relaxed text-slate-700 dark:text-slate-300">
           {children}
         </div>
-        <div className="mt-12 pt-6 border-t border-stone-200 dark:border-stone-800 text-sm flex gap-5">
+        <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800 text-sm flex gap-5">
           <Link to="/privacy" className="text-primary-700 hover:text-primary-800 underline underline-offset-2">Privacy Policy</Link>
           <Link to="/terms" className="text-primary-700 hover:text-primary-800 underline underline-offset-2">Terms and Conditions</Link>
         </div>

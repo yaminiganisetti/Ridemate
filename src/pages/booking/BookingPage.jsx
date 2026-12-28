@@ -210,10 +210,10 @@ export default function BookingPage() {
   }
 
   return (
-        <div className="min-h-screen bg-stone-50 dark:bg-stone-950 pt-16">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pt-16">
       <div className={`container-wide py-6 ${step === 'select' ? 'pb-28 lg:pb-6' : ''}`}>
         <button onClick={() => navigate(-1)}
-          className="flex items-center gap-2 text-sm text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 mb-3 -ml-2 px-2 py-2 rounded-lg transition-colors">
+          className="flex items-center gap-2 text-sm text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 mb-3 -ml-2 px-2 py-2 rounded-lg transition-colors">
           <ArrowLeft size={15} /> Back
         </button>
 
@@ -221,7 +221,7 @@ export default function BookingPage() {
 
           {/* ── Map + shared rides ── */}
           <div className="space-y-4 lg:sticky lg:top-20">
-            <div className="card dark:bg-stone-900 dark:border-stone-800 overflow-hidden relative h-72 sm:h-80 lg:h-[calc(100vh-170px)] lg:min-h-[420px]">
+            <div className="card dark:bg-slate-900 dark:border-slate-800 overflow-hidden relative h-72 sm:h-80 lg:h-[calc(100vh-170px)] lg:min-h-[420px]">
               <MapView
                 pickup={pickupCoords}
                 destination={destCoords}
@@ -236,29 +236,29 @@ export default function BookingPage() {
                 onRouteInfo={setRouteInfo}
               />
               {(step === 'input' || step === 'select') && (
-                <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-xl border border-stone-200/80 shadow-sm p-1 text-xs">
-                  <span className="px-2 text-stone-500 font-medium hidden sm:inline">Click map:</span>
+                <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/80 shadow-sm p-1 text-xs">
+                  <span className="px-2 text-slate-500 font-medium hidden sm:inline">Click map:</span>
                   <button type="button" onClick={() => setMapPickTarget('pickup')}
-                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${mapPickTarget === 'pickup' ? 'bg-primary-600 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${mapPickTarget === 'pickup' ? 'bg-primary-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
                     Pickup
                   </button>
                   <button type="button" onClick={() => setMapPickTarget('destination')}
-                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${mapPickTarget === 'destination' ? 'bg-primary-600 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${mapPickTarget === 'destination' ? 'bg-primary-600 text-white' : 'text-slate-600 hover:bg-slate-100'}`}>
                     Destination
                   </button>
                 </div>
               )}
               {estimates && (
-                <div className="absolute bottom-7 left-3 z-10 bg-white/95 backdrop-blur-sm rounded-xl border border-stone-200/80 shadow-sm px-3 py-2 text-xs text-stone-700">
+                <div className="absolute bottom-7 left-3 z-10 bg-white/95 backdrop-blur-sm rounded-xl border border-slate-200/80 shadow-sm px-3 py-2 text-xs text-slate-700">
                   {routeInfo ? (
-                    <span>Driving route <span className="font-semibold text-stone-900">{routeInfo.distanceText}</span> · <span className="font-semibold text-primary-700">{routeInfo.durationText}</span></span>
+                    <span>Driving route <span className="font-semibold text-slate-900">{routeInfo.distanceText}</span> · <span className="font-semibold text-primary-700">{routeInfo.durationText}</span></span>
                   ) : (
-                    <span>Straight-line distance <span className="font-semibold text-stone-900">{formatDistance(estimates.km)}</span></span>
+                    <span>Straight-line distance <span className="font-semibold text-slate-900">{formatDistance(estimates.km)}</span></span>
                   )}
                 </div>
               )}
               {step === 'searching' && (
-                <div className="absolute top-3 right-3 z-10 bg-white/95 rounded-lg border border-stone-200 shadow-md px-3 py-2 text-sm text-stone-800 flex items-center gap-2">
+                <div className="absolute top-3 right-3 z-10 bg-white/95 rounded-lg border border-slate-200 shadow-md px-3 py-2 text-sm text-slate-800 flex items-center gap-2">
                   <Loader size={14} className="animate-spin text-primary-600" aria-hidden="true" /> Finding a {vehicle} driver
                 </div>
               )}
@@ -268,9 +268,9 @@ export default function BookingPage() {
 
           {/* ── Booking panel ── */}
           <div className="space-y-4">
-            <div className="card p-5 dark:bg-stone-900 dark:border-stone-800">
+            <div className="card p-5 dark:bg-slate-900 dark:border-slate-800">
               <div className="flex items-center justify-between gap-3 mb-4">
-                <h1 className="font-semibold text-stone-900 dark:text-white">Book a ride</h1>
+                <h1 className="font-semibold text-slate-900 dark:text-white">Book a ride</h1>
                 <div className="flex items-center gap-1" aria-label="Booking progress">
                   {['input', 'select', 'searching', 'ongoing'].map((s, idx) => {
                     const currentIdx = step === 'input' ? 0 : step === 'select' ? 1 : step === 'searching' ? 2 : 3
@@ -278,7 +278,7 @@ export default function BookingPage() {
                       <span
                         key={s}
                         className={`h-1.5 rounded-full transition-all duration-300 ${
-                          idx === currentIdx ? 'w-5 bg-primary-600' : idx < currentIdx ? 'w-2.5 bg-primary-300' : 'w-2.5 bg-stone-200 dark:bg-stone-700'
+                          idx === currentIdx ? 'w-5 bg-primary-600' : idx < currentIdx ? 'w-2.5 bg-primary-300' : 'w-2.5 bg-slate-200 dark:bg-slate-700'
                         }`}
                       />
                     )
@@ -286,13 +286,13 @@ export default function BookingPage() {
                 </div>
               </div>
               {['accepted', 'arrived', 'ongoing'].includes(step) && (
-                <div className="relative pl-6 mb-5 space-y-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 p-4 pl-10">
-                  <span aria-hidden="true" className="absolute left-[22px] top-6 bottom-6 w-px bg-stone-300" />
-                  <p className="relative text-sm font-semibold text-stone-900 dark:text-white">
+                <div className="relative pl-6 mb-5 space-y-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-4 pl-10">
+                  <span aria-hidden="true" className="absolute left-[22px] top-6 bottom-6 w-px bg-slate-300" />
+                  <p className="relative text-sm font-semibold text-slate-900 dark:text-white">
                     <span aria-hidden="true" className="absolute -left-6 top-1 w-[11px] h-[11px] rounded-full border-2 border-green-600 bg-white" />
                     <span className="block truncate">{pickup}</span>
                   </p>
-                  <p className="relative text-sm text-stone-700 dark:text-stone-300">
+                  <p className="relative text-sm text-slate-700 dark:text-slate-300">
                     <span aria-hidden="true" className="absolute -left-6 top-1 w-[11px] h-[11px] rounded-sm bg-primary-600" />
                     <span className="block truncate">{destination}</span>
                   </p>
@@ -310,7 +310,7 @@ export default function BookingPage() {
                       <input value={pickup} onChange={e => { setPickup(e.target.value); setPickupCoords(null); setPickupMeta(null); handleSearch(e.target.value,'pickup') }}
                         className="input input-with-icon pr-10" placeholder="Pickup location" />
                       <button type="button" onClick={autoDetect} disabled={locating} aria-label="Use my current location" title="Use my current location"
-                        className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-stone-500 hover:text-primary-600 hover:bg-stone-100 transition-colors">
+                        className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-slate-500 hover:text-primary-600 hover:bg-slate-100 transition-colors">
                         <Navigation size={15} className={locating ? 'animate-spin' : ''} />
                       </button>
                     </div>
@@ -320,7 +320,7 @@ export default function BookingPage() {
                         className="input input-with-icon pr-10" placeholder="Where to?" />
                       {(pickup || destination) && (
                         <button type="button" onClick={handleSwapLocations} aria-label="Swap pickup and destination" title="Swap pickup and destination"
-                          className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-stone-400 hover:text-primary-600 hover:bg-stone-100 transition-colors">
+                          className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary-600 hover:bg-slate-100 transition-colors">
                           <ArrowUpDown size={14} />
                         </button>
                       )}
@@ -328,24 +328,24 @@ export default function BookingPage() {
 
                     {/* Suggestions */}
                     {(suggestions.length > 0 || searching) && (
-                      <div className="absolute inset-x-0 top-full z-30 mt-1 bg-white dark:bg-stone-900 rounded-xl shadow-dropdown border border-stone-200 dark:border-stone-700 overflow-hidden">
+                      <div className="absolute inset-x-0 top-full z-30 mt-1 bg-white dark:bg-slate-900 rounded-xl shadow-dropdown border border-slate-200 dark:border-slate-700 overflow-hidden">
                         {searching && (
-                          <div className="flex items-center gap-2 px-4 py-3 text-sm text-stone-400">
+                          <div className="flex items-center gap-2 px-4 py-3 text-sm text-slate-400">
                             <Loader size={12} className="animate-spin" /> Searching…
                           </div>
                         )}
                         {suggestions.slice(0,6).map((s, i) => (
                           <button key={i} onClick={() => selectSuggestion(s)}
-                            className="w-full text-left px-4 py-3 text-sm hover:bg-stone-50 dark:hover:bg-stone-800 border-b border-stone-100 dark:border-stone-800 last:border-0 transition-colors flex items-start gap-2.5">
-                            <MapPin size={13} className={`mt-0.5 shrink-0 ${s.source === 'local' ? 'text-primary-500' : 'text-stone-300'}`} />
+                            className="w-full text-left px-4 py-3 text-sm hover:bg-slate-50 dark:hover:bg-slate-800 border-b border-slate-100 dark:border-slate-800 last:border-0 transition-colors flex items-start gap-2.5">
+                            <MapPin size={13} className={`mt-0.5 shrink-0 ${s.source === 'local' ? 'text-primary-500' : 'text-slate-300'}`} />
                             <div className="min-w-0">
-                              <p className="font-medium text-stone-800 dark:text-stone-200 truncate">{s.name}</p>
-                              {s.tamilName && <p className="text-xs text-stone-400 truncate">{s.tamilName}</p>}
-                              <p className="text-xs text-stone-400 truncate">{[s.district, s.state].filter(Boolean).join(', ')}</p>
+                              <p className="font-medium text-slate-800 dark:text-slate-200 truncate">{s.name}</p>
+                              {s.tamilName && <p className="text-xs text-slate-400 truncate">{s.tamilName}</p>}
+                              <p className="text-xs text-slate-400 truncate">{[s.district, s.state].filter(Boolean).join(', ')}</p>
                             </div>
                           </button>
                         ))}
-                        <button onClick={() => setSuggestions([])} className="w-full text-xs text-center py-2 text-stone-400 hover:text-stone-600 border-t border-stone-100 dark:border-stone-800">
+                        <button onClick={() => setSuggestions([])} className="w-full text-xs text-center py-2 text-slate-400 hover:text-slate-600 border-t border-slate-100 dark:border-slate-800">
                           Dismiss
                         </button>
                       </div>
@@ -354,21 +354,21 @@ export default function BookingPage() {
 
                   {/* Vehicle selector */}
                   <div className="mb-5">
-                    <label className="block text-xs font-semibold text-stone-500 uppercase tracking-wide mb-3">Vehicle</label>
+                    <label className="block text-xs font-semibold text-slate-500 uppercase tracking-wide mb-3">Vehicle</label>
                     <div className="grid grid-cols-3 gap-2" role="group" aria-label="Choose a vehicle">
                       {VEHICLE_TYPES.map(type => {
                         const c = FARE_CONFIG[type]
                         const sel = vehicle === type
                         return (
                           <button key={type} type="button" onClick={() => handleVehicleChange(type)} aria-pressed={sel}
-                            className={`relative text-left rounded-xl border p-2.5 transition-all duration-150 ${sel ? 'border-primary-600 ring-1 ring-primary-600 bg-primary-50/40 dark:bg-stone-800' : 'border-stone-200 dark:border-stone-700 bg-white dark:bg-stone-900 hover:border-stone-300 hover:bg-stone-50'}`}>
+                            className={`relative text-left rounded-xl border p-2.5 transition-all duration-150 ${sel ? 'border-primary-600 ring-1 ring-primary-600 bg-primary-50/40 dark:bg-slate-800' : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-300 hover:bg-slate-50'}`}>
                             <VehicleImage type={type} label={c.label} className="h-12 rounded-lg mb-1.5" iconSize={22} />
                             <span className="flex items-center justify-between gap-1">
-                              <span className="text-sm font-semibold text-stone-900 dark:text-white">{c.label}</span>
+                              <span className="text-sm font-semibold text-slate-900 dark:text-white">{c.label}</span>
                               {sel && <Check size={14} className="text-primary-600 shrink-0" aria-label="Selected" />}
                             </span>
-                            <span className="block text-[11px] text-stone-500">{seatsLabel(type)}</span>
-                            <span className="block text-sm font-bold text-stone-900 dark:text-white mt-0.5">
+                            <span className="block text-[11px] text-slate-500">{seatsLabel(type)}</span>
+                            <span className="block text-sm font-bold text-slate-900 dark:text-white mt-0.5">
                               {estimates ? `₹${estimates.fares[type]}` : `From ₹${c.minFare}`}
                             </span>
                           </button>
@@ -379,10 +379,10 @@ export default function BookingPage() {
 
                   {/* Shared toggle */}
                   {vehicle !== 'bike' && (
-                    <div className="flex items-center justify-between p-3.5 bg-stone-50 dark:bg-stone-800 rounded-xl border border-stone-200 dark:border-stone-700 mb-5">
+                    <div className="flex items-center justify-between p-3.5 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 mb-5">
                       <div>
-                        <p className="text-sm font-medium text-stone-800 dark:text-stone-200">Share ride</p>
-                        <p className="text-xs text-stone-500">Split fare with others</p>
+                        <p className="text-sm font-medium text-slate-800 dark:text-slate-200">Share ride</p>
+                        <p className="text-xs text-slate-500">Split fare with others</p>
                       </div>
                       <button onClick={() => setIsShared(!isShared)}
                         className={`toggle ${isShared ? 'toggle-on' : ''}`}
@@ -402,28 +402,28 @@ export default function BookingPage() {
                   {/* Fare summary */}
                   {step === 'select' && fare && (
                     <div className="space-y-3">
-                      <div className="bg-stone-50 dark:bg-stone-800 rounded-xl border border-stone-200 dark:border-stone-700 p-4">
+                      <div className="bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 p-4">
                         <div className="space-y-2 text-sm mb-3">
                           <div className="flex justify-between">
-                            <span className="text-stone-500">Straight-line distance</span>
-                            <span className="font-medium text-stone-800 dark:text-stone-200">{formatDistance(distance)}</span>
+                            <span className="text-slate-500">Straight-line distance</span>
+                            <span className="font-medium text-slate-800 dark:text-slate-200">{formatDistance(distance)}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-stone-500">Est. time</span>
-                            <span className="font-medium text-stone-800 dark:text-stone-200">{formatDuration(duration)}</span>
+                            <span className="text-slate-500">Est. time</span>
+                            <span className="font-medium text-slate-800 dark:text-slate-200">{formatDuration(duration)}</span>
                           </div>
                           <div className="flex justify-between">
-                            <span className="text-stone-500">Vehicle</span>
-                            <span className="font-medium text-stone-800 dark:text-stone-200 inline-flex items-center gap-1.5"><VehicleIcon type={vehicle} size={14} /> {cfg.label}</span>
+                            <span className="text-slate-500">Vehicle</span>
+                            <span className="font-medium text-slate-800 dark:text-slate-200 inline-flex items-center gap-1.5"><VehicleIcon type={vehicle} size={14} /> {cfg.label}</span>
                           </div>
                         </div>
-                        <div className="pt-3 border-t border-stone-200 dark:border-stone-700 flex justify-between items-center">
-                          <span className="text-sm font-semibold text-stone-700 dark:text-stone-300">Total fare</span>
+                        <div className="pt-3 border-t border-slate-200 dark:border-slate-700 flex justify-between items-center">
+                          <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">Total fare</span>
                           <span className={`text-2xl font-bold ${acc.fare}`}>₹{fare}</span>
                         </div>
-                        {isShared && <p className="text-xs text-stone-500 mt-1">Per person · shared</p>}
+                        {isShared && <p className="text-xs text-slate-500 mt-1">Per person · shared</p>}
                       </div>
-                      <div className="fixed bottom-0 inset-x-0 z-30 p-3 bg-white/95 border-t border-stone-200 shadow-[0_-4px_12px_rgba(28,25,23,0.08)] lg:static lg:p-0 lg:bg-transparent lg:border-0 lg:shadow-none">
+                      <div className="fixed bottom-0 inset-x-0 z-30 p-3 bg-white/95 border-t border-slate-200 shadow-[0_-4px_12px_rgba(28,25,23,0.08)] lg:static lg:p-0 lg:bg-transparent lg:border-0 lg:shadow-none">
                         <button onClick={handleBookRide} disabled={loading}
                           className={`btn btn-lg w-full text-white ${acc.btn} transition-colors`}>
                           {loading ? <Loader size={15} className="animate-spin" /> : null}
@@ -444,8 +444,8 @@ export default function BookingPage() {
                   <div className="w-14 h-14 bg-primary-50 dark:bg-primary-900/30 rounded-2xl flex items-center justify-center mx-auto mb-4 border border-primary-100 dark:border-primary-800">
                     <Loader size={22} className="text-primary-600 animate-spin" />
                   </div>
-                  <p className="font-semibold text-stone-900 dark:text-white mb-1">Finding your driver</p>
-                  <p className="text-sm text-stone-500 mb-6">Matching with a nearby {vehicle} driver…</p>
+                  <p className="font-semibold text-slate-900 dark:text-white mb-1">Finding your driver</p>
+                  <p className="text-sm text-slate-500 mb-6">Matching with a nearby {vehicle} driver…</p>
                   <button onClick={handleCancelRide} disabled={cancelLoading}
                     className="btn btn-secondary mx-auto flex items-center gap-2">
                     {cancelLoading ? <Loader size={13} className="animate-spin" /> : <X size={13} />} Cancel
@@ -465,13 +465,13 @@ export default function BookingPage() {
                     {step === 'arrived' ? 'Driver has arrived at pickup' : 'Driver confirmed and on the way'}
                   </div>
 
-                  <div className="flex items-center gap-3 p-4 bg-stone-50 dark:bg-stone-800 rounded-xl border border-stone-200 dark:border-stone-700">
+                  <div className="flex items-center gap-3 p-4 bg-slate-50 dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700">
                     <div className="w-11 h-11 bg-primary-600 rounded-xl flex items-center justify-center text-white font-bold text-lg shrink-0">
                       {driver.name?.[0]?.toUpperCase() || 'D'}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold text-stone-900 dark:text-white">{driver.name}</p>
-                      <p className="text-xs text-stone-500 truncate">{driver.vehicle}</p>
+                      <p className="font-semibold text-slate-900 dark:text-white">{driver.name}</p>
+                      <p className="text-xs text-slate-500 truncate">{driver.vehicle}</p>
                       {driver.rating > 0 && <p className="text-xs text-amber-700 font-medium mt-0.5 flex items-center gap-1"><Star size={12} className="fill-current" aria-hidden="true" /> {Number(driver.rating).toFixed(1)}</p>}
                     </div>
                     <div className="flex items-center gap-1">
@@ -494,8 +494,8 @@ export default function BookingPage() {
                 <div className="text-center py-8 space-y-4">
                   <VehicleIcon type={vehicle} size={36} className="mx-auto text-primary-600" />
                   <div>
-                    <p className="font-semibold text-stone-900 dark:text-white">Ride in progress</p>
-                    <p className="text-sm text-stone-500 mt-1">{driver?.name} is taking you to your destination</p>
+                    <p className="font-semibold text-slate-900 dark:text-white">Ride in progress</p>
+                    <p className="text-sm text-slate-500 mt-1">{driver?.name} is taking you to your destination</p>
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <button onClick={() => setShowChat(true)} className="btn btn-secondary"><MessageSquare size={15} aria-hidden="true" /> Chat</button>
@@ -511,8 +511,8 @@ export default function BookingPage() {
                     <Check size={24} className="text-green-600" />
                   </div>
                   <div>
-                    <p className="font-semibold text-stone-900 dark:text-white">Ride completed!</p>
-                    <p className="text-sm text-stone-500 mt-1">Thank you for riding with us</p>
+                    <p className="font-semibold text-slate-900 dark:text-white">Ride completed!</p>
+                    <p className="text-sm text-slate-500 mt-1">Thank you for riding with us</p>
                   </div>
                   <button onClick={() => setShowFeedback(true)} className="btn btn-secondary w-full">Rate your driver</button>
                   <button onClick={() => { setStep('input'); setRideId(null); setDriver(null); setRideData(null) }}

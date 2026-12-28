@@ -22,13 +22,16 @@ export const getInitials = (name = '') =>
   name.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase();
 
 export const STATUS_COLORS = {
-  pending: 'bg-yellow-100 text-yellow-700',
-  accepted: 'bg-primary-100 text-primary-700',
-  picked_up: 'bg-primary-100 text-primary-700',
-  in_progress: 'bg-orange-100 text-orange-700',
-  completed: 'bg-green-100 text-green-700',
-  cancelled: 'bg-red-100 text-red-700',
-  rejected: 'bg-red-100 text-red-700',
+  pending: 'bg-amber-50 text-amber-700 border border-amber-200/70',
+  searching: 'bg-amber-50 text-amber-700 border border-amber-200/70',
+  accepted: 'bg-primary-50 text-primary-700 border border-primary-200/70',
+  arrived: 'bg-accent-50 text-accent-700 border border-accent-200/70',
+  picked_up: 'bg-primary-50 text-primary-700 border border-primary-200/70',
+  in_progress: 'bg-primary-50 text-primary-700 border border-primary-200/70',
+  ongoing: 'bg-primary-50 text-primary-700 border border-primary-200/70',
+  completed: 'bg-green-50 text-green-700 border border-green-200/70',
+  cancelled: 'bg-red-50 text-red-700 border border-red-200/70',
+  rejected: 'bg-red-50 text-red-700 border border-red-200/70',
 };
 
 export const STATUS_LABELS = {

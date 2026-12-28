@@ -8,7 +8,7 @@ const sizes = {
   xl: 'w-16 h-16 text-lg',
 };
 
-const colors = ['bg-orange-500', 'bg-amber-600', 'bg-green-600', 'bg-stone-600', 'bg-red-500', 'bg-yellow-600'];
+const colors = ['bg-orange-500', 'bg-amber-600', 'bg-green-600', 'bg-slate-600', 'bg-red-500', 'bg-yellow-600'];
 
 export default function Avatar({ name = '', src, size = 'md', className = '' }) {
   const colorIdx = name.charCodeAt(0) % colors.length;

@@ -64,12 +64,12 @@ export default function DriverRegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 py-12 px-4">
+    <div className="min-h-screen bg-slate-50 py-12 px-4">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
-          <h1 className="font-display font-bold text-3xl text-stone-900 mb-2">Become a Driver Partner</h1>
-          <p className="text-stone-400">Register your vehicle and documents. An admin reviews each application before you can accept rides.</p>
+          <h1 className="font-display font-bold text-3xl text-slate-900 mb-2">Become a Driver Partner</h1>
+          <p className="text-slate-400">Register your vehicle and documents. An admin reviews each application before you can accept rides.</p>
         </div>
 
         {/* Steps indicator */}
@@ -79,15 +79,15 @@ export default function DriverRegisterPage() {
               <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all ${
                 step > s ? 'bg-emerald-500 text-white' :
                 step === s ? 'bg-primary-500 text-white' :
-                'bg-stone-200 text-stone-500'
+                'bg-slate-200 text-slate-500'
               }`}>
                 {step > s ? <CheckCircle size={16} /> : s}
               </div>
-              {s < 3 && <div className={`w-12 h-0.5 ${step > s ? 'bg-emerald-400' : 'bg-stone-200'}`} />}
+              {s < 3 && <div className={`w-12 h-0.5 ${step > s ? 'bg-emerald-400' : 'bg-slate-200'}`} />}
             </div>
           ))}
         </div>
-        <div className="flex justify-center gap-12 mb-8 text-xs text-stone-400">
+        <div className="flex justify-center gap-12 mb-8 text-xs text-slate-400">
           <span className={step >= 1 ? 'text-primary-600 font-medium' : ''}>Personal Info</span>
           <span className={step >= 2 ? 'text-primary-600 font-medium' : ''}>Vehicle Details</span>
           <span className={step >= 3 ? 'text-primary-600 font-medium' : ''}>Documents</span>
@@ -104,25 +104,25 @@ export default function DriverRegisterPage() {
             {/* Step 1: Personal Info */}
             {step === 1 && (
               <div className="space-y-5">
-                <h2 className="font-display font-semibold text-xl text-stone-900 mb-2">Personal Information</h2>
+                <h2 className="font-display font-semibold text-xl text-slate-900 mb-2">Personal Information</h2>
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Full Name *</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Full Name *</label>
                   <div className="relative">
-                    <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                    <User size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input value={form.name} onChange={e => set('name', e.target.value)}
                       required className="input pl-10" placeholder="Your full legal name" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Phone Number *</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Phone Number *</label>
                   <div className="relative">
-                    <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                    <Phone size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input value={form.phone} onChange={e => set('phone', e.target.value)}
                       required type="tel" className="input pl-10" placeholder="10-digit mobile number" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Aadhaar Number (optional)</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Aadhaar Number (optional)</label>
                   <input value={form.aadhaar} onChange={e => set('aadhaar', e.target.value)}
                     className="input" placeholder="XXXX XXXX XXXX" maxLength={14} />
                 </div>
@@ -134,32 +134,32 @@ export default function DriverRegisterPage() {
             {/* Step 2: Vehicle */}
             {step === 2 && (
               <div className="space-y-5">
-                <h2 className="font-display font-semibold text-xl text-stone-900 mb-2">Vehicle Details</h2>
+                <h2 className="font-display font-semibold text-xl text-slate-900 mb-2">Vehicle Details</h2>
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 mb-2 block">Vehicle Type *</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-2 block">Vehicle Type *</label>
                   <div className="grid grid-cols-3 gap-3">
                     {VEHICLE_TYPES.map(v => (
                       <button key={v.value} type="button" onClick={() => set('vehicleType', v.value)}
                         className={`p-4 rounded-2xl border-2 text-center transition-all ${
-                          form.vehicleType === v.value ? 'border-primary-500 bg-primary-50' : 'border-stone-200 hover:border-stone-300'
+                          form.vehicleType === v.value ? 'border-primary-500 bg-primary-50' : 'border-slate-200 hover:border-slate-300'
                         }`}>
                         <VehicleIcon type={v.value} size={28} className="mx-auto mb-1 text-primary-600" />
-                        <span className="text-sm font-semibold text-stone-800 block">{v.label}</span>
-                        <span className="text-xs text-stone-400">{v.desc}</span>
+                        <span className="text-sm font-semibold text-slate-800 block">{v.label}</span>
+                        <span className="text-xs text-slate-400">{v.desc}</span>
                       </button>
                     ))}
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Vehicle Number *</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Vehicle Number *</label>
                   <div className="relative">
-                    <Car size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                    <Car size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input value={form.vehicleNumber} onChange={e => set('vehicleNumber', e.target.value.toUpperCase())}
                       required className="input pl-10 font-mono" placeholder="KA 01 AB 1234" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Vehicle Model *</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Vehicle Model *</label>
                   <input value={form.vehicleModel} onChange={e => set('vehicleModel', e.target.value)}
                     required className="input" placeholder="e.g., Honda Activa, Bajaj RE Auto" />
                 </div>
@@ -174,19 +174,19 @@ export default function DriverRegisterPage() {
             {/* Step 3: Documents */}
             {step === 3 && (
               <div className="space-y-5">
-                <h2 className="font-display font-semibold text-xl text-stone-900 mb-2">Upload Documents</h2>
+                <h2 className="font-display font-semibold text-xl text-slate-900 mb-2">Upload Documents</h2>
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Driving License Number *</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Driving License Number *</label>
                   <div className="relative">
-                    <FileText size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                    <FileText size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                     <input value={form.licenseNumber} onChange={e => set('licenseNumber', e.target.value.toUpperCase())}
                       required className="input pl-10 font-mono" placeholder="KA0120200012345" />
                   </div>
                 </div>
                 <div>
-                  <label className="text-xs font-semibold text-stone-700 mb-2 block">Upload License Photo *</label>
+                  <label className="text-xs font-semibold text-slate-700 mb-2 block">Upload License Photo *</label>
                   <label className={`flex flex-col items-center justify-center border-2 border-dashed rounded-2xl p-8 cursor-pointer transition-all ${
-                    licenseFile ? 'border-emerald-400 bg-emerald-50' : 'border-stone-300 hover:border-primary-400 hover:bg-primary-50/30'
+                    licenseFile ? 'border-emerald-400 bg-emerald-50' : 'border-slate-300 hover:border-primary-400 hover:bg-primary-50/30'
                   }`}>
                     <input type="file" accept="image/*,.pdf" onChange={handleFileChange} className="hidden" />
                     {licenseFile ? (
@@ -197,9 +197,9 @@ export default function DriverRegisterPage() {
                       </>
                     ) : (
                       <>
-                        <Upload size={28} className="text-stone-400 mb-2" />
-                        <p className="text-sm font-semibold text-stone-700">Click to upload license</p>
-                        <p className="text-xs text-stone-400 mt-0.5">JPG, PNG or PDF · Max 5MB</p>
+                        <Upload size={28} className="text-slate-400 mb-2" />
+                        <p className="text-sm font-semibold text-slate-700">Click to upload license</p>
+                        <p className="text-xs text-slate-400 mt-0.5">JPG, PNG or PDF · Max 5MB</p>
                       </>
                     )}
                   </label>

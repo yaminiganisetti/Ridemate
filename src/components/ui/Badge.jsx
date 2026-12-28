@@ -3,7 +3,7 @@ const VARIANTS = {
   warning:  'bg-amber-100 text-amber-700 border border-amber-200/60',
   error:    'bg-red-100 text-red-600 border border-red-200/60',
   info:     'bg-primary-100 text-primary-700 border border-primary-200/60',
-  default:  'bg-stone-100 text-stone-600 border border-stone-200/60',
+  default:  'bg-slate-100 text-slate-600 border border-slate-200/60',
   brand:    'bg-primary-100 text-primary-700 border border-primary-200/60',
 }
 export default function Badge({ children, variant = 'default', className = '' }) {

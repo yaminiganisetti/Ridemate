@@ -40,15 +40,15 @@ export default function BenefitsSection() {
   const current = AUDIENCES[audience]
 
   return (
-    <section className="section bg-white dark:bg-stone-950">
+    <section className="section bg-white dark:bg-slate-950">
       <div className="container-wide">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
           <Reveal className="max-w-xl">
             <p className="text-sm font-semibold text-primary-600 mb-2">Why RideMate</p>
-            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 dark:text-white">
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-slate-900 dark:text-white">
               {current.title}
             </h2>
-            <p className="mt-2.5 text-stone-600 dark:text-stone-400">{current.subtitle}</p>
+            <p className="mt-2.5 text-slate-600 dark:text-slate-400">{current.subtitle}</p>
           </Reveal>
 
           <div className="tab-bar self-start md:self-auto relative" role="tablist" aria-label="Select audience">
@@ -64,13 +64,13 @@ export default function BenefitsSection() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setAudience(id)}
-                  className={`relative z-10 tab-btn ${active ? 'text-stone-900 dark:text-stone-100' : ''}`}
+                  className={`relative z-10 tab-btn ${active ? 'text-slate-900 dark:text-slate-100' : ''}`}
                 >
                   {active && (
                     <motion.span
                       layoutId="audienceTabPill"
                       transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                      className="absolute inset-0 bg-white dark:bg-stone-700 rounded-lg shadow-xs -z-10"
+                      className="absolute inset-0 bg-white dark:bg-slate-700 rounded-lg shadow-xs -z-10"
                     />
                   )}
                   {label}
@@ -91,7 +91,7 @@ export default function BenefitsSection() {
           >
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
             {current.items.map(item => (
-              <li key={item} className="flex items-start gap-3 text-sm text-stone-700 dark:text-stone-300">
+              <li key={item} className="flex items-start gap-3 text-sm text-slate-700 dark:text-slate-300">
                 <span className="w-5 h-5 rounded-full bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center shrink-0 mt-0.5">
                   <Check size={12} strokeWidth={2.5} aria-hidden="true" />
                 </span>
@@ -100,8 +100,8 @@ export default function BenefitsSection() {
             ))}
           </ul>
 
-          <div className="mt-8 pt-6 border-t border-stone-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-4">
-            <p className="text-sm text-stone-500 dark:text-stone-400">
+          <div className="mt-8 pt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               {audience === 'riders' ? 'Ready to travel? Pick your route in under a minute.' : 'Have a bike, auto, or car? Submit your details to start.'}
             </p>
             <Link to={current.to} className="btn btn-primary">

@@ -50,20 +50,20 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 flex items-center justify-center py-12 px-4">
+    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
         {/* Logo */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 bg-primary-500 rounded-2xl flex items-center justify-center">
-              <Car size={20} className="text-white" />
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center">
+              <Car size={18} className="text-white" />
             </div>
-            <span className="font-display font-bold text-xl text-stone-900">
-              Ride<span className="text-primary-500">Mate</span>
+            <span className="font-semibold text-xl text-slate-900 tracking-tight">
+              RideMate
             </span>
           </Link>
-          <h1 className="font-display font-bold text-2xl text-stone-900 mb-1">Welcome back</h1>
-          <p className="text-stone-400 text-sm">Sign in to your account</p>
+          <h1 className="font-bold text-2xl text-slate-900 mb-1">Welcome back</h1>
+          <p className="text-slate-500 text-sm">Sign in to your account</p>
         </div>
 
         <div className="card p-7 sm:p-8">
@@ -75,9 +75,9 @@ export default function LoginPage() {
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Email</label>
+              <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Email</label>
               <div className="relative">
-                <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Mail size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type="email" required
                   value={form.email} onChange={e => set('email', e.target.value)}
@@ -86,16 +86,16 @@ export default function LoginPage() {
               </div>
             </div>
             <div>
-              <label className="text-xs font-semibold text-stone-700 mb-1.5 block">Password</label>
+              <label className="text-xs font-semibold text-slate-700 mb-1.5 block">Password</label>
               <div className="relative">
-                <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+                <Lock size={15} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   type={showPass ? 'text' : 'password'} required
                   value={form.password} onChange={e => set('password', e.target.value)}
                   className="input pl-10 pr-10" placeholder="••••••••"
                 />
                 <button type="button" onClick={() => setShowPass(!showPass)} aria-label={showPass ? 'Hide password' : 'Show password'} aria-pressed={showPass}
-                  className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-stone-500 hover:text-stone-800 hover:bg-stone-100">
+                  className="absolute right-1 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-800 hover:bg-slate-100">
                   {showPass ? <EyeOff size={15} /> : <Eye size={15} />}
                 </button>
               </div>
@@ -114,10 +114,10 @@ export default function LoginPage() {
 
           <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-stone-200" />
+              <div className="w-full border-t border-slate-200" />
             </div>
             <div className="relative flex justify-center">
-              <span className="px-3 bg-white text-stone-400 text-xs">or continue with</span>
+              <span className="px-3 bg-white text-slate-400 text-xs">or continue with</span>
             </div>
           </div>
 
@@ -133,7 +133,7 @@ export default function LoginPage() {
           </button>
         </div>
 
-        <p className="text-center text-sm text-stone-400 mt-5">
+        <p className="text-center text-sm text-slate-400 mt-5">
           Don't have an account?{' '}
           <Link to="/signup" className="text-primary-500 font-semibold hover:text-primary-600">Sign up free</Link>
         </p>

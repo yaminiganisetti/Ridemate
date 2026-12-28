@@ -22,16 +22,16 @@ export default function SharedRideList({ rides, vehicle, userId }) {
   if (!rides.length) {
     return (
       <div className="card text-center py-8">
-        <VehicleIcon type={vehicle} size={32} className="mx-auto mb-3 text-stone-400" />
-        <p className="font-semibold text-stone-700 mb-1">No shared rides available</p>
-        <p className="text-stone-400 text-sm">Turn on Share ride when you book to start one.</p>
+        <VehicleIcon type={vehicle} size={32} className="mx-auto mb-3 text-slate-400" />
+        <p className="font-semibold text-slate-700 mb-1">No shared rides available</p>
+        <p className="text-slate-400 text-sm">Turn on Share ride when you book to start one.</p>
       </div>
     )
   }
 
   return (
-    <div className="card dark:bg-stone-900 dark:border-stone-800">
-      <h3 className="font-display font-semibold text-stone-900 mb-4 flex items-center gap-2">
+    <div className="card dark:bg-slate-900 dark:border-slate-800">
+      <h3 className="font-display font-semibold text-slate-900 mb-4 flex items-center gap-2">
         <Users size={18} className="text-primary-500" />
         Available Shared Rides
         <span className="ml-auto text-xs bg-primary-100 text-primary-600 px-2 py-0.5 rounded-md font-medium">
@@ -44,27 +44,27 @@ export default function SharedRideList({ rides, vehicle, userId }) {
           const alreadyJoined = joined.includes(ride.id) || ride.passengers?.some(p => p.userId === userId)
           return (
             <div key={ride.id}
-              className="border border-stone-100 rounded-2xl p-4 hover:border-primary-300 hover:bg-primary-50/30 transition-all">
+              className="border border-slate-100 rounded-2xl p-4 hover:border-primary-300 hover:bg-primary-50/30 transition-all">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 mb-1.5">
                     <span className="text-lg"><VehicleIcon type={ride.vehicleType} size={18} className="text-primary-600" /></span>
-                    <span className="text-xs font-semibold text-stone-600 capitalize">{ride.vehicleType}</span>
+                    <span className="text-xs font-semibold text-slate-600 capitalize">{ride.vehicleType}</span>
                     <span className={`text-xs px-2 py-0.5 rounded-md font-medium ${seatsLeft > 0 ? 'bg-emerald-100 text-emerald-700' : 'bg-red-100 text-red-600'}`}>
                       {seatsLeft > 0 ? `${seatsLeft} seat${seatsLeft > 1 ? 's' : ''} left` : 'Full'}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm text-stone-700 mb-1">
+                  <div className="flex items-center gap-1.5 text-sm text-slate-700 mb-1">
                     <div className="w-1.5 h-1.5 bg-emerald-400 rounded-full shrink-0" />
                     <span className="truncate">{ride.pickup || 'N/A'}</span>
                   </div>
-                  <div className="flex items-center gap-1.5 text-sm text-stone-700">
+                  <div className="flex items-center gap-1.5 text-sm text-slate-700">
                     <MapPin size={11} className="text-primary-500 shrink-0" />
                     <span className="truncate">{ride.destination || 'N/A'}</span>
                   </div>
                   <div className="flex items-center gap-3 mt-2">
                     {ride.departureTime && (
-                      <span className="flex items-center gap-1 text-xs text-stone-400">
+                      <span className="flex items-center gap-1 text-xs text-slate-400">
                         <Clock size={11} /> {ride.departureTime}
                       </span>
                     )}

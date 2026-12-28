@@ -13,20 +13,20 @@ const FAQS = [
 export default function FAQSection() {
   const [open, setOpen] = useState(null)
   return (
-    <section className="section bg-stone-50 dark:bg-stone-900/50 border-t border-stone-200/60 dark:border-stone-800">
+    <section className="section bg-slate-50 dark:bg-slate-900/50 border-t border-slate-200/60 dark:border-slate-800">
       <div className="max-w-3xl mx-auto px-4">
         <p className="text-sm font-semibold text-primary-600 mb-1.5">FAQ</p>
-        <h2 className="text-3xl font-bold text-stone-900 dark:text-white tracking-tight mb-8">Common questions</h2>
+        <h2 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight mb-8">Common questions</h2>
         <div className="space-y-3">
           {FAQS.map(({ q, a }, i) => (
-            <div key={q} className="bg-white dark:bg-stone-900 rounded-xl border border-stone-200 dark:border-stone-800 overflow-hidden">
+            <div key={q} className="bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 overflow-hidden">
               <button
                 type="button"
                 onClick={() => setOpen(open === i ? null : i)}
                 aria-expanded={open === i}
                 className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left">
-                <span className="font-medium text-stone-900 dark:text-white text-sm sm:text-base">{q}</span>
-                <ChevronDown size={18} className={`text-stone-400 shrink-0 transition-transform duration-200 ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
+                <span className="font-medium text-slate-900 dark:text-white text-sm sm:text-base">{q}</span>
+                <ChevronDown size={18} className={`text-slate-400 shrink-0 transition-transform duration-200 ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
               <AnimatePresence initial={false}>
                 {open === i && (
@@ -38,7 +38,7 @@ export default function FAQSection() {
                     className="overflow-hidden"
                   >
                     <div className="px-5 pb-4">
-                      <p className="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">{a}</p>
+                      <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{a}</p>
                     </div>
                   </motion.div>
                 )}

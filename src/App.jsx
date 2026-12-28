@@ -53,8 +53,10 @@ export default function App() {
 
       {/* Settings: accessible to all authenticated users */}
       <Route path="/settings" element={
-        <Protected><SettingsPage /></Protected>
-      } />
+        <Protected><DashboardLayout /></Protected>
+      }>
+        <Route index element={<SettingsPage />} />
+      </Route>
 
       {/* User Dashboard */}
       <Route path="/dashboard" element={

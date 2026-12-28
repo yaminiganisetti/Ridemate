@@ -51,27 +51,27 @@ export default function PaymentModal({ fare, rideId, onSuccess, onClose }) {
   }
 
   return (
-    <div className="fixed inset-0 bg-stone-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-      <div className="bg-white rounded-2xl w-full max-w-md shadow-xl border border-stone-200/80">
-        <div className="flex items-center justify-between p-6 border-b border-stone-100">
-          <h2 className="font-display font-bold text-lg text-stone-900">Complete Payment</h2>
-          {step === 'select' && <button onClick={onClose}><X size={20} className="text-stone-400 hover:text-stone-700" /></button>}
+    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
+      <div className="bg-white rounded-2xl w-full max-w-md shadow-xl border border-slate-200/80">
+        <div className="flex items-center justify-between p-6 border-b border-slate-100">
+          <h2 className="font-display font-bold text-lg text-slate-900">Complete Payment</h2>
+          {step === 'select' && <button onClick={onClose}><X size={20} className="text-slate-400 hover:text-slate-700" /></button>}
         </div>
 
         <div className="p-6">
           {step === 'select' && (
             <>
               <div className="text-center bg-primary-50 rounded-2xl p-4 mb-5">
-                <p className="text-stone-500 text-sm">Total Amount</p>
+                <p className="text-slate-500 text-sm">Total Amount</p>
                 <p className="font-display font-bold text-4xl text-primary-600">₹{fare}</p>
               </div>
-              <p className="text-xs font-semibold text-stone-500 mb-3">Select payment method</p>
+              <p className="text-xs font-semibold text-slate-500 mb-3">Select payment method</p>
               <div className="space-y-2 mb-5">
                 {METHODS.map(m => (
                   <button key={m.id} onClick={() => setMethod(m.id)}
-                    className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 transition-all ${method === m.id ? 'border-primary-500 bg-primary-50' : 'border-stone-200 bg-white hover:border-primary-300'}`}>
+                    className={`w-full flex items-center gap-3 p-3.5 rounded-2xl border-2 transition-all ${method === m.id ? 'border-primary-500 bg-primary-50' : 'border-slate-200 bg-white hover:border-primary-300'}`}>
                     <m.Icon size={20} className="text-primary-600 shrink-0" aria-hidden="true" />
-                    <span className="font-medium text-stone-800 text-sm">{m.name}</span>
+                    <span className="font-medium text-slate-800 text-sm">{m.name}</span>
                     {method === m.id && <CheckCircle size={16} className="text-primary-500 ml-auto" />}
                   </button>
                 ))}
@@ -87,8 +87,8 @@ export default function PaymentModal({ fare, rideId, onSuccess, onClose }) {
               <div className="w-16 h-16 bg-primary-100 rounded-full flex items-center justify-center mx-auto mb-4 animate-pulse">
                 <span className="text-3xl">⏳</span>
               </div>
-              <h3 className="font-bold text-stone-900 mb-2">Processing payment</h3>
-              <p className="text-stone-400 text-sm">Please wait or complete payment in the app...</p>
+              <h3 className="font-bold text-slate-900 mb-2">Processing payment</h3>
+              <p className="text-slate-400 text-sm">Please wait or complete payment in the app...</p>
             </div>
           )}
 
@@ -97,8 +97,8 @@ export default function PaymentModal({ fare, rideId, onSuccess, onClose }) {
               <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <CheckCircle size={32} className="text-emerald-500" />
               </div>
-              <h3 className="font-bold text-stone-900 mb-2">Payment Successful!</h3>
-              <p className="text-stone-400 text-sm">₹{fare} paid successfully. Enjoy your ride!</p>
+              <h3 className="font-bold text-slate-900 mb-2">Payment Successful!</h3>
+              <p className="text-slate-400 text-sm">₹{fare} paid successfully. Enjoy your ride!</p>
             </div>
           )}
 
@@ -107,8 +107,8 @@ export default function PaymentModal({ fare, rideId, onSuccess, onClose }) {
               <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
                 <AlertCircle size={32} className="text-red-500" />
               </div>
-              <h3 className="font-bold text-stone-900 mb-2">Payment Failed</h3>
-              <p className="text-stone-400 text-sm mb-5">Something went wrong. Please try again.</p>
+              <h3 className="font-bold text-slate-900 mb-2">Payment Failed</h3>
+              <p className="text-slate-400 text-sm mb-5">Something went wrong. Please try again.</p>
               <button onClick={() => setStep('select')} className="btn-primary">Try Again</button>
             </div>
           )}

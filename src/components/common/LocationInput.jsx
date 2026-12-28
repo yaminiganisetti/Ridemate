@@ -60,22 +60,22 @@ export default function LocationInput({ value, onChange, onSelect, placeholder, 
         autoComplete="off"
         className="input pl-9 pr-9"
       />
-      {busy && <Loader size={14} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-stone-400" aria-hidden="true" />}
+      {busy && <Loader size={14} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-slate-400" aria-hidden="true" />}
       {open && items.length > 0 && (
-        <ul id={listId} role="listbox" className="absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-stone-200 rounded-xl shadow-dropdown overflow-hidden animate-slide-down">
+        <ul id={listId} role="listbox" className="absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-xl shadow-dropdown overflow-hidden animate-slide-down">
           {items.map((s, i) => (
             <li key={`${s.id}-${i}`} role="option" aria-selected={i === active}>
               <button
                 type="button"
                 onMouseDown={e => e.preventDefault()}
                 onClick={() => pick(s)}
-                className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 border-b border-stone-100 last:border-0 transition-colors ${i === active ? 'bg-stone-100' : 'hover:bg-stone-50'}`}
+                className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 border-b border-slate-100 last:border-0 transition-colors ${i === active ? 'bg-slate-100' : 'hover:bg-slate-50'}`}
               >
-                <MapPin size={13} className={`mt-1 shrink-0 ${s.source === 'local' ? 'text-primary-500' : 'text-stone-300'}`} aria-hidden="true" />
+                <MapPin size={13} className={`mt-1 shrink-0 ${s.source === 'local' ? 'text-primary-500' : 'text-slate-300'}`} aria-hidden="true" />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-stone-800 truncate">{s.name}</span>
-                  {s.tamilName && <span className="block text-xs text-stone-500 truncate">{s.tamilName}</span>}
-                  <span className="block text-xs text-stone-400 truncate">{[s.district, s.state].filter(Boolean).join(', ')}</span>
+                  <span className="block text-sm font-medium text-slate-800 truncate">{s.name}</span>
+                  {s.tamilName && <span className="block text-xs text-slate-500 truncate">{s.tamilName}</span>}
+                  <span className="block text-xs text-slate-400 truncate">{[s.district, s.state].filter(Boolean).join(', ')}</span>
                 </span>
               </button>
             </li>

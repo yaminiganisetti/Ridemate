@@ -1,78 +1,31 @@
 import { Link } from 'react-router-dom'
-import { Car, Mail, Phone, Instagram, Facebook, Twitter, Youtube } from 'lucide-react'
-import { SITE } from '../../config/site'
+import { Car } from 'lucide-react'
 
-const linkClass = 'text-sm text-stone-400 hover:text-primary-400 transition-colors'
-const SOCIAL = [
-  { key: 'instagram', label: 'Instagram', Icon: Instagram },
-  { key: 'facebook', label: 'Facebook', Icon: Facebook },
-  { key: 'x', label: 'X', Icon: Twitter },
-  { key: 'youtube', label: 'YouTube', Icon: Youtube },
-].filter(s => SITE.social[s.key])
+const linkClass = 'text-sm text-slate-500 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white transition-colors'
 
 export default function Footer() {
   return (
-    <footer className="bg-stone-950 text-white border-t border-stone-800">
-      <div className="container-wide pt-12 pb-8">
-        <div className="grid sm:grid-cols-2 lg:grid-cols-[minmax(0,2fr)_1fr_1fr_1fr] gap-10">
-          <div>
-            <Link to="/" className="inline-flex items-center gap-2.5">
-              <span className="w-9 h-9 bg-primary-600 rounded-lg flex items-center justify-center">
-                <Car size={17} className="text-white" aria-hidden="true" />
-              </span>
-              <span className="text-lg font-semibold">RideMate</span>
-            </Link>
-            <p className="mt-4 text-sm leading-relaxed text-stone-400 max-w-xs">
-              Book bike, auto and car rides. The fare is shown before you confirm.
-            </p>
-            {SOCIAL.length > 0 && (
-              <ul className="mt-5 flex gap-2">
-                {SOCIAL.map(({ key, label, Icon }) => (
-                  <li key={key}>
-                    <a href={SITE.social[key]} target="_blank" rel="noopener noreferrer" aria-label={label}
-                      className="w-9 h-9 rounded-lg border border-stone-700 flex items-center justify-center text-stone-400 hover:text-white hover:border-primary-500 hover:bg-primary-600/20 transition-colors">
-                      <Icon size={16} aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
+    <footer className="bg-white dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800">
+      <div className="container-wide py-10">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <Link to="/" className="inline-flex items-center gap-2.5">
+            <span className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
+              <Car size={16} className="text-white" aria-hidden="true" />
+            </span>
+            <span className="text-base font-semibold text-slate-900 dark:text-white">RideMate</span>
+          </Link>
 
-          <nav aria-label="Riders">
-            <h4 className="text-sm font-semibold text-primary-400 mb-4">Riders</h4>
-            <ul className="space-y-2.5">
-              <li><Link to="/book" className={linkClass}>Book a ride</Link></li>
-              <li><Link to="/dashboard" className={linkClass}>My dashboard</Link></li>
-              <li><Link to="/login" className={linkClass}>Log in</Link></li>
-            </ul>
+          <nav aria-label="Footer links" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <Link to="/book" className={linkClass}>Book a Ride</Link>
+            <Link to="/become-driver" className={linkClass}>Drive with us</Link>
+            <Link to="/dashboard" className={linkClass}>Dashboard</Link>
+            <Link to="/privacy" className={linkClass}>Privacy</Link>
+            <Link to="/terms" className={linkClass}>Terms</Link>
           </nav>
 
-          <nav aria-label="Drivers">
-            <h4 className="text-sm font-semibold text-primary-400 mb-4">Drivers</h4>
-            <ul className="space-y-2.5">
-              <li><Link to="/become-driver" className={linkClass}>Drive with us</Link></li>
-              <li><Link to="/driver" className={linkClass}>Driver dashboard</Link></li>
-            </ul>
-          </nav>
-
-          <div>
-            <h4 className="text-sm font-semibold text-primary-400 mb-4">Legal and contact</h4>
-            <ul className="space-y-2.5">
-              <li><Link to="/privacy" className={linkClass}>Privacy Policy</Link></li>
-              <li><Link to="/terms" className={linkClass}>Terms and Conditions</Link></li>
-              {SITE.supportEmail && (
-                <li><a href={`mailto:${SITE.supportEmail}`} className={`${linkClass} inline-flex items-center gap-2`}><Mail size={14} aria-hidden="true" /> {SITE.supportEmail}</a></li>
-              )}
-              {SITE.supportPhone && (
-                <li><a href={`tel:${SITE.supportPhone.replace(/\s+/g, '')}`} className={`${linkClass} inline-flex items-center gap-2`}><Phone size={14} aria-hidden="true" /> {SITE.supportPhone}</a></li>
-              )}
-            </ul>
-          </div>
-        </div>
-
-        <div className="mt-10 pt-6 border-t border-stone-800 text-sm text-stone-500">
-          &copy; {new Date().getFullYear()} RideMate. All rights reserved.
+          <p className="text-xs text-slate-400">
+            &copy; {new Date().getFullYear()} RideMate
+          </p>
         </div>
       </div>
     </footer>
