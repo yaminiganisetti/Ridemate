@@ -1,69 +1,144 @@
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { MapPin, CreditCard, ShieldCheck, MessageSquare, CheckCircle2, Users } from 'lucide-react'
+import { MapPin, CreditCard, ShieldCheck, MessageSquare, CheckCircle2, Users, Search, Send } from 'lucide-react'
+import { searchLocal } from '../../utils/locationSearch'
+import { calculateFare } from '../../services/rideService'
 import Reveal from '../../components/common/Reveal'
+
+function SearchDemo() {
+  const [q, setQ] = useState('Nal')
+  const results = searchLocal(q, 3)
+
+  return (
+    <div className="space-y-3">
+      <div className="relative">
+        <Search size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-stone-400" />
+        <input
+          type="text"
+          value={q}
+          onChange={e => setQ(e.target.value)}
+          placeholder="Type a place (e.g. Nalchangam, Chanding)…"
+          className="input pl-9 text-sm"
+        />
+      </div>
+      <div className="rounded-xl border border-stone-200/80 dark:border-stone-700 divide-y divide-stone-100 dark:divide-stone-800 overflow-hidden bg-white dark:bg-stone-900">
+        {results.length > 0 ? results.map(item => (
+          <div key={item.id} className="flex items-center justify-between px-3.5 py-2.5 text-sm">
+            <div>
+              <p className="font-medium text-stone-900 dark:text-white">{item.name}</p>
+              <p className="text-xs text-stone-400">{[item.tamilName, item.district].filter(Boolean).join(' · ')}</p>
+            </div>
+            <span className="badge badge-slate">Local</span>
+          </div>
+        )) : (
+          <p className="px-3.5 py-4 text-xs text-stone-400 text-center">Try typing "Nalchangam" or "Chanding"</p>
+        )}
+      </div>
+    </div>
+  )
+}
+
+function SplitFareDemo() {
+  const [riders, setRiders] = useState(2)
+  const fare = calculateFare(6, 'auto', riders > 1, riders)
+
+  return (
+    <div className="space-y-3">
+      <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700">
+        <div className="flex items-center justify-between text-xs text-stone-500 mb-2">
+          <span>6 km Auto · {riders > 1 ? `Shared (${riders} riders)` : 'Solo'}</span>
+          <span className="badge badge-brand inline-flex items-center gap-1"><Users size={11} /> {riders}x</span>
+        </div>
+        <p className="text-3xl font-bold text-stone-900 dark:text-white tabular-nums">
+          ₹{fare} <span className="text-xs font-normal text-stone-500">{riders > 1 ? 'per person' : 'total'}</span>
+        </p>
+        <div className="mt-3 flex items-center gap-1.5">
+          {[1, 2, 3, 4].map(n => (
+            <button
+              key={n}
+              type="button"
+              onClick={() => setRiders(n)}
+              className={`flex-1 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+                riders === n
+                  ? 'bg-primary-600 text-white'
+                  : 'bg-white dark:bg-stone-900 border border-stone-200 dark:border-stone-700 text-stone-600 dark:text-stone-300 hover:bg-stone-100'
+              }`}
+            >
+              {n} {n === 1 ? 'rider' : 'riders'}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div className="grid grid-cols-3 gap-2 text-center">
+        {['UPI / GPay', 'Card / NetBanking', 'Cash'].map(m => (
+          <div key={m} className="px-2.5 py-2 rounded-xl border border-stone-200/80 dark:border-stone-700 bg-white dark:bg-stone-900 text-xs font-medium text-stone-700 dark:text-stone-300">
+            {m}
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ChatDemo() {
+  const [msgs, setMsgs] = useState([
+    { from: 'driver', text: 'Near the main bus stand, arriving in 2 mins.' },
+    { from: 'user', text: 'Great, waiting at the gate!' },
+  ])
+  const sendQuick = (text) => setMsgs(m => [...m.slice(-3), { from: 'user', text }])
+
+  return (
+    <div className="space-y-3">
+      <div className="space-y-2 min-h-[108px]">
+        {msgs.map((m, idx) => (
+          <div key={idx} className={`flex ${m.from === 'user' ? 'justify-end' : 'justify-start'}`}>
+            <div className={`px-3.5 py-2 rounded-2xl text-xs max-w-[82%] ${
+              m.from === 'user'
+                ? 'rounded-tr-sm bg-primary-600 text-white'
+                : 'rounded-tl-sm bg-stone-100 dark:bg-stone-800 text-stone-800 dark:text-stone-200'
+            }`}>
+              {m.text}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="pt-2 border-t border-stone-200/80 dark:border-stone-800 flex flex-wrap gap-1.5">
+        {['I am outside', 'Call on arrival'].map(t => (
+          <button
+            key={t}
+            type="button"
+            onClick={() => sendQuick(t)}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-stone-100 hover:bg-primary-50 text-stone-700 hover:text-primary-700 dark:bg-stone-800 dark:text-stone-300 text-[11px] font-medium transition-colors"
+          >
+            <Send size={10} /> {t}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
 
 const FEATURES = [
   {
     id: 'search',
     icon: MapPin,
     title: 'Local & Google Maps search',
-    desc: 'Instant suggestions from local places in Tamil and English, backed by Google Places and interactive map pinning.',
-    preview: (
-      <div className="space-y-3">
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700 text-sm text-stone-700 dark:text-stone-200">
-          <MapPin size={15} className="text-primary-600 shrink-0" />
-          <span>Nalchangam</span>
-          <span className="ml-auto text-[11px] text-stone-400">Tamil &amp; English</span>
-        </div>
-        <div className="rounded-xl border border-stone-200/80 dark:border-stone-700 divide-y divide-stone-100 dark:divide-stone-800 overflow-hidden bg-white dark:bg-stone-900">
-          {[
-            { name: 'Nalchangam', sub: 'நல்சங்கம் · Tirunelveli', tag: 'Origin' },
-            { name: 'Chanding', sub: 'சண்டிங் · Tirunelveli', tag: 'Local' },
-            { name: 'Maria Singapuram', sub: 'மரிய சிங்கபுரம் · Tirunelveli', tag: 'Local' },
-          ].map(item => (
-            <div key={item.name} className="flex items-center justify-between px-3.5 py-2.5 text-sm">
-              <div>
-                <p className="font-medium text-stone-900 dark:text-white">{item.name}</p>
-                <p className="text-xs text-stone-400">{item.sub}</p>
-              </div>
-              <span className="badge badge-slate">{item.tag}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
+    desc: 'Tamil and English place suggestions backed by Google Places.',
+    render: () => <SearchDemo />,
   },
   {
     id: 'fare',
     icon: CreditCard,
     title: 'Upfront fare & split pricing',
-    desc: 'See the exact fare from your route distance and vehicle choice before you confirm, or split an auto or car ride.',
-    preview: (
-      <div className="space-y-3">
-        <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700">
-          <div className="flex items-center justify-between text-xs text-stone-500 mb-1">
-            <span>Auto · Shared (2 riders)</span>
-            <span className="badge badge-brand inline-flex items-center gap-1"><Users size={11} /> Split</span>
-          </div>
-          <p className="text-3xl font-bold text-stone-900 dark:text-white tabular-nums">₹52 <span className="text-xs font-normal text-stone-500">per person</span></p>
-        </div>
-        <div className="grid grid-cols-3 gap-2 text-center">
-          {['UPI / GPay', 'Card / NetBanking', 'Cash'].map(m => (
-            <div key={m} className="px-2.5 py-2 rounded-xl border border-stone-200/80 dark:border-stone-700 bg-white dark:bg-stone-900 text-xs font-medium text-stone-700 dark:text-stone-300">
-              {m}
-            </div>
-          ))}
-        </div>
-      </div>
-    ),
+    desc: 'Exact fares calculated upfront with solo or shared splits.',
+    render: () => <SplitFareDemo />,
   },
   {
     id: 'safety',
     icon: ShieldCheck,
     title: 'Admin-approved drivers',
-    desc: 'Every driver submits their licence photo, Aadhaar, and vehicle details for admin review before accepting any ride.',
-    preview: (
+    desc: 'Licence, Aadhaar, and vehicle details reviewed before driving.',
+    render: () => (
       <div className="p-4 rounded-xl bg-stone-50 dark:bg-stone-800 border border-stone-200/80 dark:border-stone-700 space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -92,25 +167,8 @@ const FEATURES = [
     id: 'chat',
     icon: MessageSquare,
     title: 'Live in-ride chat & tracking',
-    desc: 'Once a driver accepts, message them directly from the booking screen and track your ride status in real time.',
-    preview: (
-      <div className="space-y-2.5">
-        <div className="flex justify-start">
-          <div className="px-3.5 py-2 rounded-2xl rounded-tl-sm bg-stone-100 dark:bg-stone-800 text-xs text-stone-800 dark:text-stone-200 max-w-[80%]">
-            I am near the main bus stand, arriving in 2 mins.
-          </div>
-        </div>
-        <div className="flex justify-end">
-          <div className="px-3.5 py-2 rounded-2xl rounded-tr-sm bg-primary-600 text-xs text-white max-w-[80%]">
-            Great, waiting at the gate!
-          </div>
-        </div>
-        <div className="pt-1 flex items-center justify-between text-[11px] text-stone-400">
-          <span>Status: Driver on the way</span>
-          <span className="text-emerald-600 font-medium">● Live</span>
-        </div>
-      </div>
-    ),
+    desc: 'Message your driver directly and follow ride status live.',
+    render: () => <ChatDemo />,
   },
 ]
 
@@ -122,14 +180,13 @@ export default function FeaturesSection() {
     <section className="section bg-white dark:bg-stone-950">
       <div className="container-wide">
         <Reveal className="max-w-2xl mb-10">
-          <p className="text-sm font-semibold text-primary-600 mb-2">Platform capabilities</p>
+          <p className="text-sm font-semibold text-primary-600 mb-1.5">Platform</p>
           <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 dark:text-white">
-            Everything built for smooth local travel
+            Interactive ride experience
           </h2>
         </Reveal>
 
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-8 lg:gap-12 items-start">
-          {/* Interactive feature selector */}
           <div className="space-y-2" role="tablist" aria-label="Platform features">
             {FEATURES.map(({ id, icon: Icon, title, desc }) => {
               const isSelected = id === activeId
@@ -155,22 +212,22 @@ export default function FeaturesSection() {
                   </span>
                   <div>
                     <h3 className="font-semibold text-stone-900 dark:text-white text-sm sm:text-base">{title}</h3>
-                    <p className="mt-1 text-sm text-stone-600 dark:text-stone-400 leading-relaxed">{desc}</p>
+                    <p className="mt-0.5 text-sm text-stone-600 dark:text-stone-400">{desc}</p>
                   </div>
                 </button>
               )
             })}
           </div>
 
-          {/* Live preview panel */}
-          <div className="lg:sticky lg:top-24 card p-6 sm:p-8 bg-grid-subtle dark:bg-stone-900">
+          {/* Interactive live preview panel */}
+          <div className="lg:sticky lg:top-24 card p-6 sm:p-8 bg-grid-subtle dark:bg-stone-900 shadow-sm">
             <div className="flex items-center justify-between mb-5 pb-4 border-b border-stone-200/80 dark:border-stone-800">
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-700" />
                 <span className="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-700" />
                 <span className="w-2.5 h-2.5 rounded-full bg-stone-300 dark:bg-stone-700" />
               </div>
-              <span className="text-xs font-medium text-stone-400">RideMate Preview</span>
+              <span className="text-[11px] font-medium text-stone-400">Interactive Demo</span>
             </div>
             <AnimatePresence mode="wait">
               <motion.div
@@ -181,7 +238,7 @@ export default function FeaturesSection() {
                 transition={{ duration: 0.2, ease: 'easeOut' }}
               >
                 <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 mb-3">{active.title}</p>
-                {active.preview}
+                {active.render()}
               </motion.div>
             </AnimatePresence>
           </div>

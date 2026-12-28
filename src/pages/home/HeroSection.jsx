@@ -1,7 +1,7 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowRight, Check, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Sparkles, Users } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { FARE_CONFIG, calculateFare } from '../../services/rideService'
 import { calculateDistance, estimateDuration, formatDistance, formatDuration, reverseGeocode } from '../../utils/mapUtils'
@@ -26,6 +26,7 @@ export default function HeroSection() {
   const [dest, setDest] = useState('')
   const [destLoc, setDestLoc] = useState(null)
   const [vehicle, setVehicle] = useState('auto')
+  const [shared, setShared] = useState(false)
   const [mapPickTarget, setMapPickTarget] = useState('pickup')
   const [routeInfo, setRouteInfo] = useState(null)
 
@@ -49,12 +50,15 @@ export default function HeroSection() {
   const route = useMemo(() => {
     if (!from || !to) return null
     const km = routeInfo?.distanceKm || Math.max(calculateDistance(from.lat, from.lng, to.lat, to.lng), 0.5)
-    const byVehicle = Object.fromEntries(VEHICLE_TYPES.map(t => [t, {
-      fare: calculateFare(km, t, false, 1),
-      minutes: routeInfo?.durationMin && t === 'car' ? routeInfo.durationMin : estimateDuration(km, t),
-    }]))
+    const byVehicle = Object.fromEntries(VEHICLE_TYPES.map(t => {
+      const isShared = shared && t !== 'bike'
+      return [t, {
+        fare: calculateFare(km, t, isShared, isShared ? 2 : 1),
+        minutes: routeInfo?.durationMin && t === 'car' ? routeInfo.durationMin : estimateDuration(km, t),
+      }]
+    }))
     return { km, byVehicle, isDriving: Boolean(routeInfo) }
-  }, [from?.lat, from?.lng, to?.lat, to?.lng, routeInfo]) // eslint-disable-line react-hooks/exhaustive-deps
+  }, [from?.lat, from?.lng, to?.lat, to?.lng, routeInfo, shared]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const cfg = FARE_CONFIG[vehicle]
   const goBook = (e) => {
@@ -95,6 +99,19 @@ export default function HeroSection() {
             </p>
 
             <form onSubmit={goBook} className="mt-7 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-700 shadow-sm p-4 max-w-md">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-semibold text-stone-500 uppercase tracking-wider">Quick book</span>
+                <div className="inline-flex p-0.5 rounded-lg bg-stone-100 dark:bg-stone-800 text-xs">
+                  <button type="button" onClick={() => setShared(false)}
+                    className={`px-2.5 py-1 rounded-md font-medium transition-colors ${!shared ? 'bg-white dark:bg-stone-700 text-stone-900 dark:text-white shadow-xs' : 'text-stone-500'}`}>
+                    Solo
+                  </button>
+                  <button type="button" onClick={() => setShared(true)}
+                    className={`px-2.5 py-1 rounded-md font-medium inline-flex items-center gap-1 transition-colors ${shared ? 'bg-white dark:bg-stone-700 text-primary-700 dark:text-primary-300 shadow-xs' : 'text-stone-500'}`}>
+                    <Users size={11} /> Shared
+                  </button>
+                </div>
+              </div>
               <div className="space-y-3">
                 <LocationInput
                   value={pickup} label="Pickup location" placeholder="Pickup location"
@@ -124,6 +141,14 @@ export default function HeroSection() {
                 </div>
               )}
             </form>
+
+            <div className="mt-6 flex items-center gap-6 text-xs text-stone-500 dark:text-stone-400">
+              <span><strong className="text-stone-900 dark:text-white font-semibold">3</strong> vehicle types</span>
+              <span className="w-1 h-1 rounded-full bg-stone-300 dark:bg-stone-700" />
+              <span><strong className="text-stone-900 dark:text-white font-semibold">Upfront</strong> fares</span>
+              <span className="w-1 h-1 rounded-full bg-stone-300 dark:bg-stone-700" />
+              <span><strong className="text-stone-900 dark:text-white font-semibold">UPI</strong> &amp; card ready</span>
+            </div>
           </motion.div>
 
           {/* Right: live map, estimate and vehicle choice */}

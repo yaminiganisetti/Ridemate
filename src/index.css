@@ -16,6 +16,10 @@
     line-height: 1.6;
   }
 
+  h1, h2, h3, .font-display {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
   /* Dark mode base */
   .dark body { background-color: #0C0A09; color: #F5F5F4; }
 

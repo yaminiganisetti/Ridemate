@@ -269,7 +269,22 @@ export default function BookingPage() {
           {/* ── Booking panel ── */}
           <div className="space-y-4">
             <div className="card p-5 dark:bg-stone-900 dark:border-stone-800">
-              <h1 className="font-semibold text-stone-900 dark:text-white mb-4">Book a ride</h1>
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <h1 className="font-semibold text-stone-900 dark:text-white">Book a ride</h1>
+                <div className="flex items-center gap-1" aria-label="Booking progress">
+                  {['input', 'select', 'searching', 'ongoing'].map((s, idx) => {
+                    const currentIdx = step === 'input' ? 0 : step === 'select' ? 1 : step === 'searching' ? 2 : 3
+                    return (
+                      <span
+                        key={s}
+                        className={`h-1.5 rounded-full transition-all duration-300 ${
+                          idx === currentIdx ? 'w-5 bg-primary-600' : idx < currentIdx ? 'w-2.5 bg-primary-300' : 'w-2.5 bg-stone-200 dark:bg-stone-700'
+                        }`}
+                      />
+                    )
+                  })}
+                </div>
+              </div>
               {['accepted', 'arrived', 'ongoing'].includes(step) && (
                 <div className="relative pl-6 mb-5 space-y-3 rounded-xl border border-stone-200 dark:border-stone-700 bg-stone-50 dark:bg-stone-800 p-4 pl-10">
                   <span aria-hidden="true" className="absolute left-[22px] top-6 bottom-6 w-px bg-stone-300" />
