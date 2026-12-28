@@ -69,7 +69,7 @@ export default function VehicleSection() {
 
             return (
               <Reveal as="article" key={type} delay={i * 70}
-                className="card card-interactive overflow-hidden flex flex-col">
+                className="group card card-interactive overflow-hidden flex flex-col">
                 <VehicleImage type={type} label={cfg.label} className="aspect-[16/10]" iconSize={52} />
                 <div className="p-5 flex flex-col flex-1">
                   <div className="flex items-start justify-between gap-3">
