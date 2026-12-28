@@ -21,14 +21,14 @@ export default function ForgotPasswordPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4">
+    <div className="min-h-screen bg-slate-50 bg-[radial-gradient(ellipse_at_top,_rgba(234,88,12,0.07),_transparent_55%)] flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-2 mb-6">
-            <div className="w-10 h-10 bg-primary-500 rounded-2xl flex items-center justify-center">
-              <Car size={20} className="text-white" />
+          <Link to="/" className="inline-flex items-center gap-2.5 mb-6">
+            <div className="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center shadow-xs">
+              <Car size={18} className="text-white" />
             </div>
-            <span className="font-display font-bold text-xl text-slate-900">Ride<span className="text-primary-500">Mate</span></span>
+            <span className="font-bold text-xl text-slate-900 tracking-tight">Ride<span className="text-primary-600">Mate</span></span>
           </Link>
           <h1 className="font-display font-bold text-2xl text-slate-900 mb-1">Reset password</h1>
           <p className="text-slate-400 text-sm">We'll send you a reset link</p>

@@ -146,16 +146,16 @@ export default function UserDashboard() {
     <div className="max-w-3xl mx-auto space-y-5">
 
       {/* Welcome */}
-      <div className="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-primary-600 to-primary-500 rounded-2xl p-6 text-white shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-slate-500 uppercase tracking-wider mb-1">
+          <p className="text-xs font-medium text-primary-100 uppercase tracking-wider mb-1">
             {new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 17 ? 'Good afternoon' : 'Good evening'}
           </p>
-          <h1 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+          <h1 className="text-2xl font-bold tracking-tight">
             {profile?.name?.split(' ')[0] || 'Rider'}
           </h1>
         </div>
-        <button onClick={() => navigate('/book')} className="btn btn-primary self-start sm:self-auto">
+        <button onClick={() => navigate('/book')} className="btn bg-white text-primary-700 hover:bg-primary-50 shadow-xs self-start sm:self-auto">
           <Car size={15} /> Book a ride <ArrowRight size={14} />
         </button>
       </div>

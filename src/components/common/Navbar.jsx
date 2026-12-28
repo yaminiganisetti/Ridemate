@@ -64,12 +64,12 @@ export default function Navbar() {
     } dark:bg-slate-900/95 dark:border-slate-800`}>
       <div className="container-wide h-16 flex items-center gap-6">
         {/* Logo */}
-        <Link to="/" className="flex items-center gap-2.5 shrink-0">
-          <div className="w-8 h-8 bg-primary-600 rounded-lg flex items-center justify-center">
-            <Car size={16} className="text-white" strokeWidth={2.25} />
+        <Link to="/" className="flex items-center gap-2.5 shrink-0 group">
+          <div className="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center shadow-xs group-hover:bg-primary-700 transition-colors">
+            <Car size={17} className="text-white" strokeWidth={2.25} />
           </div>
-          <span className="font-semibold text-slate-900 text-base tracking-tight dark:text-white">
-            RideMate
+          <span className="font-bold text-slate-900 text-lg tracking-tight dark:text-white">
+            Ride<span className="text-primary-600">Mate</span>
           </span>
         </Link>
 

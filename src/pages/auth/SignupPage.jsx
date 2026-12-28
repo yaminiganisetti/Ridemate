@@ -27,15 +27,15 @@ export default function SignupPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 flex items-center justify-center py-12 px-4">
+    <div className="min-h-screen bg-slate-50 bg-[radial-gradient(ellipse_at_top,_rgba(234,88,12,0.07),_transparent_55%)] flex items-center justify-center py-12 px-4">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link to="/" className="inline-flex items-center gap-2.5 mb-6">
-            <div className="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center">
+            <div className="w-9 h-9 bg-primary-600 rounded-xl flex items-center justify-center shadow-xs">
               <Car size={18} className="text-white" />
             </div>
-            <span className="font-semibold text-xl text-slate-900 tracking-tight">
-              RideMate
+            <span className="font-bold text-xl text-slate-900 tracking-tight">
+              Ride<span className="text-primary-600">Mate</span>
             </span>
           </Link>
           <h1 className="font-bold text-2xl text-slate-900 mb-1">Create account</h1>
