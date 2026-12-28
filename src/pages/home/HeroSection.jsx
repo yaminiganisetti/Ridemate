@@ -1,0 +1,137 @@
+import { useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { ArrowRight, Check, ShieldCheck, CreditCard, Users } from 'lucide-react'
+import { useAuth } from '../../context/AuthContext'
+import { FARE_CONFIG, calculateFare } from '../../services/rideService'
+import { calculateDistance, estimateDuration, formatDistance, formatDuration } from '../../utils/mapUtils'
+import { VEHICLE_TYPES, seatsLabel } from '../../config/vehicles'
+import MapView from '../../components/common/MapView'
+import LocationInput from '../../components/common/LocationInput'
+import VehicleImage from '../../components/common/VehicleImage'
+
+const toPoint = (loc) => (loc && Number.isFinite(loc.lat) && Number.isFinite(loc.lng) ? { lat: loc.lat, lng: loc.lng } : null)
+
+export default function HeroSection() {
+  const { user } = useAuth()
+  const navigate = useNavigate()
+  const [pickup, setPickup] = useState('')
+  const [pickupLoc, setPickupLoc] = useState(null)
+  const [dest, setDest] = useState('')
+  const [destLoc, setDestLoc] = useState(null)
+  const [vehicle, setVehicle] = useState('auto')
+
+  const from = toPoint(pickupLoc)
+  const to = toPoint(destLoc)
+
+  // Same distance, duration and fare functions the booking page uses.
+  const route = useMemo(() => {
+    if (!from || !to) return null
+    const km = Math.max(calculateDistance(from.lat, from.lng, to.lat, to.lng), 0.5)
+    const byVehicle = Object.fromEntries(VEHICLE_TYPES.map(t => [t, { fare: calculateFare(km, t, false, 1), minutes: estimateDuration(km, t) }]))
+    return { km, byVehicle }
+  }, [from?.lat, from?.lng, to?.lat, to?.lng]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  const cfg = FARE_CONFIG[vehicle]
+  const goBook = (e) => {
+    e?.preventDefault()
+    if (!user) { navigate('/login'); return }
+    navigate(`/book?vehicle=${vehicle}`, { state: { pickup, destination: dest, pickupLoc, destLoc } })
+  }
+
+  return (
+    <section className="relative pt-14 bg-white dark:bg-stone-950 overflow-hidden">
+      <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[52%] bg-orange-50 dark:bg-stone-900" />
+      <div className="container-wide relative py-10 md:py-14 lg:py-16">
+        <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-14 items-center">
+
+          {/* Left: message and booking form */}
+          <div className="animate-fade-in">
+            <h1 className="text-[40px] leading-[1.05] sm:text-5xl lg:text-[56px] font-bold tracking-tight text-stone-900 dark:text-white">
+              Move smarter.<br />
+              <span className="text-primary-600">Ride better.</span>
+            </h1>
+            <p className="mt-5 text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-md">
+              Book a bike, auto or car ride. See the fare before you confirm, and pay by UPI, card or cash.
+            </p>
+
+            <form onSubmit={goBook} className="mt-8 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-700 shadow-md p-4 max-w-md">
+              <div className="space-y-3">
+                <LocationInput
+                  value={pickup} label="Pickup location" placeholder="Pickup location"
+                  leading={<span className="w-2.5 h-2.5 rounded-full bg-green-600" />}
+                  onChange={(t) => { setPickup(t); setPickupLoc(null) }} onSelect={setPickupLoc} />
+                <LocationInput
+                  value={dest} label="Destination" placeholder="Where are you going?"
+                  leading={<span className="w-2.5 h-2.5 rounded-sm bg-primary-600" />}
+                  onChange={(t) => { setDest(t); setDestLoc(null) }} onSelect={setDestLoc} />
+              </div>
+              <button type="submit" className="btn btn-primary btn-lg w-full mt-4">
+                Find a ride <ArrowRight size={16} aria-hidden="true" />
+              </button>
+            </form>
+
+            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5">
+              {[
+                { icon: ShieldCheck, text: 'Drivers approved by an admin' },
+                { icon: CreditCard, text: 'Fare shown before you book' },
+                { icon: Users, text: 'Shared autos and cars' },
+              ].map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
+                  <Icon size={15} className="text-primary-600 shrink-0" aria-hidden="true" /> {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Right: live map, estimate and vehicle choice */}
+          <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
+            <div className="rounded-2xl border border-orange-100 dark:border-stone-700 bg-white dark:bg-stone-900 shadow-lg overflow-hidden">
+              <div className="relative h-64 sm:h-80 lg:h-[380px]">
+                <MapView pickup={from} destination={to} interactive />
+                <div className="absolute top-3 right-3 z-10 max-w-[72%] sm:max-w-[250px] bg-white/95 rounded-xl border border-stone-200 shadow-md px-3.5 py-2.5">
+                  {route ? (
+                    <>
+                      <p className="text-[11px] text-stone-500">Straight-line distance</p>
+                      <p className="text-sm font-semibold text-stone-900">{formatDistance(route.km)}, about {formatDuration(route.byVehicle[vehicle].minutes)}</p>
+                      <p className="mt-1 text-xl font-bold text-primary-700">
+                        ₹{route.byVehicle[vehicle].fare} <span className="text-xs font-normal text-stone-500">{cfg.label} estimate</span>
+                      </p>
+                    </>
+                  ) : (
+                    <p className="text-sm text-stone-700 leading-snug">Choose a pickup and destination to see the fare.</p>
+                  )}
+                </div>
+              </div>
+
+              <div className="p-4 border-t border-orange-100 dark:border-stone-700">
+                <div className="grid grid-cols-3 gap-2" role="group" aria-label="Choose a vehicle">
+                  {VEHICLE_TYPES.map(type => {
+                    const c = FARE_CONFIG[type]
+                    const selected = vehicle === type
+                    return (
+                      <button key={type} type="button" onClick={() => setVehicle(type)} aria-pressed={selected}
+                        className={`relative text-left rounded-xl border-2 p-2 transition-all duration-200 ${selected ? 'border-primary-500 bg-orange-50 shadow-sm' : 'border-stone-200 bg-white hover:border-primary-300'}`}>
+                        <VehicleImage type={type} label={c.label} className="h-14 sm:h-16 rounded-lg mb-2" iconSize={26} />
+                        <span className="flex items-center justify-between gap-1">
+                          <span className="text-sm font-semibold text-stone-900">{c.label}</span>
+                          {selected && <Check size={14} className="text-primary-600 shrink-0" aria-label="Selected" />}
+                        </span>
+                        <span className="block text-[11px] text-stone-500">{seatsLabel(type)}</span>
+                        <span className="block text-sm font-bold text-stone-900 mt-1">
+                          {route ? `₹${route.byVehicle[type].fare}` : `From ₹${c.minFare}`}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+                <button type="button" onClick={goBook} className="btn btn-primary w-full mt-3">
+                  Book {cfg.label.toLowerCase()} <ArrowRight size={15} aria-hidden="true" />
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}
