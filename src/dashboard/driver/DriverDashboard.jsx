@@ -148,17 +148,17 @@ export default function DriverDashboard() {
       {/* Stats */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: "Today's Earnings", value: `₹${todayEarnings}`, icon: Zap, color: 'bg-amber-100 text-amber-600' },
-          { label: 'Total Earnings', value: `₹${totalEarnings}`, icon: DollarSign, color: 'bg-emerald-100 text-emerald-600' },
-          { label: 'Total Rides', value: completedRides.length, icon: Car, color: 'bg-primary-100 text-primary-600' },
-          { label: 'Avg Rating', value: driver?.rating?.toFixed(1) || 'N/A', icon: Star, color: 'bg-primary-100 text-primary-600' },
+          { label: "Today's Earnings", value: `₹${todayEarnings}`, icon: Zap, color: 'bg-amber-50 text-amber-600 dark:bg-amber-900/30' },
+          { label: 'Total Earnings', value: `₹${totalEarnings}`, icon: DollarSign, color: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-900/30' },
+          { label: 'Total Rides', value: completedRides.length, icon: Car, color: 'bg-primary-50 text-primary-600 dark:bg-primary-900/30' },
+          { label: 'Avg Rating', value: driver?.rating?.toFixed(1) || 'N/A', icon: Star, color: 'bg-stone-100 text-stone-600 dark:bg-stone-800' },
         ].map(({ label, value, icon: Icon, color }) => (
-          <div key={label} className="bg-white rounded-2xl p-4 border border-stone-100 shadow-sm">
+          <div key={label} className="card p-4">
             <div className={`w-8 h-8 ${color} rounded-xl flex items-center justify-center mb-2.5`}>
               <Icon size={16} />
             </div>
-            <p className="font-display font-bold text-xl text-stone-900">{value}</p>
-            <p className="text-xs text-stone-400 mt-0.5">{label}</p>
+            <p className="font-bold text-xl text-stone-900 dark:text-white tabular-nums">{value}</p>
+            <p className="text-xs text-stone-500 mt-0.5">{label}</p>
           </div>
         ))}
       </div>

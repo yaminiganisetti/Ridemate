@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Check, ShieldCheck, CreditCard, Users, Sparkles } from 'lucide-react'
+import { ArrowRight, Check, Sparkles } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { FARE_CONFIG, calculateFare } from '../../services/rideService'
 import { calculateDistance, estimateDuration, formatDistance, formatDuration, reverseGeocode } from '../../utils/mapUtils'
@@ -85,8 +85,8 @@ export default function HeroSection() {
               Move smarter.<br />
               <span className="text-primary-600">Ride better.</span>
             </h1>
-            <p className="mt-5 text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-md">
-              Book a bike, auto or car ride. See the exact fare before you confirm, and pay by UPI, card or cash.
+            <p className="mt-4 text-base sm:text-lg text-stone-600 dark:text-stone-400 max-w-md">
+              Upfront fares for bike, auto, and car rides.
             </p>
 
             <form onSubmit={goBook} className="mt-7 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-700 shadow-sm p-4 max-w-md">
@@ -119,18 +119,6 @@ export default function HeroSection() {
                 </div>
               )}
             </form>
-
-            <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5">
-              {[
-                { icon: ShieldCheck, text: 'Drivers approved by an admin' },
-                { icon: CreditCard, text: 'Fare shown before you book' },
-                { icon: Users, text: 'Shared autos and cars' },
-              ].map(({ icon: Icon, text }) => (
-                <li key={text} className="flex items-center gap-2 text-sm text-stone-600 dark:text-stone-400">
-                  <Icon size={15} className="text-primary-600 shrink-0" aria-hidden="true" /> {text}
-                </li>
-              ))}
-            </ul>
           </div>
 
           {/* Right: live map, estimate and vehicle choice */}
@@ -161,14 +149,13 @@ export default function HeroSection() {
                 <div className="absolute top-3 right-3 z-10 max-w-[72%] sm:max-w-[250px] bg-white/95 backdrop-blur-sm rounded-xl border border-stone-200/80 shadow-sm px-3.5 py-2.5">
                   {route ? (
                     <>
-                      <p className="text-[11px] text-stone-500">{route.isDriving ? 'Driving route' : 'Straight-line distance'}</p>
-                      <p className="text-sm font-semibold text-stone-900">{formatDistance(route.km)}, about {formatDuration(route.byVehicle[vehicle].minutes)}</p>
-                      <p className="mt-1 text-xl font-bold text-primary-700">
-                        ₹{route.byVehicle[vehicle].fare} <span className="text-xs font-normal text-stone-500">{cfg.label} estimate</span>
+                      <p className="text-[11px] text-stone-500">{formatDistance(route.km)} · ~{formatDuration(route.byVehicle[vehicle].minutes)}</p>
+                      <p className="mt-0.5 text-xl font-bold text-primary-700 tabular-nums">
+                        ₹{route.byVehicle[vehicle].fare} <span className="text-xs font-normal text-stone-500">{cfg.label}</span>
                       </p>
                     </>
                   ) : (
-                    <p className="text-sm text-stone-700 leading-snug">Click the map or enter pickup and destination to see the fare.</p>
+                    <p className="text-xs text-stone-600">Click map or enter route</p>
                   )}
                 </div>
               </div>

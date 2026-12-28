@@ -17,13 +17,10 @@ export default function VehicleSection() {
       <div className="container-wide">
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <Reveal className="max-w-xl">
-            <p className="text-sm font-semibold text-primary-600 mb-2">Interactive fare calculator</p>
+            <p className="text-sm font-semibold text-primary-600 mb-1.5">Pricing</p>
             <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 dark:text-white">
-              Transparent pricing for every trip
+              Transparent fares
             </h2>
-            <p className="mt-3 text-stone-600 dark:text-stone-400">
-              Slide the distance or toggle shared rides to preview exact fares before you book.
-            </p>
           </Reveal>
 
           {/* Interactive controls */}
@@ -99,9 +96,9 @@ export default function VehicleSection() {
 
                   <dl className="mt-4 text-xs divide-y divide-stone-100 dark:divide-stone-800 border-y border-stone-100 dark:border-stone-800">
                     {[
-                      ['Base fare', `₹${cfg.base}`],
-                      ['Per kilometre', `₹${cfg.perKm}/km`],
-                      ['Minimum fare', `₹${cfg.minFare}`],
+                      ['Base', `₹${cfg.base}`],
+                      ['Rate', `₹${cfg.perKm}/km`],
+                      ['Minimum', `₹${cfg.minFare}`],
                     ].map(([k, v]) => (
                       <div key={k} className="flex justify-between py-2">
                         <dt className="text-stone-500">{k}</dt>

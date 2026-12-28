@@ -146,14 +146,17 @@ export default function UserDashboard() {
     <div className="max-w-3xl mx-auto space-y-5">
 
       {/* Welcome */}
-      <div className="bg-primary-600 rounded-2xl p-6 text-white">
-        <p className="text-primary-200 text-sm mb-1">
-          {new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 17 ? 'Good afternoon' : 'Good evening'},
-        </p>
-        <h1 className="text-2xl font-bold mb-4">{profile?.name?.split(' ')[0] || 'Rider'}</h1>
-        <button onClick={() => navigate('/book')}
-          className="inline-flex items-center gap-2 bg-white text-primary-700 font-semibold text-sm px-4 py-2.5 rounded-xl hover:bg-primary-50 transition-colors">
-          <Car size={15} /> Book a ride <ArrowRight size={13} />
+      <div className="card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p className="text-xs font-medium text-stone-500 uppercase tracking-wider mb-1">
+            {new Date().getHours() < 12 ? 'Good morning' : new Date().getHours() < 17 ? 'Good afternoon' : 'Good evening'}
+          </p>
+          <h1 className="text-2xl font-bold text-stone-900 dark:text-white tracking-tight">
+            {profile?.name?.split(' ')[0] || 'Rider'}
+          </h1>
+        </div>
+        <button onClick={() => navigate('/book')} className="btn btn-primary self-start sm:self-auto">
+          <Car size={15} /> Book a ride <ArrowRight size={14} />
         </button>
       </div>
 
@@ -184,12 +187,9 @@ export default function UserDashboard() {
       ) : activeRide ? (
         <ActiveRide ride={activeRide} onOpen={() => navigate(`/book?vehicle=${activeRide.vehicleType || activeRide.vehicle}&ride=${activeRide.id}`)} />
       ) : (
-        <section aria-label="Active ride" className="rounded-2xl border border-dashed border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-5 py-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div>
-            <p className="font-semibold text-stone-900">No active ride</p>
-            <p className="text-sm text-stone-600 mt-0.5">Your next journey will appear here.</p>
-          </div>
-          <button type="button" onClick={() => navigate('/book')} className="btn btn-primary self-start sm:self-auto">Book a ride <ArrowRight size={14} aria-hidden="true" /></button>
+        <section aria-label="Active ride" className="rounded-2xl border border-dashed border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-900 px-5 py-5 flex items-center justify-between gap-4">
+          <p className="text-sm font-medium text-stone-600 dark:text-stone-400">No active ride</p>
+          <button type="button" onClick={() => navigate('/book')} className="btn btn-secondary btn-sm">Book a ride <ArrowRight size={13} aria-hidden="true" /></button>
         </section>
       )}
 
