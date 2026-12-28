@@ -1,9 +1,9 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { ArrowRight, Check, ShieldCheck, CreditCard, Users } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { FARE_CONFIG, calculateFare } from '../../services/rideService'
-import { calculateDistance, estimateDuration, formatDistance, formatDuration } from '../../utils/mapUtils'
+import { calculateDistance, estimateDuration, formatDistance, formatDuration, reverseGeocode } from '../../utils/mapUtils'
 import { VEHICLE_TYPES, seatsLabel } from '../../config/vehicles'
 import MapView from '../../components/common/MapView'
 import LocationInput from '../../components/common/LocationInput'
@@ -19,17 +19,35 @@ export default function HeroSection() {
   const [dest, setDest] = useState('')
   const [destLoc, setDestLoc] = useState(null)
   const [vehicle, setVehicle] = useState('auto')
+  const [mapPickTarget, setMapPickTarget] = useState('pickup')
+  const [routeInfo, setRouteInfo] = useState(null)
 
   const from = toPoint(pickupLoc)
   const to = toPoint(destLoc)
 
-  // Same distance, duration and fare functions the booking page uses.
+  const handleMapPick = useCallback(async (target, coords) => {
+    const addr = await reverseGeocode(coords.lat, coords.lng)
+    const shortName = addr.split(',').slice(0, 2).join(', ')
+    if (target === 'pickup') {
+      setPickup(shortName)
+      setPickupLoc({ ...coords, name: shortName })
+      setMapPickTarget('destination')
+    } else {
+      setDest(shortName)
+      setDestLoc({ ...coords, name: shortName })
+    }
+  }, [])
+
+  // Distance, duration and fare, preferring Google driving route when available.
   const route = useMemo(() => {
     if (!from || !to) return null
-    const km = Math.max(calculateDistance(from.lat, from.lng, to.lat, to.lng), 0.5)
-    const byVehicle = Object.fromEntries(VEHICLE_TYPES.map(t => [t, { fare: calculateFare(km, t, false, 1), minutes: estimateDuration(km, t) }]))
-    return { km, byVehicle }
-  }, [from?.lat, from?.lng, to?.lat, to?.lng]) // eslint-disable-line react-hooks/exhaustive-deps
+    const km = routeInfo?.distanceKm || Math.max(calculateDistance(from.lat, from.lng, to.lat, to.lng), 0.5)
+    const byVehicle = Object.fromEntries(VEHICLE_TYPES.map(t => [t, {
+      fare: calculateFare(km, t, false, 1),
+      minutes: routeInfo?.durationMin && t === 'car' ? routeInfo.durationMin : estimateDuration(km, t),
+    }]))
+    return { km, byVehicle, isDriving: Boolean(routeInfo) }
+  }, [from?.lat, from?.lng, to?.lat, to?.lng, routeInfo]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const cfg = FARE_CONFIG[vehicle]
   const goBook = (e) => {
@@ -59,7 +77,7 @@ export default function HeroSection() {
                 <LocationInput
                   value={pickup} label="Pickup location" placeholder="Pickup location"
                   leading={<span className="w-2.5 h-2.5 rounded-full bg-green-600" />}
-                  onChange={(t) => { setPickup(t); setPickupLoc(null) }} onSelect={setPickupLoc} />
+                  onChange={(t) => { setPickup(t); setPickupLoc(null) }} onSelect={(loc) => { setPickupLoc(loc); setMapPickTarget('destination') }} />
                 <LocationInput
                   value={dest} label="Destination" placeholder="Where are you going?"
                   leading={<span className="w-2.5 h-2.5 rounded-sm bg-primary-600" />}
@@ -87,18 +105,38 @@ export default function HeroSection() {
           <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
             <div className="rounded-2xl border border-stone-200/80 dark:border-stone-700 bg-white dark:bg-stone-900 shadow-md overflow-hidden">
               <div className="relative h-64 sm:h-80 lg:h-[380px]">
-                <MapView pickup={from} destination={to} interactive />
+                <MapView
+                  pickup={from}
+                  destination={to}
+                  pickupLabel={pickup}
+                  destinationLabel={dest}
+                  interactive
+                  onMapClick={(coords) => handleMapPick(mapPickTarget, coords)}
+                  onPickupDrag={(coords) => handleMapPick('pickup', coords)}
+                  onDestinationDrag={(coords) => handleMapPick('destination', coords)}
+                  onRouteInfo={setRouteInfo}
+                />
+                <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-xl border border-stone-200/80 shadow-sm p-1 text-xs">
+                  <button type="button" onClick={() => setMapPickTarget('pickup')}
+                    className={`px-2 py-1 rounded-lg font-medium transition-colors ${mapPickTarget === 'pickup' ? 'bg-primary-600 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                    Pickup
+                  </button>
+                  <button type="button" onClick={() => setMapPickTarget('destination')}
+                    className={`px-2 py-1 rounded-lg font-medium transition-colors ${mapPickTarget === 'destination' ? 'bg-primary-600 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                    Drop
+                  </button>
+                </div>
                 <div className="absolute top-3 right-3 z-10 max-w-[72%] sm:max-w-[250px] bg-white/95 backdrop-blur-sm rounded-xl border border-stone-200/80 shadow-sm px-3.5 py-2.5">
                   {route ? (
                     <>
-                      <p className="text-[11px] text-stone-500">Straight-line distance</p>
+                      <p className="text-[11px] text-stone-500">{route.isDriving ? 'Driving route' : 'Straight-line distance'}</p>
                       <p className="text-sm font-semibold text-stone-900">{formatDistance(route.km)}, about {formatDuration(route.byVehicle[vehicle].minutes)}</p>
                       <p className="mt-1 text-xl font-bold text-primary-700">
                         ₹{route.byVehicle[vehicle].fare} <span className="text-xs font-normal text-stone-500">{cfg.label} estimate</span>
                       </p>
                     </>
                   ) : (
-                    <p className="text-sm text-stone-700 leading-snug">Choose a pickup and destination to see the fare.</p>
+                    <p className="text-sm text-stone-700 leading-snug">Click the map or enter pickup and destination to see the fare.</p>
                   )}
                 </div>
               </div>

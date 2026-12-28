@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useCallback, useMemo } from 'react'
 import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
-import { MapPin, Navigation, Search, Loader, Check, ArrowLeft, X, AlertCircle, Users, Star, MessageSquare } from 'lucide-react'
+import { MapPin, Navigation, Search, Loader, Check, ArrowLeft, ArrowUpDown, X, AlertCircle, Users, Star, MessageSquare } from 'lucide-react'
 import VehicleIcon from '../../components/common/VehicleIcon'
 import VehicleImage from '../../components/common/VehicleImage'
 import MapView from '../../components/common/MapView'
@@ -39,6 +39,8 @@ export default function BookingPage() {
   const [destMeta, setDestMeta]           = useState(routerLoc.state?.destLoc || null)
   const [vehicle, setVehicle]         = useState(initV)
   const [isShared, setIsShared]       = useState(false)
+  const [mapPickTarget, setMapPickTarget] = useState(routerLoc.state?.pickupLoc ? 'destination' : 'pickup')
+  const [routeInfo, setRouteInfo]     = useState(null)
   const [suggestions, setSuggestions] = useState([])
   const [searching, setSearching]     = useState(false)
   const [step, setStep]         = useState('input')
@@ -65,15 +67,15 @@ export default function BookingPage() {
   const cfg = FARE_CONFIG[vehicle] || {}
   const resumeId = searchParams.get('ride')
 
-  // Per-vehicle fare estimates, using the same distance and fare functions as booking.
+  // Per-vehicle fare estimates, preferring live Google driving distance when available.
   const estimates = useMemo(() => {
     if (!pickupCoords || !destCoords) return null
-    const km = Math.max(calculateDistance(pickupCoords.lat, pickupCoords.lng, destCoords.lat, destCoords.lng), 0.5)
+    const km = routeInfo?.distanceKm || Math.max(calculateDistance(pickupCoords.lat, pickupCoords.lng, destCoords.lat, destCoords.lng), 0.5)
     return { km, fares: Object.fromEntries(VEHICLE_TYPES.map(t => {
       const share = isShared && t !== 'bike'
       return [t, calculateFare(km, t, share, share ? 2 : 1)]
     })) }
-  }, [pickupCoords, destCoords, isShared])
+  }, [pickupCoords, destCoords, isShared, routeInfo?.distanceKm])
 
   useEffect(() => { setSurge(getSurgeMultiplier()) }, [])
   useEffect(() => { if (!pickup && !resumeId) autoDetect() }, [])
@@ -139,9 +141,27 @@ export default function BookingPage() {
   }, [])
 
   const selectSuggestion = (s) => {
-    if (s.inputType === 'pickup') { setPickup(s.name); setPickupCoords(s.lat && s.lng ? { lat: s.lat, lng: s.lng } : null); setPickupMeta(s) }
+    if (s.inputType === 'pickup') { setPickup(s.name); setPickupCoords(s.lat && s.lng ? { lat: s.lat, lng: s.lng } : null); setPickupMeta(s); setMapPickTarget('destination') }
     else { setDestination(s.name); setDestCoords(s.lat && s.lng ? { lat: s.lat, lng: s.lng } : null); setDestMeta(s) }
     setSuggestions([])
+  }
+
+  const handleMapPick = useCallback(async (target, coords) => {
+    if (target === 'pickup') {
+      setPickupCoords(coords); setPickupMeta(null); setMapPickTarget('destination')
+      const addr = await reverseGeocode(coords.lat, coords.lng)
+      setPickup(addr.split(',').slice(0, 2).join(', '))
+    } else {
+      setDestCoords(coords); setDestMeta(null)
+      const addr = await reverseGeocode(coords.lat, coords.lng)
+      setDestination(addr.split(',').slice(0, 2).join(', '))
+    }
+  }, [])
+
+  const handleSwapLocations = () => {
+    setPickup(destination); setDestination(pickup)
+    setPickupCoords(destCoords); setDestCoords(pickupCoords)
+    setPickupMeta(destMeta); setDestMeta(pickupMeta)
   }
 
   const handleVehicleChange = (type) => {
@@ -190,7 +210,7 @@ export default function BookingPage() {
   }
 
   return (
-    <div className="min-h-screen bg-stone-50 dark:bg-stone-950 pt-14">
+        <div className="min-h-screen bg-stone-50 dark:bg-stone-950 pt-16">
       <div className={`container-wide py-6 ${step === 'select' ? 'pb-28 lg:pb-6' : ''}`}>
         <button onClick={() => navigate(-1)}
           className="flex items-center gap-2 text-sm text-stone-500 hover:text-stone-800 dark:text-stone-400 dark:hover:text-stone-200 mb-3 -ml-2 px-2 py-2 rounded-lg transition-colors">
@@ -202,10 +222,39 @@ export default function BookingPage() {
           {/* ── Map + shared rides ── */}
           <div className="space-y-4 lg:sticky lg:top-20">
             <div className="card dark:bg-stone-900 dark:border-stone-800 overflow-hidden relative h-72 sm:h-80 lg:h-[calc(100vh-170px)] lg:min-h-[420px]">
-              <MapView pickup={pickupCoords} destination={destCoords} interactive padTop={72} padBottom={84} />
+              <MapView
+                pickup={pickupCoords}
+                destination={destCoords}
+                pickupLabel={pickup}
+                destinationLabel={destination}
+                interactive
+                padTop={72}
+                padBottom={84}
+                onMapClick={(step === 'input' || step === 'select') ? (coords) => handleMapPick(mapPickTarget, coords) : undefined}
+                onPickupDrag={(step === 'input' || step === 'select') ? (coords) => handleMapPick('pickup', coords) : undefined}
+                onDestinationDrag={(step === 'input' || step === 'select') ? (coords) => handleMapPick('destination', coords) : undefined}
+                onRouteInfo={setRouteInfo}
+              />
+              {(step === 'input' || step === 'select') && (
+                <div className="absolute top-3 left-3 z-10 inline-flex items-center gap-1 bg-white/95 backdrop-blur-sm rounded-xl border border-stone-200/80 shadow-sm p-1 text-xs">
+                  <span className="px-2 text-stone-500 font-medium hidden sm:inline">Click map:</span>
+                  <button type="button" onClick={() => setMapPickTarget('pickup')}
+                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${mapPickTarget === 'pickup' ? 'bg-primary-600 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                    Pickup
+                  </button>
+                  <button type="button" onClick={() => setMapPickTarget('destination')}
+                    className={`px-2.5 py-1 rounded-lg font-medium transition-colors ${mapPickTarget === 'destination' ? 'bg-primary-600 text-white' : 'text-stone-600 hover:bg-stone-100'}`}>
+                    Destination
+                  </button>
+                </div>
+              )}
               {estimates && (
-                <div className="absolute bottom-7 left-3 z-10 bg-white/95 rounded-lg border border-stone-200 shadow-md px-3 py-2 text-xs text-stone-700">
-                  Straight-line distance <span className="font-semibold text-stone-900">{formatDistance(estimates.km)}</span>
+                <div className="absolute bottom-7 left-3 z-10 bg-white/95 backdrop-blur-sm rounded-xl border border-stone-200/80 shadow-sm px-3 py-2 text-xs text-stone-700">
+                  {routeInfo ? (
+                    <span>Driving route <span className="font-semibold text-stone-900">{routeInfo.distanceText}</span> · <span className="font-semibold text-primary-700">{routeInfo.durationText}</span></span>
+                  ) : (
+                    <span>Straight-line distance <span className="font-semibold text-stone-900">{formatDistance(estimates.km)}</span></span>
+                  )}
                 </div>
               )}
               {step === 'searching' && (
@@ -253,7 +302,13 @@ export default function BookingPage() {
                     <div className="relative">
                       <MapPin size={14} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-primary-500 pointer-events-none z-10" />
                       <input value={destination} onChange={e => { setDestination(e.target.value); setDestCoords(null); setDestMeta(null); handleSearch(e.target.value,'destination') }}
-                        className="input input-with-icon" placeholder="Where to?" />
+                        className="input input-with-icon pr-10" placeholder="Where to?" />
+                      {(pickup || destination) && (
+                        <button type="button" onClick={handleSwapLocations} aria-label="Swap pickup and destination" title="Swap pickup and destination"
+                          className="absolute right-0.5 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-lg text-stone-400 hover:text-primary-600 hover:bg-stone-100 transition-colors">
+                          <ArrowUpDown size={14} />
+                        </button>
+                      )}
                     </div>
 
                     {/* Suggestions */}
