@@ -68,17 +68,20 @@ export default function VehicleSection() {
             const mins = estimateDuration(km, type)
 
             return (
-              <article key={type} className="group card card-interactive overflow-hidden flex flex-col">
-                <VehicleImage type={type} label={cfg.label} className="aspect-[16/10]" iconSize={48} />
+              <article key={type} className="group card transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-primary-200 dark:hover:border-slate-700 overflow-hidden flex flex-col">
+                <VehicleImage type={type} label={cfg.label} className="aspect-[16/10] bg-gradient-to-b from-slate-100/70 to-white dark:from-slate-800 dark:to-slate-900" iconSize={48} />
 
                 <div className="p-5 flex flex-col flex-1">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{cfg.label}</h3>
+                      <div className="flex items-center gap-2">
+                        <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{cfg.label}</h3>
+                        {type === 'auto' && <span className="badge badge-brand">Popular</span>}
+                      </div>
                       <span className="text-xs text-slate-500">{seatsLabel(type)}</span>
                     </div>
                     <div className="text-right">
-                      <p className="text-2xl font-bold text-slate-900 dark:text-white tabular-nums">₹{fare}</p>
+                      <p className="text-2xl font-bold text-primary-600 dark:text-primary-400 tabular-nums">₹{fare}</p>
                       <p className="text-[11px] text-slate-500 inline-flex items-center gap-1">
                         <Clock size={11} /> ~{formatDuration(mins)}
                       </p>

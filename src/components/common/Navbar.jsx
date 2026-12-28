@@ -60,7 +60,7 @@ export default function Navbar() {
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 transition-all duration-200 ${
-      scrolled ? 'bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-xs' : 'bg-white/95 border-b border-slate-200/70'
+      scrolled ? 'bg-white/90 backdrop-blur-lg border-b border-slate-200/90 shadow-xs' : 'bg-white/95 backdrop-blur-md border-b border-slate-200/60'
     } dark:bg-slate-900/95 dark:border-slate-800`}>
       <div className="container-wide h-16 flex items-center gap-6">
         {/* Logo */}

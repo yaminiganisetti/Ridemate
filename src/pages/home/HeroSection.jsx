@@ -56,13 +56,14 @@ export default function HeroSection() {
   }
 
   return (
-    <section className="pt-16 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
-      <div className="container-wide py-12 md:py-16 lg:py-20">
+    <section className="relative pt-16 bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800 overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(234,88,12,0.07),_transparent_55%)]" />
+      <div className="container-wide relative py-12 md:py-16 lg:py-20">
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-14 items-center">
 
           {/* Left: headline, short description, simple form */}
           <div>
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
+            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 dark:text-white leading-[1.08]">
               Move smarter.<br />
               <span className="text-primary-600">Ride better.</span>
             </h1>
@@ -70,11 +71,11 @@ export default function HeroSection() {
               Book a bike, auto, or car with upfront fares and live route tracking.
             </p>
 
-            <form onSubmit={goBook} className="mt-8 card p-4 sm:p-5 max-w-md">
-              <div className="space-y-3">
+            <form onSubmit={goBook} className="mt-8 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-md p-4 sm:p-5 max-w-md">
+              <div className="relative space-y-3">
                 <LocationInput
                   value={pickup} label="Pickup location" placeholder="Enter pickup location"
-                  leading={<span className="w-2.5 h-2.5 rounded-full bg-primary-600" />}
+                  leading={<span className="w-2.5 h-2.5 rounded-full bg-primary-600 ring-4 ring-primary-100 dark:ring-primary-900/40" />}
                   onChange={(t) => { setPickup(t); setPickupLoc(null) }}
                   onSelect={(loc) => { setPickupLoc(loc); setMapPickTarget('destination') }}
                 />
@@ -85,14 +86,14 @@ export default function HeroSection() {
                   onSelect={setDestLoc}
                 />
               </div>
-              <button type="submit" className="btn btn-primary btn-lg w-full mt-4">
+              <button type="submit" className="btn btn-primary btn-lg w-full mt-4 shadow-sm">
                 Find a Ride <ArrowRight size={16} aria-hidden="true" />
               </button>
             </form>
           </div>
 
           {/* Right: interactive map and vehicle choice */}
-          <div className="card overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-lg overflow-hidden">
             <div className="relative h-64 sm:h-80 lg:h-[360px]">
               <MapView
                 pickup={from}
@@ -136,7 +137,7 @@ export default function HeroSection() {
                     <button key={type} type="button" onClick={() => setVehicle(type)} aria-pressed={selected}
                       className={`text-left rounded-xl border p-2.5 transition-all duration-150 ${
                         selected
-                          ? 'border-primary-600 ring-1 ring-primary-600 bg-primary-50/50 dark:bg-primary-900/20'
+                          ? 'border-primary-600 ring-1 ring-primary-600 bg-primary-50/70 dark:bg-primary-900/20 shadow-xs'
                           : 'border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:border-slate-300 hover:bg-slate-50'
                       }`}>
                       <VehicleImage type={type} label={c.label} className="h-14 sm:h-16 rounded-lg mb-2" iconSize={26} />
