@@ -1,50 +1,97 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Check, ArrowRight } from 'lucide-react'
 import Reveal from '../../components/common/Reveal'
 
-const RIDERS = [
-  'See the fare before you confirm',
-  'Choose a bike, auto or car',
-  'Share an auto or car and split the fare',
-  'Pay by UPI, card or net banking, or in cash',
-  'Message your driver once they accept',
-  'Find past rides and payments in your dashboard',
-]
-const DRIVERS = [
-  'Apply once and get approved by an admin',
-  'Go online or offline from your dashboard',
-  'See pickup, destination, distance and fare before you accept',
-  'See your earnings from completed rides',
-  'See the ratings riders give you',
-]
-
-function Column({ title, items, to, cta, delay }) {
-  return (
-    <Reveal delay={delay} className="bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-800 p-6 sm:p-8 flex flex-col">
-      <h3 className="text-xl font-semibold text-stone-900 dark:text-white">{title}</h3>
-      <ul className="mt-5 space-y-3 flex-1">
-        {items.map(t => (
-          <li key={t} className="flex items-start gap-3 text-sm text-stone-700 dark:text-stone-300">
-            <Check size={16} className="text-primary-600 shrink-0 mt-0.5" aria-hidden="true" /> {t}
-          </li>
-        ))}
-      </ul>
-      <Link to={to} className="btn btn-secondary mt-7 self-start">{cta} <ArrowRight size={14} aria-hidden="true" /></Link>
-    </Reveal>
-  )
+const AUDIENCES = {
+  riders: {
+    title: 'Built for everyday riders',
+    subtitle: 'Book in seconds with clear pricing, live maps, and flexible payments.',
+    to: '/book',
+    cta: 'Book a ride',
+    items: [
+      'See the exact fare before you confirm',
+      'Choose a bike, auto or car for your trip',
+      'Share an auto or car and split the fare',
+      'Pay by UPI, card, net banking, or cash',
+      'Message your driver once they accept',
+      'Track past rides and receipts in your dashboard',
+    ],
+  },
+  drivers: {
+    title: 'Built for local drivers',
+    subtitle: 'Simple onboarding, full trip details upfront, and instant earnings tracking.',
+    to: '/become-driver',
+    cta: 'Drive with us',
+    items: [
+      'Apply once and get approved by an admin',
+      'Go online or offline anytime from your dashboard',
+      'See pickup, destination, distance and fare upfront',
+      'Track daily and total earnings from completed rides',
+      'View rider feedback and ratings in one place',
+      'Accept solo or shared ride requests effortlessly',
+    ],
+  },
 }
 
 export default function BenefitsSection() {
+  const [audience, setAudience] = useState('riders')
+  const current = AUDIENCES[audience]
+
   return (
     <section className="section bg-white dark:bg-stone-950">
       <div className="container-wide">
-        <Reveal className="max-w-2xl mb-10">
-          <p className="text-sm font-semibold text-primary-700 mb-2">Benefits</p>
-          <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 dark:text-white">For riders and for drivers</h2>
-        </Reveal>
-        <div className="grid md:grid-cols-2 gap-6">
-          <Column title="For riders" items={RIDERS} to="/book" cta="Book a ride" />
-          <Column title="For drivers" items={DRIVERS} to="/become-driver" cta="Drive with us" delay={80} />
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <Reveal className="max-w-xl">
+            <p className="text-sm font-semibold text-primary-600 mb-2">Why RideMate</p>
+            <h2 className="text-3xl md:text-4xl font-bold tracking-tight text-stone-900 dark:text-white">
+              {current.title}
+            </h2>
+            <p className="mt-2.5 text-stone-600 dark:text-stone-400">{current.subtitle}</p>
+          </Reveal>
+
+          <div className="tab-bar self-start md:self-auto" role="tablist" aria-label="Select audience">
+            <button
+              type="button"
+              role="tab"
+              aria-selected={audience === 'riders'}
+              onClick={() => setAudience('riders')}
+              className={`tab-btn ${audience === 'riders' ? 'tab-btn-active' : ''}`}
+            >
+              For Riders
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={audience === 'drivers'}
+              onClick={() => setAudience('drivers')}
+              className={`tab-btn ${audience === 'drivers' ? 'tab-btn-active' : ''}`}
+            >
+              For Drivers
+            </button>
+          </div>
+        </div>
+
+        <div key={audience} className="card p-6 sm:p-8 animate-fade-in">
+          <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
+            {current.items.map(item => (
+              <li key={item} className="flex items-start gap-3 text-sm text-stone-700 dark:text-stone-300">
+                <span className="w-5 h-5 rounded-full bg-primary-50 dark:bg-primary-900/30 text-primary-600 flex items-center justify-center shrink-0 mt-0.5">
+                  <Check size={12} strokeWidth={2.5} aria-hidden="true" />
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-8 pt-6 border-t border-stone-100 dark:border-stone-800 flex flex-wrap items-center justify-between gap-4">
+            <p className="text-sm text-stone-500 dark:text-stone-400">
+              {audience === 'riders' ? 'Ready to travel? Pick your route in under a minute.' : 'Have a bike, auto, or car? Submit your details to start.'}
+            </p>
+            <Link to={current.to} className="btn btn-primary">
+              {current.cta} <ArrowRight size={15} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </div>
     </section>

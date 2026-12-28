@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { Car, Menu, X, Bell, ChevronDown, LogOut, Settings, LayoutDashboard, History, CreditCard } from 'lucide-react'
+import { Car, Menu, X, Bell, ChevronDown, LogOut, Settings, LayoutDashboard, History, CreditCard, Sun, Moon } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { logOut } from '../../services/authService'
 import { useNotifications } from '../../context/NotificationContext'
@@ -13,7 +13,23 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [dropOpen, setDropOpen]     = useState(false)
   const [scrolled, setScrolled]     = useState(false)
+  const [dark, setDark] = useState(() => {
+    if (typeof window === 'undefined') return false
+    const saved = localStorage.getItem('rm-theme')
+    const isDark = saved ? saved === 'dark' : document.documentElement.classList.contains('dark')
+    if (isDark) document.documentElement.classList.add('dark')
+    return isDark
+  })
   const dropRef = useRef(null)
+
+  const toggleTheme = () => {
+    setDark(prev => {
+      const next = !prev
+      document.documentElement.classList.toggle('dark', next)
+      localStorage.setItem('rm-theme', next ? 'dark' : 'light')
+      return next
+    })
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -68,6 +84,15 @@ export default function Navbar() {
 
         {/* Right */}
         <div className="hidden md:flex items-center gap-2 ml-auto">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+            title={dark ? 'Light mode' : 'Dark mode'}
+            className="btn-icon text-stone-500 hover:text-stone-800 hover:bg-stone-100 dark:text-stone-400 dark:hover:text-stone-100 dark:hover:bg-stone-800"
+          >
+            {dark ? <Sun size={16} /> : <Moon size={16} />}
+          </button>
           {user ? (
             <>
               <button onClick={() => navigate(dashLink)} aria-label="Notifications"

@@ -1,13 +1,19 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Check, ShieldCheck, CreditCard, Users } from 'lucide-react'
+import { ArrowRight, Check, ShieldCheck, CreditCard, Users, Sparkles } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { FARE_CONFIG, calculateFare } from '../../services/rideService'
 import { calculateDistance, estimateDuration, formatDistance, formatDuration, reverseGeocode } from '../../utils/mapUtils'
 import { VEHICLE_TYPES, seatsLabel } from '../../config/vehicles'
+import locations from '../../data/locations.json'
 import MapView from '../../components/common/MapView'
 import LocationInput from '../../components/common/LocationInput'
 import VehicleImage from '../../components/common/VehicleImage'
+
+const PRESET_ROUTES = [
+  locations[0] && locations[1] ? { label: `${locations[0].name} → ${locations[1].name}`, from: locations[0], to: locations[1] } : null,
+  locations[0] && locations[2] ? { label: `${locations[0].name} → ${locations[2].name}`, from: locations[0], to: locations[2] } : null,
+].filter(Boolean)
 
 const toPoint = (loc) => (loc && Number.isFinite(loc.lat) && Number.isFinite(loc.lng) ? { lat: loc.lat, lng: loc.lng } : null)
 
@@ -56,23 +62,34 @@ export default function HeroSection() {
     navigate(`/book?vehicle=${vehicle}`, { state: { pickup, destination: dest, pickupLoc, destLoc } })
   }
 
+  const applyPreset = (preset) => {
+    setPickup(preset.from.name)
+    setPickupLoc(preset.from)
+    setDest(preset.to.name)
+    setDestLoc(preset.to)
+  }
+
   return (
     <section className="relative pt-16 bg-white dark:bg-stone-950 overflow-hidden">
-      <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[50%] bg-stone-50/80 dark:bg-stone-900/60 border-l border-stone-100 dark:border-stone-800" />
+      <div aria-hidden="true" className="hidden lg:block absolute inset-y-0 right-0 w-[50%] bg-stone-50/90 bg-grid-subtle dark:bg-stone-900/70 border-l border-stone-200/60 dark:border-stone-800" />
       <div className="container-wide relative py-12 md:py-16 lg:py-20">
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-14 items-center">
 
           {/* Left: message and booking form */}
           <div className="animate-fade-in">
-            <h1 className="text-[40px] leading-[1.05] sm:text-5xl lg:text-[56px] font-bold tracking-tight text-stone-900 dark:text-white">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200/60 dark:border-primary-800 text-xs font-medium text-primary-700 dark:text-primary-300 mb-5">
+              <Sparkles size={12} className="text-primary-600" aria-hidden="true" />
+              Upfront fares · Google Maps routing
+            </div>
+            <h1 className="text-[40px] leading-[1.05] sm:text-5xl lg:text-[54px] font-bold tracking-tight text-stone-900 dark:text-white">
               Move smarter.<br />
               <span className="text-primary-600">Ride better.</span>
             </h1>
-            <p className="mt-5 text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-md">
-              Book a bike, auto or car ride. See the fare before you confirm, and pay by UPI, card or cash.
+            <p className="mt-5 text-base sm:text-lg text-stone-600 dark:text-stone-400 leading-relaxed max-w-md">
+              Book a bike, auto or car ride. See the exact fare before you confirm, and pay by UPI, card or cash.
             </p>
 
-            <form onSubmit={goBook} className="mt-8 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200 dark:border-stone-700 shadow-md p-4 max-w-md">
+            <form onSubmit={goBook} className="mt-7 bg-white dark:bg-stone-900 rounded-2xl border border-stone-200/80 dark:border-stone-700 shadow-sm p-4 max-w-md">
               <div className="space-y-3">
                 <LocationInput
                   value={pickup} label="Pickup location" placeholder="Pickup location"
@@ -86,6 +103,21 @@ export default function HeroSection() {
               <button type="submit" className="btn btn-primary btn-lg w-full mt-4">
                 Find a ride <ArrowRight size={16} aria-hidden="true" />
               </button>
+              {PRESET_ROUTES.length > 0 && (
+                <div className="mt-3 pt-3 border-t border-stone-100 dark:border-stone-800 flex flex-wrap items-center gap-1.5">
+                  <span className="text-[11px] font-medium text-stone-400 mr-1">Try:</span>
+                  {PRESET_ROUTES.map(p => (
+                    <button
+                      key={p.label}
+                      type="button"
+                      onClick={() => applyPreset(p)}
+                      className="text-[11px] font-medium px-2.5 py-1 rounded-full bg-stone-100 hover:bg-primary-50 text-stone-600 hover:text-primary-700 dark:bg-stone-800 dark:text-stone-300 dark:hover:bg-stone-700 transition-colors"
+                    >
+                      {p.label}
+                    </button>
+                  ))}
+                </div>
+              )}
             </form>
 
             <ul className="mt-7 flex flex-wrap gap-x-6 gap-y-2.5">

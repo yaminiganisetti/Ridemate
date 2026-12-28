@@ -224,6 +224,17 @@
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   .safe-top    { padding-top:    env(safe-area-inset-top); }
   .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+  .tabular-nums { font-variant-numeric: tabular-nums; }
+  .bg-grid-subtle {
+    background-image: radial-gradient(rgba(28, 25, 23, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+  .dark .bg-grid-subtle {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+  }
+  .card-interactive {
+    @apply transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md hover:border-stone-300/90 dark:hover:border-stone-700;
+  }
 }
 
 /* ---- Map (Leaflet) ---- */
