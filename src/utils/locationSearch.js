@@ -1,4 +1,5 @@
 import LOCATIONS from '../data/locations.json'
+import { hasGoogleMapsKey, loadGoogleMaps } from './googleMaps'
 
 // Normalize: lowercase, remove spaces/punctuation, handle common substitutions
 const norm = (s = '') => s.toLowerCase()
@@ -115,7 +116,75 @@ export async function searchNominatim(query) {
 }
 
 /**
- * Combined search: local first, Nominatim as fallback.
+ * Search via Google Maps Places Autocomplete + Geocoder.
+ */
+export async function searchGooglePlaces(query) {
+  if (!hasGoogleMapsKey()) return []
+  const gmaps = await loadGoogleMaps()
+  const geocoder = new gmaps.Geocoder()
+
+  if (gmaps.places?.AutocompleteService) {
+    const svc = new gmaps.places.AutocompleteService()
+    const predictions = await new Promise((resolve) => {
+      svc.getPlacePredictions(
+        { input: query, componentRestrictions: { country: 'in' } },
+        (preds, status) => resolve(status === 'OK' && preds ? preds.slice(0, 5) : [])
+      )
+    })
+
+    if (predictions.length > 0) {
+      const resolved = await Promise.all(
+        predictions.map(p => new Promise((resolve) => {
+          geocoder.geocode({ placeId: p.place_id }, (res, status) => {
+            if (status === 'OK' && res?.[0]) {
+              const loc = res[0].geometry.location
+              resolve({
+                id: `gmaps_${p.place_id}`,
+                display_name: p.description,
+                name: p.structured_formatting?.main_text || p.description.split(',')[0],
+                tamilName: '',
+                lat: loc.lat(),
+                lng: loc.lng(),
+                type: p.types?.[0] || 'place',
+                district: p.structured_formatting?.secondary_text || '',
+                state: '',
+                fareFromBase: null,
+                source: 'google',
+              })
+            } else {
+              resolve(null)
+            }
+          })
+        }))
+      )
+      const valid = resolved.filter(Boolean)
+      if (valid.length > 0) return valid
+    }
+  }
+
+  // Fallback to direct Google Geocoder if Places API isn't enabled
+  const results = await new Promise((resolve) => {
+    geocoder.geocode({ address: query, componentRestrictions: { country: 'IN' } }, (res, status) => {
+      resolve(status === 'OK' && res ? res.slice(0, 5) : [])
+    })
+  })
+  return results.map(r => ({
+    id: `gmaps_${r.place_id}`,
+    display_name: r.formatted_address,
+    name: r.formatted_address.split(',')[0],
+    tamilName: '',
+    lat: r.geometry.location.lat(),
+    lng: r.geometry.location.lng(),
+    type: r.types?.[0] || 'place',
+    district: r.formatted_address.split(',').slice(1, 3).join(',').trim(),
+    state: '',
+    fareFromBase: null,
+    source: 'google',
+  }))
+}
+
+/**
+ * Combined search: local first, Google Maps (or Nominatim) as fallback.
  * @param {string} query
  * @returns {Promise<Array>}
  */
@@ -123,11 +192,20 @@ export async function searchLocations(query) {
   if (!query || query.trim().length < 2) return []
 
   const local = searchLocal(query, 6)
-  if (local.length >= 3) return local   // enough local results → skip Nominatim
+  if (local.length >= 3) return local   // enough local results → skip remote lookup
 
   try {
-    const remote = await searchNominatim(query)
-    // Merge: local first, then Nominatim (no duplicates by lat/lng)
+    let remote = []
+    if (hasGoogleMapsKey()) {
+      try {
+        remote = await searchGooglePlaces(query)
+      } catch {
+        remote = []
+      }
+    }
+    if (remote.length === 0) {
+      remote = await searchNominatim(query)
+    }
     const seen = new Set(local.map(l => l.name.toLowerCase()))
     const unique = remote.filter(r => !seen.has(r.name.toLowerCase()))
     return [...local, ...unique].slice(0, 8)

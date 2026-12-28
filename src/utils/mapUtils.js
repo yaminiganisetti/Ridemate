@@ -45,8 +45,25 @@ export const estimateDuration = (distanceKm, vehicleType = 'car') => {
   return Math.round((distanceKm / speed) * 60)
 }
 
-// Reverse geocoding using Nominatim (free)
+import { hasGoogleMapsKey, loadGoogleMaps } from './googleMaps'
+
+// Reverse geocoding using Google Maps Geocoder (with Nominatim fallback)
 export const reverseGeocode = async (lat, lng) => {
+  if (hasGoogleMapsKey()) {
+    try {
+      const gmaps = await loadGoogleMaps()
+      const geocoder = new gmaps.Geocoder()
+      const result = await new Promise((resolve, reject) => {
+        geocoder.geocode({ location: { lat, lng } }, (results, status) => {
+          if (status === 'OK' && results?.[0]) resolve(results[0].formatted_address)
+          else reject(new Error(status))
+        })
+      })
+      if (result) return result
+    } catch {
+      // Fall back to Nominatim
+    }
+  }
   try {
     const res = await fetch(
       `https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lng}&format=json`
@@ -58,8 +75,27 @@ export const reverseGeocode = async (lat, lng) => {
   }
 }
 
-// Forward geocoding
+// Forward geocoding using Google Maps Geocoder (with Nominatim fallback)
 export const geocode = async (address) => {
+  if (hasGoogleMapsKey()) {
+    try {
+      const gmaps = await loadGoogleMaps()
+      const geocoder = new gmaps.Geocoder()
+      const results = await new Promise((resolve, reject) => {
+        geocoder.geocode({ address, componentRestrictions: { country: 'IN' } }, (res, status) => {
+          if (status === 'OK' && res?.length) resolve(res)
+          else reject(new Error(status))
+        })
+      })
+      return results.slice(0, 5).map(item => ({
+        display_name: item.formatted_address,
+        lat: item.geometry.location.lat(),
+        lng: item.geometry.location.lng(),
+      }))
+    } catch {
+      // Fall back to Nominatim
+    }
+  }
   try {
     const res = await fetch(
       `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(address)}&format=json&limit=5`
