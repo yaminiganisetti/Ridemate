@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 
 const FAQS = [
@@ -27,11 +28,21 @@ export default function FAQSection() {
                 <span className="font-medium text-stone-900 dark:text-white text-sm sm:text-base">{q}</span>
                 <ChevronDown size={18} className={`text-stone-400 shrink-0 transition-transform duration-200 ${open === i ? 'rotate-180' : ''}`} aria-hidden="true" />
               </button>
-              {open === i && (
-                <div className="px-5 pb-4">
-                  <p className="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">{a}</p>
-                </div>
-              )}
+              <AnimatePresence initial={false}>
+                {open === i && (
+                  <motion.div
+                    initial={{ height: 0, opacity: 0 }}
+                    animate={{ height: 'auto', opacity: 1 }}
+                    exit={{ height: 0, opacity: 0 }}
+                    transition={{ duration: 0.2, ease: 'easeOut' }}
+                    className="overflow-hidden"
+                  >
+                    <div className="px-5 pb-4">
+                      <p className="text-stone-600 dark:text-stone-400 text-sm leading-relaxed">{a}</p>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           ))}
         </div>

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { motion, AnimatePresence } from 'framer-motion'
 import { Check, ArrowRight } from 'lucide-react'
 import Reveal from '../../components/common/Reveal'
 
@@ -50,29 +51,44 @@ export default function BenefitsSection() {
             <p className="mt-2.5 text-stone-600 dark:text-stone-400">{current.subtitle}</p>
           </Reveal>
 
-          <div className="tab-bar self-start md:self-auto" role="tablist" aria-label="Select audience">
-            <button
-              type="button"
-              role="tab"
-              aria-selected={audience === 'riders'}
-              onClick={() => setAudience('riders')}
-              className={`tab-btn ${audience === 'riders' ? 'tab-btn-active' : ''}`}
-            >
-              For Riders
-            </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={audience === 'drivers'}
-              onClick={() => setAudience('drivers')}
-              className={`tab-btn ${audience === 'drivers' ? 'tab-btn-active' : ''}`}
-            >
-              For Drivers
-            </button>
+          <div className="tab-bar self-start md:self-auto relative" role="tablist" aria-label="Select audience">
+            {[
+              { id: 'riders', label: 'For Riders' },
+              { id: 'drivers', label: 'For Drivers' },
+            ].map(({ id, label }) => {
+              const active = audience === id
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setAudience(id)}
+                  className={`relative z-10 tab-btn ${active ? 'text-stone-900 dark:text-stone-100' : ''}`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="audienceTabPill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                      className="absolute inset-0 bg-white dark:bg-stone-700 rounded-lg shadow-xs -z-10"
+                    />
+                  )}
+                  {label}
+                </button>
+              )
+            })}
           </div>
         </div>
 
-        <div key={audience} className="card p-6 sm:p-8 animate-fade-in">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={audience}
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -6 }}
+            transition={{ duration: 0.2, ease: 'easeOut' }}
+            className="card p-6 sm:p-8"
+          >
           <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-5">
             {current.items.map(item => (
               <li key={item} className="flex items-start gap-3 text-sm text-stone-700 dark:text-stone-300">
@@ -92,7 +108,8 @@ export default function BenefitsSection() {
               {current.cta} <ArrowRight size={15} aria-hidden="true" />
             </Link>
           </div>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </div>
     </section>
   )

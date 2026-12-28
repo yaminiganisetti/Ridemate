@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { motion } from 'framer-motion'
 import { ArrowRight, Check, Sparkles } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { FARE_CONFIG, calculateFare } from '../../services/rideService'
@@ -76,7 +77,11 @@ export default function HeroSection() {
         <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-10 lg:gap-14 items-center">
 
           {/* Left: message and booking form */}
-          <div className="animate-fade-in">
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, ease: 'easeOut' }}
+          >
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary-50 dark:bg-primary-900/30 border border-primary-200/60 dark:border-primary-800 text-xs font-medium text-primary-700 dark:text-primary-300 mb-5">
               <Sparkles size={12} className="text-primary-600" aria-hidden="true" />
               Upfront fares · Google Maps routing
@@ -119,11 +124,17 @@ export default function HeroSection() {
                 </div>
               )}
             </form>
-          </div>
+          </motion.div>
 
           {/* Right: live map, estimate and vehicle choice */}
-          <div className="animate-fade-in" style={{ animationDelay: '0.1s' }}>
-            <div className="rounded-2xl border border-stone-200/80 dark:border-stone-700 bg-white dark:bg-stone-900 shadow-md overflow-hidden">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45, delay: 0.08, ease: 'easeOut' }}
+            className="relative"
+          >
+            <div aria-hidden="true" className="absolute -inset-4 bg-gradient-to-tr from-primary-500/10 via-amber-500/5 to-transparent rounded-3xl blur-2xl pointer-events-none" />
+            <div className="relative rounded-2xl border border-stone-200/80 dark:border-stone-700 bg-white dark:bg-stone-900 shadow-lg overflow-hidden">
               <div className="relative h-64 sm:h-80 lg:h-[380px]">
                 <MapView
                   pickup={from}
@@ -186,7 +197,7 @@ export default function HeroSection() {
                 </button>
               </div>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

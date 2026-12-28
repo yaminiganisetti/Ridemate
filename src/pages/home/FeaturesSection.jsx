@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
 import { MapPin, CreditCard, ShieldCheck, MessageSquare, CheckCircle2, Users } from 'lucide-react'
 import Reveal from '../../components/common/Reveal'
 
@@ -171,10 +172,18 @@ export default function FeaturesSection() {
               </div>
               <span className="text-xs font-medium text-stone-400">RideMate Preview</span>
             </div>
-            <div key={active.id} className="animate-fade-in">
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 mb-3">{active.title}</p>
-              {active.preview}
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: 'easeOut' }}
+              >
+                <p className="text-xs font-semibold uppercase tracking-wider text-primary-600 mb-3">{active.title}</p>
+                {active.preview}
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>
