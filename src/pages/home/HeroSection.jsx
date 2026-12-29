@@ -93,25 +93,26 @@ export default function HeroSection() {
             </p>
 
             <form onSubmit={goBook} className="mt-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-4 sm:p-5 max-w-lg">
-              <div className="space-y-3">
-                <div className="relative">
-                  <LocationInput
-                    value={pickup} label="Pickup location" placeholder="Enter pickup location"
-                    leading={<span className="w-2.5 h-2.5 rounded-full bg-primary-600 ring-4 ring-primary-100 dark:ring-primary-900/40" />}
-                    onChange={(t) => { setPickup(t); setPickupLoc(null) }}
-                    onSelect={(loc) => { setPickupLoc(loc); setMapPickTarget('destination') }}
-                  />
-                  <button
-                    type="button"
-                    onClick={detectCurrentLocation}
-                    disabled={locating}
-                    aria-label="Use current location"
-                    title="Use current location"
-                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
-                  >
-                    <Navigation size={14} className={locating ? 'animate-spin text-primary-600' : ''} />
-                  </button>
-                </div>
+              <div className="relative space-y-3">
+                <span aria-hidden="true" className="absolute left-[18px] top-7 bottom-7 w-px bg-slate-200 dark:bg-slate-700 z-10 pointer-events-none" />
+                <LocationInput
+                  value={pickup} label="Pickup location" placeholder="Enter pickup location"
+                  leading={<span className="w-2.5 h-2.5 rounded-full bg-primary-600 ring-4 ring-primary-100 dark:ring-primary-900/40" />}
+                  trailing={
+                    <button
+                      type="button"
+                      onClick={detectCurrentLocation}
+                      disabled={locating}
+                      aria-label="Use current location"
+                      title="Use current location"
+                      className="w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                      <Navigation size={14} className={locating ? 'animate-spin text-primary-600' : ''} />
+                    </button>
+                  }
+                  onChange={(t) => { setPickup(t); setPickupLoc(null) }}
+                  onSelect={(loc) => { setPickupLoc(loc); setMapPickTarget('destination') }}
+                />
                 <LocationInput
                   value={dest} label="Destination" placeholder="Enter destination"
                   leading={<span className="w-2.5 h-2.5 rounded-sm bg-slate-900 dark:bg-white" />}

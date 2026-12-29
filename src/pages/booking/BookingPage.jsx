@@ -413,22 +413,36 @@ export default function BookingPage() {
 
                   {/* Nearby driver availability */}
                   {pickupCoords && (
-                    <div className={`mb-4 px-3.5 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 ${
+                    <div className={`mb-4 rounded-xl border text-xs overflow-hidden ${
                       checkingDrivers
                         ? 'bg-slate-50 border-slate-200 text-slate-500'
                         : nearbyDrivers.length > 0
-                          ? 'bg-green-50 border-green-200/80 text-green-800'
+                          ? 'bg-white dark:bg-slate-900 border-green-200 dark:border-green-900/60'
                           : 'bg-amber-50 border-amber-200/80 text-amber-800'
                     }`}>
-                      {checkingDrivers ? (
-                        <span>Checking nearby {vehicle} drivers…</span>
-                      ) : nearbyDrivers.length > 0 ? (
-                        <span>
-                          <strong>{nearbyDrivers.length}</strong> {vehicle} driver{nearbyDrivers.length > 1 ? 's' : ''} within {DEFAULT_DRIVER_RADIUS_KM} km
-                          {nearbyDrivers[0]?.locationName ? ` · nearest at ${nearbyDrivers[0].locationName}` : ''}
-                        </span>
-                      ) : (
-                        <span>No {vehicle} drivers available within {DEFAULT_DRIVER_RADIUS_KM} km of this location</span>
+                      <div className={`px-3.5 py-2.5 flex items-center justify-between gap-2 ${nearbyDrivers.length > 0 ? 'bg-green-50/70 dark:bg-green-900/20 text-green-800 dark:text-green-300' : ''}`}>
+                        {checkingDrivers ? (
+                          <span>Checking nearby {vehicle} drivers…</span>
+                        ) : nearbyDrivers.length > 0 ? (
+                          <span>
+                            <strong>{nearbyDrivers.length}</strong> {vehicle} driver{nearbyDrivers.length > 1 ? 's' : ''} within {DEFAULT_DRIVER_RADIUS_KM} km
+                          </span>
+                        ) : (
+                          <span>No {vehicle} drivers available within {DEFAULT_DRIVER_RADIUS_KM} km of this location</span>
+                        )}
+                      </div>
+                      {!checkingDrivers && nearbyDrivers[0] && (
+                        <div className="px-3.5 py-2.5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+                          <div className="min-w-0">
+                            <p className="font-semibold text-slate-900 dark:text-white truncate">{nearbyDrivers[0].name}</p>
+                            <p className="text-[11px] text-slate-500 truncate">
+                              {nearbyDrivers[0].vehicleModel} · {nearbyDrivers[0].vehicleNumber}
+                            </p>
+                          </div>
+                          <span className="shrink-0 text-[11px] font-medium text-slate-600 dark:text-slate-300 tabular-nums">
+                            {nearbyDrivers[0].distanceKm.toFixed(1)} km away
+                          </span>
+                        </div>
                       )}
                     </div>
                   )}

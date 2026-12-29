@@ -3,7 +3,7 @@ import { Loader, MapPin } from 'lucide-react'
 import { searchLocations } from '../../utils/locationSearch'
 
 /** Text input with local-first place suggestions (same search the booking page uses). */
-export default function LocationInput({ value, onChange, onSelect, placeholder, label, leading, className = '' }) {
+export default function LocationInput({ value, onChange, onSelect, placeholder, label, leading, trailing, className = '' }) {
   const listId = useId()
   const [open, setOpen] = useState(false)
   const [items, setItems] = useState([])
@@ -45,7 +45,7 @@ export default function LocationInput({ value, onChange, onSelect, placeholder, 
 
   return (
     <div ref={wrap} className={`relative ${className}`}>
-      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center">{leading}</span>
+      <span className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none flex items-center z-10">{leading}</span>
       <input
         value={value}
         onChange={e => onChange(e.target.value)}
@@ -58,22 +58,26 @@ export default function LocationInput({ value, onChange, onSelect, placeholder, 
         aria-controls={listId}
         aria-autocomplete="list"
         autoComplete="off"
-        className="input pl-9 pr-9"
+        className="input pl-9 pr-10"
       />
-      {busy && <Loader size={14} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-slate-400" aria-hidden="true" />}
+      {busy ? (
+        <Loader size={14} className="absolute right-3 top-1/2 -translate-y-1/2 animate-spin text-slate-400" aria-hidden="true" />
+      ) : trailing ? (
+        <span className="absolute right-1.5 top-1/2 -translate-y-1/2 flex items-center z-10">{trailing}</span>
+      ) : null}
       {open && items.length > 0 && (
-        <ul id={listId} role="listbox" className="absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-xl shadow-dropdown overflow-hidden animate-slide-down">
+        <ul id={listId} role="listbox" className="absolute left-0 right-0 top-full mt-1 z-30 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl shadow-dropdown overflow-hidden animate-slide-down">
           {items.map((s, i) => (
             <li key={`${s.id}-${i}`} role="option" aria-selected={i === active}>
               <button
                 type="button"
                 onMouseDown={e => e.preventDefault()}
                 onClick={() => pick(s)}
-                className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 border-b border-slate-100 last:border-0 transition-colors ${i === active ? 'bg-slate-100' : 'hover:bg-slate-50'}`}
+                className={`w-full text-left px-3.5 py-2.5 flex items-start gap-2.5 border-b border-slate-100 dark:border-slate-800 last:border-0 transition-colors ${i === active ? 'bg-slate-100 dark:bg-slate-800' : 'hover:bg-slate-50 dark:hover:bg-slate-800/70'}`}
               >
-                <MapPin size={13} className={`mt-1 shrink-0 ${s.source === 'local' ? 'text-primary-500' : 'text-slate-300'}`} aria-hidden="true" />
+                <MapPin size={13} className={`mt-1 shrink-0 ${s.source === 'local' ? 'text-primary-600' : 'text-slate-300'}`} aria-hidden="true" />
                 <span className="min-w-0">
-                  <span className="block text-sm font-medium text-slate-800 truncate">{s.name}</span>
+                  <span className="block text-sm font-medium text-slate-800 dark:text-slate-100 truncate">{s.name}</span>
                   {s.tamilName && <span className="block text-xs text-slate-500 truncate">{s.tamilName}</span>}
                   <span className="block text-xs text-slate-400 truncate">{[s.district, s.state].filter(Boolean).join(', ')}</span>
                 </span>
