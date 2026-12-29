@@ -3,8 +3,9 @@ import { useSearchParams } from 'react-router-dom'
 import { Car, DollarSign, Star, Check, X, Loader, TrendingUp, Zap, Search, ClipboardList, XCircle } from 'lucide-react'
 import { SITE } from '../../config/site'
 import { useAuth } from '../../context/AuthContext'
-import { getDriverProfile, toggleDriverOnline } from '../../services/driverService'
+import { getDriverProfile, toggleDriverOnline, updateDriverLocation, filterRidesWithinRadius, DEFAULT_DRIVER_RADIUS_KM } from '../../services/driverService'
 import { getDriverRides, getPendingRides, updateRideStatus } from '../../services/rideService'
+import { getCurrentLocation } from '../../utils/mapUtils'
 import { formatDate, STATUS_COLORS, STATUS_LABELS } from '../../utils/helpers'
 import VehicleIcon from '../../components/common/VehicleIcon'
 import { createNotification } from '../../services/notificationService'
@@ -32,9 +33,18 @@ export default function DriverDashboard() {
         getDriverRides(user.uid),
         getPendingRides(),
       ])
-      setDriver(driverData)
+      let loc = driverData?.currentLocation
+      if (!loc) {
+        try {
+          loc = await getCurrentLocation()
+          await updateDriverLocation(user.uid, loc.lat, loc.lng)
+        } catch {
+          loc = null
+        }
+      }
+      setDriver(driverData ? { ...driverData, currentLocation: loc } : null)
       setRides(rideData)
-      setPendingRides(pending)
+      setPendingRides(filterRidesWithinRadius(pending, loc, driverData?.serviceRadiusKm || DEFAULT_DRIVER_RADIUS_KM))
     } catch (e) { console.error(e); setError('Failed to load dashboard') }
     setLoading(false)
   }, [user])
@@ -45,8 +55,16 @@ export default function DriverDashboard() {
     if (!driver) return
     setTogglingOnline(true)
     try {
-      await toggleDriverOnline(user.uid, !driver.isOnline)
-      setDriver(d => ({ ...d, isOnline: !d.isOnline }))
+      const nextOnline = !driver.isOnline
+      await toggleDriverOnline(user.uid, nextOnline)
+      let loc = driver.currentLocation
+      if (nextOnline) {
+        try {
+          loc = await getCurrentLocation()
+          await updateDriverLocation(user.uid, loc.lat, loc.lng)
+        } catch {}
+      }
+      setDriver(d => ({ ...d, isOnline: nextOnline, currentLocation: loc }))
     } catch (e) { console.error(e) }
     setTogglingOnline(false)
   }
@@ -307,7 +325,9 @@ function RideRequestCard({ ride, onAccept, onReject, accepting, rejecting }) {
   return (
     <article className="border border-slate-200/80 bg-white rounded-2xl overflow-hidden shadow-xs" aria-label="New ride request">
       <div className="flex items-center justify-between gap-3 px-5 py-3 bg-slate-50 border-b border-slate-200/80">
-        <span className="text-sm font-semibold text-slate-900">New ride request</span>
+        <span className="text-sm font-semibold text-slate-900">
+          New ride request{Number.isFinite(ride.driverDistanceKm) ? ` · ${ride.driverDistanceKm.toFixed(1)} km away` : ''}
+        </span>
         <span className="flex items-center gap-2">
           <VehicleIcon type={ride.vehicleType || ride.vehicle} size={16} className="text-primary-600" />
           <span className="text-xs font-semibold text-slate-700 capitalize">{ride.vehicleType || ride.vehicle}</span>

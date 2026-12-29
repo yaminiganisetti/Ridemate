@@ -1,9 +1,9 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { ArrowRight, Check } from 'lucide-react'
+import { ArrowRight, Check, Navigation } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { FARE_CONFIG, calculateFare } from '../../services/rideService'
-import { calculateDistance, estimateDuration, formatDistance, formatDuration, reverseGeocode } from '../../utils/mapUtils'
+import { calculateDistance, estimateDuration, formatDistance, formatDuration, getCurrentLocation, reverseGeocode } from '../../utils/mapUtils'
 import { VEHICLE_TYPES, seatsLabel } from '../../config/vehicles'
 import MapView from '../../components/common/MapView'
 import LocationInput from '../../components/common/LocationInput'
@@ -21,6 +21,27 @@ export default function HeroSection() {
   const [vehicle, setVehicle] = useState('auto')
   const [mapPickTarget, setMapPickTarget] = useState('pickup')
   const [routeInfo, setRouteInfo] = useState(null)
+  const [locating, setLocating] = useState(false)
+
+  const detectCurrentLocation = useCallback(async () => {
+    setLocating(true)
+    try {
+      const coords = await getCurrentLocation()
+      const addr = await reverseGeocode(coords.lat, coords.lng)
+      const shortName = addr.split(',').slice(0, 2).join(', ')
+      setPickup(shortName)
+      setPickupLoc({ ...coords, name: shortName })
+      setMapPickTarget('destination')
+    } catch {
+      // Silently ignore if browser geolocation is denied or unavailable
+    } finally {
+      setLocating(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    detectCurrentLocation()
+  }, [detectCurrentLocation])
 
   const from = toPoint(pickupLoc)
   const to = toPoint(destLoc)
@@ -73,12 +94,24 @@ export default function HeroSection() {
 
             <form onSubmit={goBook} className="mt-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-lg p-4 sm:p-5 max-w-lg">
               <div className="space-y-3">
-                <LocationInput
-                  value={pickup} label="Pickup location" placeholder="Enter pickup location"
-                  leading={<span className="w-2.5 h-2.5 rounded-full bg-primary-600 ring-4 ring-primary-100 dark:ring-primary-900/40" />}
-                  onChange={(t) => { setPickup(t); setPickupLoc(null) }}
-                  onSelect={(loc) => { setPickupLoc(loc); setMapPickTarget('destination') }}
-                />
+                <div className="relative">
+                  <LocationInput
+                    value={pickup} label="Pickup location" placeholder="Enter pickup location"
+                    leading={<span className="w-2.5 h-2.5 rounded-full bg-primary-600 ring-4 ring-primary-100 dark:ring-primary-900/40" />}
+                    onChange={(t) => { setPickup(t); setPickupLoc(null) }}
+                    onSelect={(loc) => { setPickupLoc(loc); setMapPickTarget('destination') }}
+                  />
+                  <button
+                    type="button"
+                    onClick={detectCurrentLocation}
+                    disabled={locating}
+                    aria-label="Use current location"
+                    title="Use current location"
+                    className="absolute right-1.5 top-1/2 -translate-y-1/2 w-8 h-8 flex items-center justify-center rounded-lg text-slate-400 hover:text-primary-600 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  >
+                    <Navigation size={14} className={locating ? 'animate-spin text-primary-600' : ''} />
+                  </button>
+                </div>
                 <LocationInput
                   value={dest} label="Destination" placeholder="Enter destination"
                   leading={<span className="w-2.5 h-2.5 rounded-sm bg-slate-900 dark:bg-white" />}

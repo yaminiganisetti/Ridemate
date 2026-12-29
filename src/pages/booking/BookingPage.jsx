@@ -8,6 +8,7 @@ import { VEHICLE_TYPES, seatsLabel } from '../../config/vehicles'
 import { useAuth } from '../../context/AuthContext'
 import { useToast } from '../../context/ToastContext'
 import { FARE_CONFIG, calculateFare, createRide, getRideById, subscribeToRide, updateRideStatus, cancelRide, subscribeToSharedRides } from '../../services/rideService'
+import { DEFAULT_DRIVER_RADIUS_KM, findNearbyDrivers } from '../../services/driverService'
 import { getSurgeMultiplier } from '../../utils/pricing'
 import { calculateDistance, getCurrentLocation, reverseGeocode, estimateDuration, formatDistance, formatDuration } from '../../utils/mapUtils'
 import { searchLocations } from '../../utils/locationSearch'
@@ -41,6 +42,8 @@ export default function BookingPage() {
   const [isShared, setIsShared]       = useState(false)
   const [mapPickTarget, setMapPickTarget] = useState(routerLoc.state?.pickupLoc ? 'destination' : 'pickup')
   const [routeInfo, setRouteInfo]     = useState(null)
+  const [nearbyDrivers, setNearbyDrivers] = useState([])
+  const [checkingDrivers, setCheckingDrivers] = useState(false)
   const [suggestions, setSuggestions] = useState([])
   const [searching, setSearching]     = useState(false)
   const [step, setStep]         = useState('input')
@@ -96,6 +99,17 @@ export default function BookingPage() {
     }).catch(() => toast('Could not open that ride', 'error'))
     return () => { cancelled = true }
   }, [resumeId, user]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  useEffect(() => {
+    let cancelled = false
+    if (!pickupCoords) { setNearbyDrivers([]); return }
+    setCheckingDrivers(true)
+    findNearbyDrivers(pickupCoords, vehicle, DEFAULT_DRIVER_RADIUS_KM)
+      .then(list => { if (!cancelled) setNearbyDrivers(list) })
+      .catch(() => { if (!cancelled) setNearbyDrivers([]) })
+      .finally(() => { if (!cancelled) setCheckingDrivers(false) })
+    return () => { cancelled = true }
+  }, [pickupCoords?.lat, pickupCoords?.lng, vehicle]) // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     unsubShared.current?.()
@@ -186,11 +200,16 @@ export default function BookingPage() {
 
   const handleBookRide = async () => {
     if (!user) { navigate('/login'); return }
+    if (nearbyDrivers.length === 0) {
+      toast(`No ${vehicle} drivers available within ${DEFAULT_DRIVER_RADIUS_KM} km of this pickup`, 'warning')
+      return
+    }
     setLoading(true)
     try {
       const id = await createRide({
         userId: user.uid, userName: profile?.name || 'Rider', userPhone: profile?.phone || '',
         pickup, destination, pickupCoords, destCoords,
+        serviceRadiusKm: DEFAULT_DRIVER_RADIUS_KM,
         pickupLocationId: pickupMeta?.id || null, destLocationId: destMeta?.id || null,
         pickupDistrict: pickupMeta?.district || null, destDistrict: destMeta?.district || null,
         vehicle, vehicleType: vehicle, isShared,
@@ -392,6 +411,28 @@ export default function BookingPage() {
                     </div>
                   )}
 
+                  {/* Nearby driver availability */}
+                  {pickupCoords && (
+                    <div className={`mb-4 px-3.5 py-2.5 rounded-xl border text-xs flex items-center justify-between gap-2 ${
+                      checkingDrivers
+                        ? 'bg-slate-50 border-slate-200 text-slate-500'
+                        : nearbyDrivers.length > 0
+                          ? 'bg-green-50 border-green-200/80 text-green-800'
+                          : 'bg-amber-50 border-amber-200/80 text-amber-800'
+                    }`}>
+                      {checkingDrivers ? (
+                        <span>Checking nearby {vehicle} drivers…</span>
+                      ) : nearbyDrivers.length > 0 ? (
+                        <span>
+                          <strong>{nearbyDrivers.length}</strong> {vehicle} driver{nearbyDrivers.length > 1 ? 's' : ''} within {DEFAULT_DRIVER_RADIUS_KM} km
+                          {nearbyDrivers[0]?.locationName ? ` · nearest at ${nearbyDrivers[0].locationName}` : ''}
+                        </span>
+                      ) : (
+                        <span>No {vehicle} drivers available within {DEFAULT_DRIVER_RADIUS_KM} km of this location</span>
+                      )}
+                    </div>
+                  )}
+
                   {step === 'input' && (
                     <button onClick={handleFindRide} disabled={!pickup || !destination}
                       className="btn btn-primary btn-lg w-full">
@@ -424,10 +465,10 @@ export default function BookingPage() {
                         {isShared && <p className="text-xs text-slate-500 mt-1">Per person · shared</p>}
                       </div>
                       <div className="fixed bottom-0 inset-x-0 z-30 p-3 bg-white/95 border-t border-slate-200 shadow-[0_-4px_12px_rgba(28,25,23,0.08)] lg:static lg:p-0 lg:bg-transparent lg:border-0 lg:shadow-none">
-                        <button onClick={handleBookRide} disabled={loading}
+                        <button onClick={handleBookRide} disabled={loading || nearbyDrivers.length === 0}
                           className={`btn btn-lg w-full text-white ${acc.btn} transition-colors`}>
                           {loading ? <Loader size={15} className="animate-spin" /> : null}
-                          {loading ? 'Booking…' : `Confirm booking, ₹${fare}`}
+                          {loading ? 'Booking…' : nearbyDrivers.length === 0 ? `No ${vehicle} nearby` : `Confirm booking, ₹${fare}`}
                         </button>
                       </div>
                       <button onClick={() => setStep('input')} className="btn btn-secondary w-full">
