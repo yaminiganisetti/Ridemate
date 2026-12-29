@@ -13,14 +13,15 @@ const NAV = {
     { to: '/dashboard', tab: 'overview', icon: Home,     label: 'Overview' },
     { to: '/dashboard', tab: 'history',  icon: History,  label: 'My Rides' },
     { to: '/dashboard', tab: 'payments', icon: Wallet,   label: 'Payments' },
-    { to: '/settings',  tab: 'profile',  icon: User,     label: 'Profile'  },
-    { to: '/settings',  tab: 'security', icon: Settings, label: 'Settings' },
+    { to: '/profile',                    icon: User,     label: 'Profile'  },
+    { to: '/settings',                   icon: Settings, label: 'Settings' },
   ],
   driver: [
     { to: '/driver', tab: 'requests', icon: Zap,      label: 'Requests' },
     { to: '/driver', tab: 'active',   icon: Car,      label: 'Active'   },
     { to: '/driver', tab: 'history',  icon: History,  label: 'History'  },
     { to: '/driver', tab: 'earnings', icon: Wallet,   label: 'Earnings' },
+    { to: '/profile',                 icon: User,     label: 'Profile'  },
     { to: '/settings',                icon: Settings, label: 'Settings' },
   ],
   admin: [
@@ -30,27 +31,23 @@ const NAV = {
     { to: '/admin', tab: 'rides',        icon: Car,        label: 'Rides'    },
     { to: '/admin', tab: 'transactions', icon: DollarSign, label: 'Payments' },
     { to: '/admin', tab: 'analytics',    icon: BarChart2,  label: 'Reports'  },
+    { to: '/profile',                    icon: User,       label: 'Profile'  },
     { to: '/settings',                   icon: Settings,   label: 'Settings' },
   ],
 }
-const DEFAULT_TAB = { user: 'overview', driver: 'requests', admin: 'overview', settings: 'profile' }
+const DEFAULT_TAB = { user: 'overview', driver: 'requests', admin: 'overview' }
 
 function useNavHelpers(role) {
   const location = useLocation()
   const currentTab = new URLSearchParams(location.search).get('tab')
 
   const isActive = ({ to, tab }) => {
-    if (to === '/settings') {
-      if (location.pathname !== '/settings') return false
-      const activeSettingsTab = currentTab || 'profile'
-      return tab ? activeSettingsTab === tab : true
-    }
+    if (!tab) return location.pathname === to
     const activeTab = currentTab || DEFAULT_TAB[role]
-    return tab ? location.pathname === to && activeTab === tab : location.pathname.startsWith(to)
+    return location.pathname === to && activeTab === tab
   }
 
   const hrefFor = ({ to, tab }) => {
-    if (to === '/settings') return tab && tab !== 'profile' ? `/settings?tab=${tab}` : '/settings'
     return tab && tab !== DEFAULT_TAB[role] ? `${to}?tab=${tab}` : to
   }
 

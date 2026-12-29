@@ -12,6 +12,7 @@ import SignupPage from './pages/auth/SignupPage'
 import ForgotPasswordPage from './pages/auth/ForgotPasswordPage'
 import DriverRegisterPage from './pages/driver/DriverRegisterPage'
 import DriverPendingPage from './pages/driver/DriverPendingPage'
+import ProfilePage from './pages/settings/ProfilePage'
 import SettingsPage from './pages/settings/SettingsPage'
 import NotFoundPage from './pages/error/NotFoundPage'
 import PrivacyPolicyPage from './pages/legal/PrivacyPolicyPage'
@@ -51,7 +52,12 @@ export default function App() {
       </Route>
 
 
-      {/* Settings: accessible to all authenticated users */}
+      {/* Profile & Settings: accessible to all authenticated users */}
+      <Route path="/profile" element={
+        <Protected><DashboardLayout /></Protected>
+      }>
+        <Route index element={<ProfilePage />} />
+      </Route>
       <Route path="/settings" element={
         <Protected><DashboardLayout /></Protected>
       }>

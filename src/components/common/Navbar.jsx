@@ -64,11 +64,11 @@ export default function Navbar() {
   }
 
   const profileMenuItems = [
-    { icon: User,            label: 'Profile',   to: '/settings' },
+    { icon: User,            label: 'Profile',   to: '/profile' },
     { icon: LayoutDashboard, label: 'Dashboard', to: dashLink },
     { icon: History,         label: 'My Rides',  to: ridesLink },
     { icon: CreditCard,      label: 'Payments',  to: paymentsLink },
-    { icon: Settings,        label: 'Settings',  to: '/settings?tab=security' },
+    { icon: Settings,        label: 'Settings',  to: '/settings' },
   ]
 
   return (
