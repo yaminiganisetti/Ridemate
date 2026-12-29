@@ -1,20 +1,18 @@
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
-import Reveal from '../../components/common/Reveal'
 
 export default function CtaBand() {
   return (
-    <section className="bg-slate-950 border-t border-slate-800">
-      <Reveal className="container-wide py-14 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div className="max-w-xl">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">Ready to ride or drive?</h2>
-          <p className="mt-2 text-sm text-slate-400">Book from your browser or apply as a driver in minutes.</p>
+    <section className="bg-[#171717] text-white">
+      <div className="container-wide py-12 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight">Drive with RideMate</h2>
+          <p className="mt-1 text-sm text-neutral-400">Apply once, get approved, and start accepting nearby rides.</p>
         </div>
-        <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-          <Link to="/book" className="btn btn-primary btn-lg">Book a ride <ArrowRight size={16} aria-hidden="true" /></Link>
-          <Link to="/become-driver" className="btn btn-lg border border-slate-700 text-white hover:bg-slate-900">Drive with us</Link>
-        </div>
-      </Reveal>
+        <Link to="/become-driver" className="btn btn-primary btn-lg self-start sm:self-auto shrink-0">
+          Become a Driver <ArrowRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
     </section>
   )
 }

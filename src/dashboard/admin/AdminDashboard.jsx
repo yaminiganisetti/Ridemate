@@ -10,10 +10,11 @@ import { db } from '../../firebase/config'
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: BarChart2 },
-  { id: 'drivers', label: 'Driver Approvals', icon: Shield },
-  { id: 'rides', label: 'All Rides', icon: Car },
-  { id: 'transactions', label: 'Transactions', icon: DollarSign },
-  { id: 'analytics', label: 'Analytics', icon: TrendingUp },
+  { id: 'users', label: 'Users', icon: Users },
+  { id: 'drivers', label: 'Drivers', icon: Shield },
+  { id: 'rides', label: 'Rides', icon: Car },
+  { id: 'transactions', label: 'Payments', icon: DollarSign },
+  { id: 'analytics', label: 'Reports', icon: TrendingUp },
 ]
 
 export default function AdminDashboard() {
@@ -23,6 +24,7 @@ export default function AdminDashboard() {
   const setTab = (t) => setSearchParams(t === 'overview' ? {} : { tab: t })
   const [pendingDrivers, setPendingDrivers] = useState([])
   const [allDrivers, setAllDrivers] = useState([])
+  const [allUsers, setAllUsers] = useState([])
   const [allRides, setAllRides] = useState([])
   const [allTransactions, setAllTransactions] = useState([])
   const [loading, setLoading] = useState(true)
@@ -32,20 +34,19 @@ export default function AdminDashboard() {
 
   const loadData = useCallback(async () => {
     setLoading(true)
+    setError(null)
     try {
-      const [pending, drivers] = await Promise.all([
+      const [pending, drivers, usersSnap, ridesSnap, txSnap] = await Promise.all([
         getPendingDrivers(),
         getAllDrivers(),
+        getDocs(query(collection(db, 'users'), limit(100))),
+        getDocs(query(collection(db, 'rides'), orderBy('createdAt', 'desc'), limit(50))),
+        getDocs(query(collection(db, 'transactions'), orderBy('createdAt', 'desc'), limit(50))),
       ])
       setPendingDrivers(pending)
       setAllDrivers(drivers)
-
-      // Load recent rides
-      const ridesSnap = await getDocs(query(collection(db, 'rides'), orderBy('createdAt', 'desc'), limit(50)))
+      setAllUsers(usersSnap.docs.map(d => ({ id: d.id, ...d.data() })))
       setAllRides(ridesSnap.docs.map(d => ({ id: d.id, ...d.data() })))
-
-      // Load transactions
-      const txSnap = await getDocs(query(collection(db, 'transactions'), orderBy('createdAt', 'desc'), limit(50)))
       setAllTransactions(txSnap.docs.map(d => ({ id: d.id, ...d.data() })))
     } catch (e) { console.error(e); setError('Failed to load data. Please refresh.') }
     setLoading(false)
@@ -92,10 +93,10 @@ export default function AdminDashboard() {
       {/* KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'Active Drivers', value: approvedDrivers.length, icon: Users, color: 'bg-primary-100 text-primary-600', change: `${onlineDrivers.length} online now` },
-          { label: 'Total Rides', value: allRides.length, icon: Car, color: 'bg-slate-100 text-slate-600', change: `${completedRides.length} completed` },
-          { label: 'Payments recorded', value: `₹${totalRevenue.toLocaleString()}`, icon: DollarSign, color: 'bg-emerald-100 text-emerald-600', change: 'All time' },
-          { label: 'Pending Approvals', value: pendingDrivers.length, icon: AlertTriangle, color: pendingDrivers.length > 0 ? 'bg-amber-100 text-amber-600' : 'bg-slate-100 text-slate-500', change: 'Needs review' },
+          { label: 'Total Users', value: allUsers.length, icon: Users, color: 'bg-primary-50 text-primary-600', change: `${pendingDrivers.length} pending drivers` },
+          { label: 'Drivers', value: approvedDrivers.length, icon: Shield, color: 'bg-slate-100 text-slate-700', change: `${onlineDrivers.length} online now` },
+          { label: 'Total Rides', value: allRides.length, icon: Car, color: 'bg-slate-100 text-slate-700', change: `${completedRides.length} completed` },
+          { label: 'Revenue', value: `₹${totalRevenue.toLocaleString()}`, icon: DollarSign, color: 'bg-green-50 text-green-600', change: 'Recorded payments' },
         ].map(({ label, value, icon: Icon, color, change }) => (
           <div key={label} className="card p-5 dark:bg-slate-900 dark:border-slate-800">
             <div className={`w-10 h-10 ${color} rounded-xl flex items-center justify-center mb-3`}>
@@ -192,6 +193,45 @@ export default function AdminDashboard() {
                   ))}
                 </div>
               </div>
+            </div>
+          )}
+
+          {/* Users */}
+          {tab === 'users' && (
+            <div>
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="font-semibold text-slate-900 dark:text-white">Registered Users ({allUsers.length})</h3>
+              </div>
+              {loading ? (
+                <div className="space-y-2">{[1,2,3,4].map(i=><div key={i} className="h-12 skeleton rounded-xl"/>)}</div>
+              ) : allUsers.length === 0 ? (
+                <p className="text-sm text-slate-500 py-8 text-center">No registered users found.</p>
+              ) : (
+                <div className="overflow-x-auto">
+                  <table className="table">
+                    <thead>
+                      <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th>Joined</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {allUsers.map(u => (
+                        <tr key={u.id}>
+                          <td className="font-medium text-slate-900 dark:text-white">{u.name || 'User'}</td>
+                          <td className="text-slate-600 dark:text-slate-300">{u.email || '—'}</td>
+                          <td className="text-slate-500">{u.phone || '—'}</td>
+                          <td><span className="badge badge-slate capitalize">{u.role || 'user'}</span></td>
+                          <td className="text-slate-400 text-xs">{formatDate(u.createdAt)}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </div>
           )}
 
