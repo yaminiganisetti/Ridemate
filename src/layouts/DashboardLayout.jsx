@@ -13,7 +13,7 @@ export default function DashboardLayout({ type }) {
         <div className="hidden md:block">
           <DashboardTopbar role={role} />
         </div>
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 pt-20 pb-24 md:pt-8 md:pb-8 overflow-auto">
+        <main className="flex-1 p-4 sm:p-6 lg:p-8 pt-20 md:pt-8 overflow-auto">
           <Outlet />
         </main>
       </div>

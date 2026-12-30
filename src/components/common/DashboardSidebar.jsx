@@ -122,8 +122,6 @@ function SidebarContent({ role, onClose }) {
 
 export default function DashboardSidebar({ role }) {
   const [open, setOpen] = useState(false)
-  const links = (NAV[role] || NAV.user).slice(0, 5)
-  const { isActive, hrefFor } = useNavHelpers(role)
 
   return (
     <>
@@ -160,28 +158,6 @@ export default function DashboardSidebar({ role }) {
         </div>
         <SidebarContent role={role} />
       </aside>
-
-      {/* Mobile bottom navigation */}
-      <nav aria-label="Mobile navigation" className="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 backdrop-blur-md border-t border-[#E7E5E4] dark:bg-neutral-900/95 dark:border-neutral-800 safe-bottom">
-        <div className="grid grid-cols-5 h-16">
-          {links.map((item) => {
-            const { icon: Icon, label } = item
-            const active = isActive(item)
-            return (
-              <Link
-                key={label}
-                to={hrefFor(item)}
-                className={`flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition-colors ${
-                  active ? 'text-primary-600' : 'text-[#737373] dark:text-neutral-400'
-                }`}
-              >
-                <Icon size={18} />
-                <span className="truncate max-w-[64px]">{label}</span>
-              </Link>
-            )
-          })}
-        </div>
-      </nav>
 
       {/* Mobile drawer */}
       {open && (
