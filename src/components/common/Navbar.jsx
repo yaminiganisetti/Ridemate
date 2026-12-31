@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link, useNavigate, useLocation } from 'react-router-dom'
-import { Car, Menu, X, Bell, ChevronDown, LogOut, Settings, LayoutDashboard, History, CreditCard, User, Sun, Moon } from 'lucide-react'
+import { Car, Menu, X, Bell, ChevronDown, LogOut, Settings, LayoutDashboard, History, CreditCard, User, Sun, Moon, HelpCircle, Shield } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
 import { logOut } from '../../services/authService'
 import { useNotifications } from '../../context/NotificationContext'
@@ -53,9 +53,9 @@ export default function Navbar() {
   const paymentsLink = role === 'driver' ? '/driver?tab=earnings' : role === 'admin' ? '/admin?tab=transactions' : '/dashboard?tab=payments'
 
   const NAV = [
-    { to: '/book', label: 'Find a Ride' },
-    { to: '/become-driver', label: 'Become a Driver' },
-    { to: '/#how-it-works', label: 'Help' },
+    { to: '/book', label: 'Find a Ride', icon: Car },
+    { to: '/become-driver', label: 'Become a Driver', icon: Shield },
+    { to: '/#how-it-works', label: 'Help', icon: HelpCircle },
   ]
 
   const isActive = (to) => {
@@ -179,34 +179,84 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {mobileOpen && (
-        <div className="md:hidden border-t border-[#E7E5E4] bg-white dark:bg-neutral-900 dark:border-neutral-800 px-4 py-3 space-y-1 animate-slide-down">
-          {NAV.map(({ to, label }) => (
-            to.startsWith('/#') ? (
-              <a key={to} href={to} onClick={() => setMobileOpen(false)}
-                className="block px-3 py-2.5 rounded-xl text-sm font-medium text-[#171717] hover:bg-stone-100 dark:text-neutral-300 dark:hover:bg-neutral-800">
-                {label}
-              </a>
-            ) : (
-              <Link key={to} to={to}
-                className={`block px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
-                  isActive(to) ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400' : 'text-[#171717] hover:bg-stone-100 dark:text-neutral-300 dark:hover:bg-neutral-800'
-                }`}>
-                {label}
-              </Link>
-            )
-          ))}
-          <div className="pt-2 border-t border-stone-100 dark:border-neutral-800 mt-2 space-y-1">
+        <div className="md:hidden border-t border-[#E7E5E4] bg-white dark:bg-neutral-900 dark:border-neutral-800 px-4 py-4 space-y-4 shadow-lg animate-slide-down max-h-[calc(100vh-4rem)] overflow-y-auto">
+          {user && (
+            <div className="flex items-center justify-between gap-3 p-3 rounded-xl bg-[#FAFAF9] dark:bg-neutral-800/70 border border-[#E7E5E4] dark:border-neutral-800">
+              <div className="flex items-center gap-3 min-w-0">
+                <div className="w-9 h-9 rounded-lg bg-primary-500 flex items-center justify-center text-white text-sm font-semibold shrink-0">
+                  {profile?.name?.[0]?.toUpperCase() || 'U'}
+                </div>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold text-[#171717] dark:text-white truncate">{profile?.name || 'Account'}</p>
+                  <p className="text-xs text-[#737373] truncate">{profile?.email || user?.email}</p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="btn-icon text-[#737373] hover:text-[#171717] hover:bg-stone-200/60 dark:text-neutral-300 dark:hover:bg-neutral-700 shrink-0"
+              >
+                {dark ? <Sun size={16} /> : <Moon size={16} />}
+              </button>
+            </div>
+          )}
+
+          <div className="space-y-1">
+            <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#737373] mb-1">Explore</p>
+            {NAV.map(({ to, label, icon: Icon }) => (
+              to.startsWith('/#') ? (
+                <a key={to} href={to} onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#171717] hover:bg-stone-100 dark:text-neutral-300 dark:hover:bg-neutral-800">
+                  <Icon size={16} className="text-[#737373] shrink-0" />
+                  {label}
+                </a>
+              ) : (
+                <Link key={to} to={to}
+                  className={`flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive(to) ? 'bg-primary-50 text-primary-600 dark:bg-primary-900/30 dark:text-primary-400' : 'text-[#171717] hover:bg-stone-100 dark:text-neutral-300 dark:hover:bg-neutral-800'
+                  }`}>
+                  <Icon size={16} className={isActive(to) ? 'text-primary-600 shrink-0' : 'text-[#737373] shrink-0'} />
+                  {label}
+                </Link>
+              )
+            ))}
+          </div>
+
+          <div className="pt-3 border-t border-[#E7E5E4] dark:border-neutral-800 space-y-1">
             {user ? (
               <>
-                {profileMenuItems.map(({ label, to }) => (
-                  <Link key={label} to={to} className="block px-3 py-2 text-sm text-[#171717] hover:bg-stone-100 rounded-xl dark:text-neutral-300 dark:hover:bg-neutral-800">{label}</Link>
+                <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-[#737373] mb-1">Account</p>
+                {profileMenuItems.map(({ icon: Icon, label, to }) => (
+                  <Link key={label} to={to}
+                    className="flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-[#171717] hover:bg-stone-100 rounded-xl dark:text-neutral-300 dark:hover:bg-neutral-800">
+                    <Icon size={16} className="text-[#737373] shrink-0" />
+                    {label}
+                  </Link>
                 ))}
-                <button onClick={handleLogout} className="w-full text-left px-3 py-2 text-sm text-[#DC2626] hover:bg-red-50 rounded-xl">Logout</button>
+                <button onClick={handleLogout}
+                  className="w-full flex items-center gap-3 px-3 py-2.5 text-sm font-medium text-[#DC2626] hover:bg-red-50 dark:hover:bg-red-950/30 rounded-xl mt-1">
+                  <LogOut size={16} className="shrink-0" />
+                  Logout
+                </button>
               </>
             ) : (
-              <div className="flex gap-2 pt-1">
-                <Link to="/login"  className="flex-1 btn btn-secondary justify-center">Log in</Link>
-                <Link to="/signup" className="flex-1 btn btn-primary justify-center">Sign up</Link>
+              <div className="space-y-3">
+                <div className="flex items-center justify-between px-3 py-1">
+                  <span className="text-sm text-[#737373]">Theme</span>
+                  <button
+                    type="button"
+                    onClick={toggleTheme}
+                    aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'}
+                    className="btn-icon text-[#737373] hover:text-[#171717] hover:bg-stone-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
+                  >
+                    {dark ? <Sun size={16} /> : <Moon size={16} />}
+                  </button>
+                </div>
+                <div className="flex gap-2">
+                  <Link to="/login" className="flex-1 btn btn-secondary justify-center">Log in</Link>
+                  <Link to="/signup" className="flex-1 btn btn-primary justify-center">Sign up</Link>
+                </div>
               </div>
             )}
           </div>
