@@ -49,8 +49,8 @@ jobs:
           VITE_RAZORPAY_KEY_ID: ${{ secrets.VITE_RAZORPAY_KEY_ID }}
         run: npm run build
 
-      - name: Sync Capacitor Android
-        run: npx cap sync android
+      - name: Copy web bundle to Capacitor Android
+        run: npx cap copy android
 
       - name: Make gradlew executable
         run: chmod +x android/gradlew
