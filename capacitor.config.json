@@ -3,6 +3,7 @@
   "appName": "RideMate",
   "webDir": "dist",
   "server": {
+    "url": "https://ridemate-6f6u.onrender.com",
     "androidScheme": "https"
   }
 }
