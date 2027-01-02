@@ -11,11 +11,19 @@ export const AuthProvider = ({ children }) => {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
+    if (!auth) {
+      setLoading(false)
+      return
+    }
     const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
         setUser(firebaseUser)
-        const p = await getUserProfile(firebaseUser.uid)
-        setProfile(p)
+        try {
+          const p = await getUserProfile(firebaseUser.uid)
+          setProfile(p)
+        } catch {
+          setProfile(null)
+        }
       } else {
         setUser(null)
         setProfile(null)

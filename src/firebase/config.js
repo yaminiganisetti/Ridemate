@@ -1,5 +1,3 @@
-// Firebase configuration
-// Replace with your actual Firebase project credentials
 import { initializeApp } from 'firebase/app'
 import { getAuth } from 'firebase/auth'
 import { getFirestore } from 'firebase/firestore'
@@ -16,16 +14,27 @@ const firebaseConfig = {
   measurementId: import.meta.env.VITE_FIREBASE_MEASUREMENT_ID,
 }
 
-const app = initializeApp(firebaseConfig)
+export const firebaseConfigured = Boolean(firebaseConfig.apiKey && firebaseConfig.projectId)
 
-export const auth = getAuth(app)
-export const db = getFirestore(app)
-export const storage = getStorage(app)
-
-// Messaging only in browser context
+let app = null
+let auth = null
+let db = null
+let storage = null
 let messaging = null
-if (typeof window !== 'undefined') {
-  try { messaging = getMessaging(app) } catch (e) {}
+
+if (firebaseConfigured) {
+  try {
+    app = initializeApp(firebaseConfig)
+    auth = getAuth(app)
+    db = getFirestore(app)
+    storage = getStorage(app)
+    if (typeof window !== 'undefined') {
+      try { messaging = getMessaging(app) } catch {}
+    }
+  } catch (e) {
+    console.error('Firebase initialization failed:', e)
+  }
 }
-export { messaging }
+
+export { auth, db, storage, messaging }
 export default app
